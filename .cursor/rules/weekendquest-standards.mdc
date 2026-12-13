@@ -11,7 +11,7 @@ alwaysApply: true
 - Screen flow is a Zustand state machine rendered with `AnimatePresence`.
 - Motion: micro 0.15–0.2s, springs stiffness 300–360 / damping 24–28, reward 0.5–2.0s non-blocking; use `src/lib/motion/presets.ts`; honor `useMotionPreference` (reduced motion).
 - Secrets are server-only; the app must run without any API keys.
-- Delivery stack: GitHub (`https://github.com/byki6768/weekendquest.git`) + Google Identity Services (Google sign-in, no Firebase) + Supabase as the single backend (accounts/progress/history, 100 days) + Vercel. Accounts: no email verification and no SMS ever; say "mobile number" (KO 휴대폰번호); phone input = country-code box (default +82) + number (placeholder `10 1234 5678`); guests keep data 72 h; details in `docs/auth.md`.
+- Delivery stack: GitHub (`https://github.com/byki6768/weekendquest.git`) + Firebase as the single backend (Auth for Google sign-in, Firestore for accounts/progress/history, 100 days; Supabase is on hold) + Vercel. Accounts: no email verification and no SMS ever; say "mobile number" (KO 휴대폰번호); phone input = country-code box (default +82) + number (placeholder `10 1234 5678`); guests keep data 72 h; details in `docs/auth.md`.
 - Git: identity is `byki6768` / `byki6768@gmail.com`. Always ask the user "commit and push now?" before every `git commit` / `git push` and run them only after a yes; set the identity via env vars, never modify git config.
 - App order: lobby (visitor preview) -> login -> guest nickname + MBTI -> lobby; "Enter as guest" sits directly under "Continue with Google".
 - Workflow: build -> self-test with mock data -> fix -> localhost for user review -> then external service setup.

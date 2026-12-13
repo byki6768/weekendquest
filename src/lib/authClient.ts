@@ -1,4 +1,4 @@
-import { GoogleSignInError, getGoogleAccessToken, isGoogleConfigured } from "./googleSignIn";
+import { GoogleSignInError, getGoogleIdToken, isFirebaseConfigured } from "./firebase";
 import { mergeSnapshots, sanitizeSnapshot, type GameSnapshot } from "./cloudState";
 import type { SessionInfo } from "./identity";
 import type { Quest, Timeframe } from "./types";
@@ -77,14 +77,14 @@ export async function startGuest(nickname: string, mbti: string): Promise<Result
   return { ok: true, data: result.data.session };
 }
 
-export const canUseRealGoogle = isGoogleConfigured;
+export const canUseRealGoogle = isFirebaseConfigured;
 
-/** Google login. With a Google client ID it uses the Google popup; otherwise `demoEmail` drives the localhost demo. */
+/** Google login. With the Firebase web config it uses the Google popup; otherwise `demoEmail` drives the localhost demo. */
 export async function googleLogIn(demoEmail?: string): Promise<Result<SessionInfo>> {
-  let body: { accessToken: string } | { mockEmail: string };
-  if (isGoogleConfigured()) {
+  let body: { idToken: string } | { mockEmail: string };
+  if (isFirebaseConfigured()) {
     try {
-      body = { accessToken: await getGoogleAccessToken() };
+      body = { idToken: await getGoogleIdToken() };
     } catch (error) {
       return { ok: false, error: error instanceof GoogleSignInError && error.code === "cancelled" ? "google_cancelled" : "google_unverified" };
     }

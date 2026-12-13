@@ -18,7 +18,7 @@ interface Database {
 
 function dataDir(): string {
   if (process.env.WQ_DATA_DIR) return path.resolve(process.env.WQ_DATA_DIR);
-  // Vercel's project directory is read-only; /tmp works but is ephemeral (use Supabase in production).
+  // Vercel's project directory is read-only; /tmp works but is ephemeral (use Firestore in production).
   if (process.env.VERCEL) return path.join(os.tmpdir(), "weekendquest");
   return path.join(process.cwd(), ".data");
 }

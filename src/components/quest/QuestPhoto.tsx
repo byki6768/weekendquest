@@ -19,7 +19,7 @@ interface QuestPhotoProps {
 
 /**
  * Photo area with a graceful fallback: a category gradient + icon is always shown first and
- * (when a Pexels photo exists) the picture fades in on top using its average color as blur-up.
+ * (when a stock photo exists) the picture fades in on top using its average color as blur-up.
  */
 export function QuestPhoto({ photo, category, className, children, priority }: QuestPhotoProps) {
   const [loadedUrl, setLoadedUrl] = useState<string | null>(null);

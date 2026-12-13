@@ -40,17 +40,17 @@ Copy `.env.example` to `.env.local` and fill in what you have. Everything is opt
 | Variable                                | Used for                                   |
 | --------------------------------------- | ------------------------------------------ |
 | `GEMINI_API_KEY`, `GEMINI_MODEL`        | AI quest suggestions (server route only)   |
-| `PEXELS_API_KEY`                        | Photos (server route only)                 |
-| `NEXT_PUBLIC_GOOGLE_CLIENT_ID`          | "Continue with Google" (public)            |
+| `UNSPLASH_ACCESS_KEY`                   | Photos (server route only; Pexels is disabled in code) |
+| `NEXT_PUBLIC_FIREBASE_*`                | "Continue with Google" (public web config) |
+| `FIREBASE_*`                            | Firestore accounts / history (server)      |
 | `SESSION_SECRET`, `CRON_SECRET`         | Login cookie signing, cleanup job (server) |
-| `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | Accounts, progress, history (server)   |
 
-Never commit `.env.local`. Keys are only read on the server except `NEXT_PUBLIC_GOOGLE_CLIENT_ID` (a public client ID). Run `npm run check:setup` to see what is configured.
+Never commit `.env.local`. Keys are only read on the server except the public `NEXT_PUBLIC_FIREBASE_*` web config. Full setup walkthrough: `docs/setup_guide.md`. Run `npm run check:setup` to see what is configured.
 
-## Photos (Pexels)
+## Photos (Unsplash)
 
-Photos come from the Pexels API through `/api/photo`. The app shows the photographer credit and a
-"Photos provided by Pexels" link next to every photo. Without a key a category gradient placeholder is shown.
+Photos come from the Unsplash API through `/api/photo` (Pexels stays disabled unless `PEXELS_ENABLED` is switched on in code). The app shows the photographer credit and a
+Unsplash link next to every photo, as the API guidelines require. Without a key a category gradient placeholder is shown.
 
 ## Deploy (Vercel)
 
@@ -64,5 +64,5 @@ Planning and design documents are in `docs/` (PRD, master design, protocol, anim
 motion tables, Cursor prompts, `screen_flow.md`, `motion_coverage_matrix.md`).
 
 ## Accounts
-See docs/auth.md for the login / sign-up / My Page rules and the Supabase, Google and Vercel setup checklist.
+See docs/auth.md for the login / sign-up / My Page rules and the Firebase and Vercel setup checklist.
 

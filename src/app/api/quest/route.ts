@@ -2,13 +2,15 @@ import { NextResponse, type NextRequest } from "next/server";
 import { GoogleGenAI, Type } from "@google/genai";
 import { buildMockQuests, daysForTimeframe } from "@/lib/mockQuests";
 import { aiOutputSchema, questRequestSchema } from "@/lib/schemas";
+import { GEMINI_MODEL_TIMEOUT_MS, GEMINI_TOTAL_BUDGET_MS, resolveModelChain } from "@/lib/server/geminiModels";
 import { checkRateLimit, clientKey } from "@/lib/server/rateLimit";
 import type { Quest, QuestRequest, QuestResponse } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
+// Failover across several Gemini models can take longer than a single call.
+export const maxDuration = 60;
 
 const LANGUAGE_NAMES = { en: "English", ko: "Korean", ja: "Japanese" } as const;
-const TIMEOUT_MS = 20_000;
 
 const responseSchema = {
   type: Type.OBJECT,
@@ -83,9 +85,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   });
 }
 
-async function generateWithGemini(request: QuestRequest, apiKey: string): Promise<Quest[]> {
-  const ai = new GoogleGenAI({ apiKey });
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+async function generateWithModel(ai: GoogleGenAI, model: string, request: QuestRequest, timeoutMs: number): Promise<Quest[]> {
   const result = await withTimeout(
     ai.models.generateContent({
       model,
@@ -96,7 +96,7 @@ async function generateWithGemini(request: QuestRequest, apiKey: string): Promis
         temperature: 0.9,
       },
     }),
-    TIMEOUT_MS,
+    timeoutMs,
   );
   const text = result.text;
   if (!text) throw new Error("Gemini returned an empty response");
@@ -112,6 +112,31 @@ async function generateWithGemini(request: QuestRequest, apiKey: string): Promis
       category: request.category,
     };
   });
+}
+
+/**
+ * Tries each model of the failover chain in order (2.5-flash -> 3.5-flash -> neon -> argon -> hydrogen -> carbon).
+ * ANY failure (overload, quota, timeout, empty or invalid JSON) moves on to the next model.
+ */
+async function generateWithGemini(request: QuestRequest, apiKey: string): Promise<{ quests: Quest[]; model: string }> {
+  const ai = new GoogleGenAI({ apiKey });
+  const startedAt = Date.now();
+  const failures: string[] = [];
+  for (const model of resolveModelChain()) {
+    const remaining = GEMINI_TOTAL_BUDGET_MS - (Date.now() - startedAt);
+    if (remaining < 3_000) {
+      failures.push(`${model}: skipped (time budget used up)`);
+      break;
+    }
+    try {
+      const quests = await generateWithModel(ai, model, request, Math.min(GEMINI_MODEL_TIMEOUT_MS, remaining));
+      if (failures.length > 0) console.warn(`[api/quest] ${model} succeeded after: ${failures.join(" | ")}`);
+      return { quests, model };
+    } catch (error) {
+      failures.push(`${model}: ${(error instanceof Error ? error.message : String(error)).slice(0, 120)}`);
+    }
+  }
+  throw new Error(`All Gemini models failed -> ${failures.join(" | ")}`);
 }
 
 export async function POST(req: NextRequest) {
@@ -134,8 +159,8 @@ export async function POST(req: NextRequest) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (apiKey) {
     try {
-      const quests = await generateWithGemini(request, apiKey);
-      const payload: QuestResponse = { source: "gemini", quests };
+      const { quests, model } = await generateWithGemini(request, apiKey);
+      const payload: QuestResponse = { source: "gemini", model, quests };
       return NextResponse.json(payload);
     } catch (error) {
       console.error("[api/quest] Gemini failed, using curated fallback:", error instanceof Error ? error.message : error);

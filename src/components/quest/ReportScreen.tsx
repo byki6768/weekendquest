@@ -15,6 +15,8 @@ import { QuestPhoto } from "./QuestPhoto";
 import { TearTicket } from "./TearTicket";
 
 /** S06 - Quest guide: parallax photo header, 3-step guide, interactive checklist and the tear-off ticket. */
+const PROVIDER_NAMES = { unsplash: "Unsplash", pexels: "Pexels" } as const;
+
 export function ReportScreen() {
   const { t } = useT();
   const quest = useActiveQuest();
@@ -86,11 +88,11 @@ export function ReportScreen() {
       {photo ? (
         <>
           <a href={photo.photographerUrl} target="_blank" rel="noreferrer" className="underline">
-            {t("report.credit", { name: photo.photographerName })}
+            {t("report.credit", { name: photo.photographerName, provider: PROVIDER_NAMES[photo.provider] })}
           </a>
           {" · "}
-          <a href="https://www.pexels.com" target="_blank" rel="noreferrer" className="underline">
-            {t("report.providedBy")}
+          <a href={photo.providerUrl} target="_blank" rel="noreferrer" className="underline">
+            {t("report.providedBy", { provider: PROVIDER_NAMES[photo.provider] })}
           </a>
         </>
       ) : (

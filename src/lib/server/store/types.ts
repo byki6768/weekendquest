@@ -32,9 +32,9 @@ export interface SearchRecord {
   quests: Quest[];
 }
 
-/** Everything the app persists on the server. Implemented by a JSON file (local) and by Supabase (production). */
+/** Everything the app persists on the server. Implemented by a JSON file (local, no keys) and by Firestore (production). */
 export interface DataStore {
-  readonly name: "file" | "supabase";
+  readonly name: "file" | "firestore";
   findAccount(kind: AccountKind, loginId: string): Promise<Account | null>;
   getAccount(id: string): Promise<Account | null>;
   createAccount(account: Account): Promise<void>;

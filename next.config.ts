@@ -14,8 +14,15 @@ const withSerwist = withSerwistInit({
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // E2E tests build into their own folder so they never overwrite the build you are running locally.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
+  // The Admin SDK is server-only and not meant to be bundled.
+  serverExternalPackages: ["firebase-admin"],
   images: {
-    remotePatterns: [{ protocol: "https", hostname: "images.pexels.com" }],
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "images.pexels.com" },
+    ],
   },
   // An empty turbopack config keeps `next dev` (Turbopack) and `next build --webpack` (Serwist) side by side.
   turbopack: {},

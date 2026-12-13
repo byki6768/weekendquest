@@ -88,6 +88,8 @@ export interface QuestRequest {
 
 export interface QuestResponse {
   source: "gemini" | "mock";
+  /** Which Gemini model produced the data (only for source "gemini"). */
+  model?: string;
   quests: Quest[];
 }
 
@@ -97,5 +99,8 @@ export interface PhotoInfo {
   alt: string;
   photographerName: string;
   photographerUrl: string;
-  pexelsUrl: string;
+  /** Which service the photo came from (shown in the credit line). */
+  provider: "unsplash" | "pexels";
+  /** Link to the provider's site (the credit must link back to it). */
+  providerUrl: string;
 }

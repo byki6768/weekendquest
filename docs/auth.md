@@ -1,4 +1,4 @@
-﻿# Accounts, login and My Page
+# Accounts, login and My Page
 
 ## Screen order
 `lobby` (visitor preview) -> `login` -> (guest) `guestSetup` (nickname + MBTI) -> `lobby`.
@@ -15,21 +15,17 @@ Tapping a card, the gacha, the pocket, levels or My Page without an account lead
 - Passwords: scrypt hashes only. My Page shows them masked and lets the user change them (current password required). A hashed password can not be shown in clear text by design.
 - Search history is recorded when AI / curated suggestions are produced and can be re-opened from My Page.
 
-## Why Supabase only (no Firebase)
-Firebase and Supabase both offer "an auth service plus a database", so using both is redundant. Here the app has its own account logic (email / mobile number / guest nickname with password, no verification, no SMS), which neither service's built-in auth supports as-is. The only thing an external identity provider is needed for is the Google button, and that needs only a Google OAuth client ID, not a Firebase project. So the stack is:
-- **Supabase** (Postgres) = the single backend: accounts, progress snapshot, search history, 100-day retention.
-- **Google Identity Services** = the Google popup (free, one client ID).
-- **Vercel** = hosting.
+## Backend: Firebase only
+Firebase is the one external backend for this app: **Firestore** stores accounts / progress / search history (kept 100 days for members, 72 hours for guests) and **Firebase Authentication** runs the Google popup. The app has its own account logic (email / mobile number / guest nickname + password, no verification, no SMS), which Firebase's built-in email/phone sign-in does not allow, so only Google uses Firebase Auth; everything else is checked by the app's own routes against Firestore.
+Supabase was evaluated and put on hold for a later app (the first commit contains a ready Supabase store and SQL migration).
 
 ## Architecture
-- `src/lib/server/store/` has a `DataStore` interface with a Supabase REST implementation (when `SUPABASE_URL` + `SUPABASE_SERVICE_ROLE_KEY` are set) and a local JSON file implementation (default; `.data/`, or `WQ_DATA_DIR`).
+- `src/lib/server/store/` has a `DataStore` interface with a Firestore implementation (when the Firebase Admin key is set) and a local JSON file implementation (default; `.data/`, or `WQ_DATA_DIR`).
+- Firestore is only reached from the server (Admin SDK, service account). `firestore.rules` denies all direct browser access.
 - Session = HMAC-signed httpOnly cookie `wq_session` (`SESSION_SECRET`).
-- Google: `src/lib/googleSignIn.ts` opens the popup and gets an access token; `/api/auth/google` asks Google's `tokeninfo` endpoint, requires `aud` = our client ID and a verified email, and uses that Gmail as the ID. Without `NEXT_PUBLIC_GOOGLE_CLIENT_ID` localhost shows a demo Google field (disabled elsewhere).
+- Google: `src/lib/firebase.ts` opens the Firebase popup and gets an ID token; `/api/auth/google` verifies it with the Admin SDK (signature, audience, `google.com` provider, verified email) and uses that Gmail as the ID. Without the `NEXT_PUBLIC_FIREBASE_*` values localhost shows a demo Google field (disabled elsewhere).
 - Progress sync: `AccountSync` merges the server snapshot on start and pushes changes (debounced) to `/api/me/sync`.
+- Expired accounts are removed by `/api/cron/cleanup` (daily via `vercel.json`) and opportunistically on login.
 
-## Setup checklist (external services, after local review)
-Run `npm run check:setup` at any time to see what is configured and whether the Supabase tables exist.
-1. **Supabase**: create a project, open SQL Editor and run `supabase/migrations/0001_accounts.sql`, then copy Project URL -> `SUPABASE_URL` and the `service_role` key -> `SUPABASE_SERVICE_ROLE_KEY` (server only, never `NEXT_PUBLIC_`).
-2. **Google**: Google Cloud Console -> APIs & Services -> OAuth consent screen (External, add the app name and your email), then Credentials -> Create OAuth client ID -> Web application. Authorized JavaScript origins: `http://localhost:3000` and the Vercel domain. Copy the client ID -> `NEXT_PUBLIC_GOOGLE_CLIENT_ID`.
-3. **Secrets**: `SESSION_SECRET` (32+ random chars) and `CRON_SECRET` (random).
-4. **Vercel**: add all of the above as environment variables; `vercel.json` already schedules the daily cleanup cron.
+## Setup
+Follow `docs/setup_guide.md` (Firebase, Google sign-in, Gemini, Pexels, secrets, Vercel). `npm run check:setup` shows what is configured and whether Firestore is reachable.

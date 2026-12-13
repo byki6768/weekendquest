@@ -38,5 +38,6 @@ export const questSchema = aiSuggestionSchema.extend({
 
 export const questResponseSchema = z.object({
   source: z.enum(["gemini", "mock"]),
+  model: z.string().optional(),
   quests: z.array(questSchema).min(1),
 });

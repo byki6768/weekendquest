@@ -1,30 +1,34 @@
-// Prints which external services are configured and, when Supabase is set, whether the tables exist.
+// Prints which external services are configured and, when the Firebase Admin key is set, talks to Firestore.
 // Usage: npm run check:setup   (reads .env.local automatically)
 const env = process.env;
 const set = (name) => Boolean(env[name] && env[name].trim());
+const adminSet = set("FIREBASE_SERVICE_ACCOUNT_JSON") || (set("FIREBASE_PROJECT_ID") && set("FIREBASE_CLIENT_EMAIL") && set("FIREBASE_PRIVATE_KEY"));
+const webSet = ["API_KEY", "AUTH_DOMAIN", "PROJECT_ID", "APP_ID"].every((key) => set(`NEXT_PUBLIC_FIREBASE_${key}`));
 const rows = [
-  ["SESSION_SECRET (login cookie)", set("SESSION_SECRET") && env.SESSION_SECRET.length >= 16],
-  ["NEXT_PUBLIC_GOOGLE_CLIENT_ID (Sign in with Google)", set("NEXT_PUBLIC_GOOGLE_CLIENT_ID")],
-  ["SUPABASE_URL", set("SUPABASE_URL")],
-  ["SUPABASE_SERVICE_ROLE_KEY", set("SUPABASE_SERVICE_ROLE_KEY")],
-  ["CRON_SECRET (cleanup job)", set("CRON_SECRET")],
-  ["GEMINI_API_KEY (optional)", set("GEMINI_API_KEY")],
-  ["PEXELS_API_KEY (optional)", set("PEXELS_API_KEY")],
+  ["SESSION_SECRET (login cookie, 16+ chars)", set("SESSION_SECRET") && env.SESSION_SECRET.length >= 16],
+  ["Firebase web config (NEXT_PUBLIC_FIREBASE_*)  -> Google button", webSet],
+  ["Firebase Admin key (FIREBASE_*)                -> Firestore + Google check", adminSet],
+  ["CRON_SECRET (daily cleanup job)", set("CRON_SECRET")],
+  ["GEMINI_API_KEY (optional, AI suggestions)", set("GEMINI_API_KEY")],
+  ["UNSPLASH_ACCESS_KEY (optional, photos)", set("UNSPLASH_ACCESS_KEY")],
 ];
 for (const [name, ok] of rows) console.log(`${ok ? "OK     " : "missing"}  ${name}`);
 
-if (set("SUPABASE_URL") && set("SUPABASE_SERVICE_ROLE_KEY")) {
-  const base = env.SUPABASE_URL.replace(/\/$/, "");
-  for (const table of ["wq_accounts", "wq_snapshots", "wq_searches"]) {
-    try {
-      const response = await fetch(`${base}/rest/v1/${table}?select=*&limit=1`, {
-        headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` },
-      });
-      console.log(`${response.ok ? "OK     " : "FAILED "}  Supabase table ${table} (HTTP ${response.status})${response.ok ? "" : " - run supabase/migrations/0001_accounts.sql"}`);
-    } catch (error) {
-      console.log(`FAILED   Supabase table ${table}: ${error.message}`);
-    }
+if (adminSet) {
+  try {
+    const { cert, initializeApp } = await import("firebase-admin/app");
+    const { getFirestore } = await import("firebase-admin/firestore");
+    const raw = set("FIREBASE_SERVICE_ACCOUNT_JSON") ? JSON.parse(env.FIREBASE_SERVICE_ACCOUNT_JSON) : null;
+    const credentials = raw
+      ? { projectId: raw.project_id, clientEmail: raw.client_email, privateKey: raw.private_key }
+      : { projectId: env.FIREBASE_PROJECT_ID, clientEmail: env.FIREBASE_CLIENT_EMAIL, privateKey: env.FIREBASE_PRIVATE_KEY.replace(/\\n/g, "\n") };
+    const app = initializeApp({ credential: cert(credentials), projectId: credentials.projectId });
+    await getFirestore(app).collection("wq_accounts").limit(1).get();
+    console.log("OK       Firestore reachable (database exists and the service account may use it)");
+  } catch (error) {
+    console.log(`FAILED   Firestore: ${error.message}`);
+    console.log("         -> Firebase console -> Build -> Firestore Database -> Create database (production mode).");
   }
 } else {
-  console.log("\nSupabase is not configured: accounts are kept in a local file (.data/) instead.");
+  console.log("\nFirebase Admin is not configured: accounts are kept in a local file (.data/) instead.");
 }

@@ -6,7 +6,7 @@ import type { PhotoInfo } from "@/lib/types";
 type Orientation = "portrait" | "landscape";
 
 interface PhotoResponse {
-  source: "pexels" | "placeholder";
+  source: "photo" | "placeholder";
   photo?: PhotoInfo;
 }
 
@@ -48,7 +48,7 @@ async function loadPhoto(query: string, orientation: Orientation): Promise<Photo
       const response = await fetch(`/api/photo?${params.toString()}`);
       if (!response.ok) return null;
       const data = (await response.json()) as PhotoResponse;
-      const photo = data.source === "pexels" && data.photo ? data.photo : null;
+      const photo = data.source === "photo" && data.photo ? data.photo : null;
       memoryCache.set(key, photo);
       if (photo) {
         try {
@@ -68,7 +68,7 @@ async function loadPhoto(query: string, orientation: Orientation): Promise<Photo
   return request;
 }
 
-/** Loads a Pexels photo for a search phrase. Returns null while loading or when only the placeholder is available. */
+/** Loads a stock photo (Unsplash or Pexels) for a search phrase. Returns null while loading or when only the placeholder is available. */
 export function usePhoto(query: string | undefined, orientation: Orientation = "portrait") {
   const key = query ? storageKey(query, orientation) : "";
   const [result, setResult] = useState<{ key: string; photo: PhotoInfo | null } | null>(null);
