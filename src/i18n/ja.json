@@ -1,0 +1,523 @@
+{
+  "app": {
+    "name": "Weekend Quest!",
+    "tagline": "今週末は何をしよう？"
+  },
+  "common": {
+    "back": "戻る",
+    "close": "閉じる",
+    "retry": "もう一度",
+    "continue": "続ける",
+    "replay": "もう一度再生",
+    "gotIt": "OK",
+    "restart": "最初から",
+    "loading": "読み込み中"
+  },
+  "hud": {
+    "level": "Lv.{level}",
+    "xp": "{xp} XP",
+    "xpToNext": "次のレベルまで {xp} XP",
+    "xpProgress": "{xp} / {total} XP",
+    "questLevel": "クエストレベル",
+    "pocket": "お気に入りポケット",
+    "language": "言語",
+    "levelsOpen": "レベル報酬を開く",
+    "myPage": "マイページ"
+  },
+  "lobby": {
+    "title": "今週末のカードを選ぼう",
+    "subtitle": "カードをドラッグして並べ替え。タップでクエスト開始。",
+    "spin": "ガチャを回す",
+    "reset": "並び順をリセット",
+    "stack": "重ねる",
+    "expand": "広げる",
+    "dragHandle": "ドラッグで並べ替え",
+    "start": "クエスト開始",
+    "preview": "プレビュー",
+    "cardsLabel": "週末クエストカード",
+    "step": "ステップ"
+  },
+  "categories": {
+    "aiChoice": {
+      "name": "AIにおまかせ",
+      "tagline": "ガチャを回して運命に任せよう"
+    },
+    "hobby": {
+      "name": "マイ趣味タイム",
+      "tagline": "好きなことで充電しよう"
+    },
+    "friends": {
+      "name": "友だちとおでかけ",
+      "tagline": "カフェやレストランで仲間と"
+    },
+    "movie": {
+      "name": "おうち映画ナイト",
+      "tagline": "ふかふかソファと名作映画"
+    },
+    "domestic": {
+      "name": "気分転換の国内旅行",
+      "tagline": "近場でリフレッシュする小旅行"
+    },
+    "overseas": {
+      "name": "コスパ最強の海外旅行",
+      "tagline": "賢い予算で大きな冒険"
+    },
+    "cafe": {
+      "name": "ひとりカフェ巡り",
+      "tagline": "ゆっくり一杯、静かな席で"
+    }
+  },
+  "gacha": {
+    "title": "週末ガチャルーレット",
+    "subtitle": "運命があなたのクエストを選びます！",
+    "idle": "スピンを押して、週末の行き先を確かめよう。",
+    "spin": "スピン",
+    "spinning": "回転中...",
+    "again": "もう一度回す",
+    "go": "このクエストにする！",
+    "winnerLabel": "あなたの週末クエスト"
+  },
+  "menu": {
+    "open": "メニューを開く",
+    "close": "メニューを閉じる",
+    "language": "言語",
+    "layout": "レイアウト",
+    "passport": "スタンプパスポート",
+    "badges": "バッジ",
+    "lab": "モーション図鑑",
+    "reset": "並び順をリセット",
+    "home": "ロビー",
+    "install": "アプリをインストール",
+    "levels": "レベル報酬",
+    "myPage": "マイページ"
+  },
+  "layout": {
+    "auto": "自動",
+    "mobile_portrait": "スマホ縦",
+    "mobile_landscape": "スマホ横",
+    "desktop": "デスクトップ"
+  },
+  "auth": {
+    "title": "ゲストさん、ようこそ！",
+    "subtitle": "ニックネームとMBTIを設定すると、クエストがぴったりに。",
+    "nicknameLabel": "ニックネーム",
+    "nicknamePlaceholder": "例：サニーフォックス",
+    "nicknameError": "先にニックネームを入力してください。",
+    "nicknameTooLong": "12文字以内で入力してください。",
+    "mbtiTitle": "あなたのMBTI",
+    "mbtiHint": "カードをタップすると裏返ります。",
+    "yourType": "あなたのタイプ",
+    "save": "保存して続ける",
+    "guest": "ゲスト"
+  },
+  "mbti": {
+    "E": "外向型",
+    "I": "内向型",
+    "N": "直観型",
+    "S": "感覚型",
+    "F": "感情型",
+    "T": "思考型",
+    "P": "知覚型",
+    "J": "判断型",
+    "axis": {
+      "ei": "エネルギー",
+      "ns": "情報の捉え方",
+      "ft": "意思決定",
+      "pj": "ライフスタイル"
+    }
+  },
+  "timeframe": {
+    "title": "クエストはいつ？",
+    "subtitle": "エネルギーを合わせて、時間を選ぼう。",
+    "energyTitle": "今日のエネルギー",
+    "energyHint": "スライダーで週末の気分に合わせよう。",
+    "energyLabel": "エネルギーレベル",
+    "tiers": {
+      "low": "充電モード",
+      "mid": "のんびり気分",
+      "high": "おでかけ準備OK",
+      "max": "パワー全開！"
+    },
+    "chipsTitle": "時間を選ぶ",
+    "chips": {
+      "ai": "AIにおまかせ",
+      "fri": "金曜日",
+      "sat": "土曜日",
+      "sun": "日曜日",
+      "weekend": "週末",
+      "fri_sun": "金〜日（3日間）"
+    },
+    "find": "クエストを探す"
+  },
+  "loading": {
+    "title": "ぴったりの週末を探しています...",
+    "hint1": "気分を読み取り中",
+    "hint2": "エネルギーに合わせ中",
+    "hint3": "最高のアイデアを磨き中",
+    "error": "今はアイデアを取得できませんでした。",
+    "sourceGemini": "Gemini提供",
+    "sourceMock": "厳選おすすめ（デモモード）"
+  },
+  "suggestions": {
+    "title": "おすすめクエスト",
+    "subtitle": "右でLIKE、左でパス。",
+    "like": "LIKE",
+    "pass": "PASS",
+    "inspect": "ガイドを見る",
+    "passBtn": "パス",
+    "likeBtn": "いいね",
+    "pocket": "お気に入りポケット",
+    "pocketEmpty": "まだ保存がありません。気に入ったら右にスワイプ！",
+    "done": "すべて確認しました！",
+    "doneBody": "{count}件を保存しました。1つ選んでガイドを見るか、最初からやり直そう。",
+    "startOver": "最初から",
+    "toLobby": "ロビーへ",
+    "vibe": "バイブ",
+    "days": {
+      "fri": "金",
+      "sat": "土",
+      "sun": "日"
+    },
+    "remaining": "残り{count}件",
+    "upNext": "次のカード",
+    "hint": "カードをドラッグするか、ボタンを押してね。"
+  },
+  "report": {
+    "back": "おすすめに戻る",
+    "steps": "楽しみ方",
+    "checklist": "出発前チェック",
+    "checklistProgress": "{done}/{total} 準備OK",
+    "tip": "週末ムードのヒント",
+    "vibe": "バイブスコア",
+    "duration": "所要時間",
+    "budget": "予算",
+    "credit": "写真：{name}（Pexels）",
+    "providedBy": "写真提供：Pexels",
+    "photoPlaceholder": "Pexelsキーを追加すると写真が表示されます",
+    "save": "クエストを保存",
+    "saved": "保存済み - タップで解除",
+    "ticketTitle": "搭乗券",
+    "ticketFrom": "週末",
+    "ticketHint": "点線に沿ってハサミをスライドして、クエストを始めよう",
+    "ticketPass": "搭乗番号",
+    "ticketTorn": "クエスト開始！",
+    "ticketAlready": "このクエストはすでにパスポートにスタンプ済みです。",
+    "openPassport": "スタンプパスポートを開く",
+    "xpGain": "+{xp} XP",
+    "stampLabel": "開始",
+    "handle": "ハサミのハンドルです。右にドラッグするかEnterでチケットを破ります。"
+  },
+  "passport": {
+    "title": "週末スタンプパスポート",
+    "subtitle": "チケットを破るたびにスタンプが押されます。",
+    "empty": "まだスタンプがありません。最初のチケットを破ってみよう！",
+    "stampedOn": "{date}に押印",
+    "xpEarned": "獲得XP",
+    "statStamps": "スタンプ",
+    "statXp": "合計XP",
+    "statLevel": "レベル",
+    "chartTitle": "カテゴリ別XP",
+    "noData": "グラフにするデータがまだありません"
+  },
+  "badges": {
+    "title": "実績バッジ",
+    "subtitle": "隠しバッジは探検すると解放されます。",
+    "locked": "未解放",
+    "unlocked": "解放済み",
+    "howTo": "解放条件",
+    "items": {
+      "neatFreak": {
+        "name": "整理整頓マスター",
+        "desc": "ウォレットのカードを3回並べ替える。"
+      },
+      "curiousExplorer": {
+        "name": "好奇心の探検家",
+        "desc": "フローティングメニューを5回連続でタップする。"
+      },
+      "fateSeeker": {
+        "name": "運命の開拓者",
+        "desc": "週末ガチャルーレットを回す。"
+      },
+      "weekendPioneer": {
+        "name": "週末パイオニア",
+        "desc": "最初のチケットを破る。"
+      }
+    }
+  },
+  "reward": {
+    "title": "隠しバッジを獲得！",
+    "tap": "箱をタップして開けよう",
+    "earned": "獲得したバッジ",
+    "bonus": "+{xp} XPボーナス",
+    "cta": "やった！"
+  },
+  "levelUp": {
+    "title": "レベルアップ！",
+    "subtitle": "レベル{level}に到達しました",
+    "cta": "続ける",
+    "newTitle": "新しい称号",
+    "unlockedTheme": "新カードテーマ: {name}",
+    "unlockedScenes": "新しいHUDイラスト {count}枚",
+    "viewRewards": "報酬を見る"
+  },
+  "toast": {
+    "orderReset": "並び順を01–07に戻しました",
+    "orderSaved": "新しいカード順を保存しました",
+    "questSaved": "ポケットに保存しました！",
+    "questUnsaved": "ポケットから外しました",
+    "badge": "新バッジ：{name}",
+    "langChanged": "言語：{lang}",
+    "layoutChanged": "レイアウト：{layout}",
+    "stamped": "スタンプを獲得！",
+    "profileSaved": "{name}さん、ようこそ！",
+    "error": "問題が発生しました。もう一度お試しください。",
+    "xpGain": "+{xp} XP",
+    "questSavedXp": "ポケットに保存しました！ +{xp} XP",
+    "checklistDone": "チェックリスト完了！ +{xp} XP",
+    "themeChanged": "カードテーマを変更しました",
+    "passwordChanged": "パスワードを変更しました",
+    "loggedOut": "ログアウトしました",
+    "sessionExpired": "ログインの有効期限が切れました。もう一度ログインしてください。",
+    "welcomeBack": "おかえりなさい！",
+    "accountCreated": "登録完了！ ようこそ！",
+    "accountDeleted": "アカウントを削除しました"
+  },
+  "spotlight": {
+    "title": "ガチャを回してみよう！",
+    "body": "ルーレットを回して、運命に週末クエストを選んでもらおう。"
+  },
+  "lab": {
+    "title": "モーション図鑑",
+    "subtitle": "アプリで使われている主要モーションとUIモーションを、いつでも再生できます。",
+    "replay": "もう一度再生",
+    "demoAction": "試す",
+    "motion": "モーション",
+    "motionOptions": {
+      "system": "システム",
+      "full": "フル",
+      "reduced": "控えめ"
+    },
+    "ambient": "背景エフェクト",
+    "ambientOptions": {
+      "off": "オフ",
+      "sparkle": "きらめき",
+      "snow": "雪",
+      "rain": "雨"
+    },
+    "groups": {
+      "navigation": "画面遷移",
+      "feedback": "操作フィードバック",
+      "attention": "視線誘導",
+      "state": "状態と奥行き",
+      "loading": "ロードとデータ",
+      "physics": "物理とドラッグ",
+      "reward": "報酬",
+      "ambient": "背景の雰囲気"
+    },
+    "items": {
+      "slide": "スライド＆フェード — 進む方向に画面が滑り込みます",
+      "hero": "ヒーロー／共有要素 — カードが次の画面に広がります",
+      "drawer": "ドロワーメニュー — 端からパネルがスライドします",
+      "accordion": "アコーディオン — 詳細を折りたたみ・展開します",
+      "scaleDown": "スケールダウン — 押した感触のフィードバック",
+      "ripple": "リップル — タッチした場所から広がる波",
+      "shake": "シェイク — 左右に揺れるエラー表現",
+      "toast": "トースト — 一瞬だけ表示されるメッセージ",
+      "badgeBounce": "バッジバウンス — 数字が変わるとポンと跳ねます",
+      "breathing": "ブリージングハロー — 呼吸するように続く誘導",
+      "pulse": "パルス — 新着を知らせる素早い鼓動",
+      "glow": "ホバーグロー — ポインタについてくる光",
+      "floating": "フローティング — ふわりと浮かぶ感じ",
+      "wobble": "ウォブル — 遊び心のある注目の揺れ",
+      "spotlight": "スポットライト — 1か所以外を暗くします",
+      "flip": "3Dフリップカード — rotateYで表裏を切り替え",
+      "morph": "SVGモーフィング — 形が変わる気分の顔",
+      "liquid": "リキッドウェーブ — ゲージの中で満ちる水",
+      "gradientMotion": "グラデーションモーション — 流れる色の場",
+      "tilt": "3Dチルト＋光沢 — こちらに傾くカード",
+      "parallax": "パララックス — 速度の違うレイヤー",
+      "glass": "グラスモーション — 色の上を漂う半透明パネル",
+      "spinner": "スピナー — 待ち時間の回る太陽",
+      "shimmer": "スケルトン＋シマー — プレースホルダーを走る光",
+      "progress": "プログレスバー — 進み具合を見える化",
+      "countUp": "カウントアップ — 上がっていく数字",
+      "chart": "アニメーションチャート — 伸びていくバー",
+      "drag": "ドラッグ＆ドロップ — つかんで動かす",
+      "snapEdge": "エッジスナップ — 離すと近い端にピタッ",
+      "reorder": "並べ替え — ドラッグで順序を変更",
+      "spring": "スプリング＆バウンス — 弾むような弾性",
+      "swipe": "スワイプマッチ — ドラッグで傾き、スタンプが現れます",
+      "momentum": "慣性の減速 — 速い回転がやさしく止まります",
+      "tear": "チケット破り — ミシン目に沿ってビリッ",
+      "stamp": "ゴム印 — ずっしり押されて弾みます",
+      "confetti": "紙吹雪 — お祝いのバースト",
+      "firework": "花火 — 何度も開くフィナーレ",
+      "sparkles": "スパークル — きらめく報酬の粒子",
+      "rewardBox": "ギフトボックス開封 — サプライズを開ける",
+      "xpGain": "XP獲得 — 浮かぶ+XPとカウントアップ",
+      "levelUp": "レベルアップ — 全画面の達成演出",
+      "ambient": "背景パーティクル — きらめき・雪・雨"
+    }
+  },
+  "pwa": {
+    "iosHint": "iPhoneでは共有ボタンから「ホーム画面に追加」を選んでください。"
+  },
+  "levels": {
+    "title": "レベル報酬",
+    "subtitle": "レベルを上げて称号・カードテーマ・HUDイラストを解放しよう。",
+    "current": "あなたの称号",
+    "earnTitle": "XPの稼ぎ方",
+    "earn": {
+      "ticket": "クエストチケットを切る",
+      "badge": "バッジ報酬ボックスを開ける",
+      "save": "クエストを保存（クエストごとに1日1回）",
+      "check": "チェックリスト項目にチェック",
+      "checkAll": "チェックリストを全部完了"
+    },
+    "xpValue": "+{xp} XP",
+    "themesTitle": "カードテーマ",
+    "scenesTitle": "HUDイラスト",
+    "titlesTitle": "称号",
+    "random": "ランダム",
+    "randomHint": "起動のたびに解放済みからランダム",
+    "lockedAt": "Lv.{level}",
+    "inUse": "使用中",
+    "themes": {
+      "classic": "クラシックパステル",
+      "sorbet": "シャーベット",
+      "cotton": "綿あめ",
+      "sunset": "夕焼け",
+      "forest": "森のミント"
+    },
+    "titles": {
+      "1": "週末ルーキー探検家",
+      "2": "好奇心の散歩人",
+      "3": "ほっこりプランナー",
+      "4": "道しるべ見習い",
+      "5": "クエスト探検家",
+      "6": "週末レンジャー",
+      "7": "冒険のエース",
+      "8": "思い出コレクター",
+      "9": "週末の伝説",
+      "10": "クエストマスター"
+    }
+  },
+  "login": {
+    "title": "おかえりなさい",
+    "subtitle": "ログインして週末クエストの続きをしましょう。",
+    "google": "Googleで続ける",
+    "googleDemoNote": "デモモード（このコンピューターのみ）：好きなGmailアドレスを入力してください。",
+    "googleDemoPlaceholder": "you@gmail.com",
+    "googleDemoContinue": "続ける",
+    "or": "または",
+    "tabEmail": "メール",
+    "tabPhone": "携帯電話番号",
+    "idTabs": "ログイン方法",
+    "emailLabel": "メールアドレス",
+    "emailPlaceholder": "you@example.com",
+    "phoneLabel": "携帯電話番号",
+    "countryCode": "国番号",
+    "phonePlaceholder": "10 1234 5678",
+    "passwordLabel": "パスワード",
+    "passwordPlaceholder": "パスワードを入力",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを隠す",
+    "submit": "ログイン",
+    "firstTime": "はじめての方は",
+    "signupLink": "新規登録",
+    "guestStart": "ゲストで始める",
+    "guestEnter": "ゲストで入る"
+  },
+  "signup": {
+    "title": "アカウント作成",
+    "subtitle": "登録方法を選んでください。",
+    "withEmail": "メールで登録",
+    "withEmailHint": "メールアドレスはIDとしてのみ使います。認証は不要です。",
+    "withPhone": "携帯電話番号で登録",
+    "withPhoneHint": "電話番号はIDとしてのみ使います。SMS認証は不要です。",
+    "emailTitle": "メールで登録",
+    "phoneTitle": "携帯電話番号で登録",
+    "formSubtitle": "認証なしで、すぐにゲームを始められます。",
+    "passwordConfirm": "パスワード（確認）",
+    "passwordConfirmPlaceholder": "もう一度入力",
+    "passwordHint": "8文字以上にしてください。",
+    "strengthLabel": "強度",
+    "strength": {
+      "1": "弱い",
+      "2": "ふつう",
+      "3": "良い",
+      "4": "とても強い"
+    },
+    "submit": "登録する",
+    "haveAccount": "すでにアカウントをお持ちですか？",
+    "loginLink": "ログイン"
+  },
+  "authErrors": {
+    "invalid_input": "入力内容を確認してください。",
+    "invalid_email": "正しいメールアドレスを入力してください。",
+    "invalid_phone": "正しい携帯電話番号を入力してください。",
+    "invalid_nickname": "12文字以内のニックネームを入力してください。",
+    "invalid_credentials": "IDまたはパスワードが正しくありません。",
+    "already_registered": "このIDはすでに登録されています。ログインしてください。",
+    "rate_limited": "試行回数が多すぎます。数分後にもう一度お試しください。",
+    "wrong_password": "現在のパスワードが正しくありません。",
+    "no_password": "このアカウントにはパスワードがありません。",
+    "google_not_configured": "Googleログインはまだ設定されていません。",
+    "google_unverified": "Googleアカウントを確認できませんでした。",
+    "google_cancelled": "Googleログインがキャンセルされました。",
+    "unauthorized": "もう一度ログインしてください。",
+    "network": "サーバーに接続できません。通信環境を確認してください。",
+    "passwordShort": "8文字以上で入力してください。",
+    "passwordLong": "64文字以内で入力してください。",
+    "passwordMismatch": "パスワードが一致しません。",
+    "passwordRequired": "パスワードを入力してください。",
+    "emailRequired": "メールアドレスを入力してください。",
+    "phoneRequired": "携帯電話番号を入力してください。",
+    "countryRequired": "国番号を入力してください。"
+  },
+  "mypage": {
+    "title": "マイページ",
+    "subtitle": "あなたのアカウントと過去の検索です。",
+    "account": "アカウント",
+    "id": "ID",
+    "password": "パスワード",
+    "passwordNote": "パスワードは暗号化して保存されるため表示できません。いつでも変更できます。",
+    "changePassword": "パスワードを変更",
+    "currentPassword": "現在のパスワード",
+    "newPassword": "新しいパスワード",
+    "confirmNew": "新しいパスワード（確認）",
+    "savePassword": "新しいパスワードを保存",
+    "cancel": "キャンセル",
+    "noPasswordGoogle": "Googleでログインしているため、管理するパスワードはありません。",
+    "noPasswordGuest": "ゲストアカウントにはパスワードがありません。",
+    "provider": {
+      "google": "Google",
+      "email": "メール",
+      "phone": "携帯電話番号",
+      "guest": "ゲスト"
+    },
+    "keepUntil": "データは{date}まで保存されます。",
+    "guestNote": "ゲストのデータはニックネーム作成から72時間後に削除されます。",
+    "memberNote": "会員のデータは最後のログインから100日間保存されます。",
+    "historyTitle": "検索履歴",
+    "historyEmpty": "まだ検索履歴がありません。カードを選んで最初のクエストを始めましょう！",
+    "historyLoading": "検索履歴を読み込み中...",
+    "historyError": "検索履歴を読み込めませんでした。",
+    "historyCount": "クエスト{count}件",
+    "view": "結果を見る",
+    "viewHint": "この提案をもう一度開く",
+    "logout": "ログアウト",
+    "deleteAccount": "アカウントを削除",
+    "deleteConfirm": "アカウント、進行状況、検索履歴をすべて削除しますか？ 元に戻せません。",
+    "deleteYes": "はい、すべて削除します",
+    "sources": {
+      "gemini": "AIのおすすめ",
+      "mock": "厳選おすすめ"
+    }
+  },
+  "guest": {
+    "title": "ニックネームを決めてください",
+    "subtitle": "ニックネームがゲストIDになり、タイプに合わせて提案します。",
+    "keepNote": "ゲストの記録は72時間保存され、その後削除されます。"
+  }
+}

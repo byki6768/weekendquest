@@ -1,0 +1,523 @@
+{
+  "app": {
+    "name": "Weekend Quest!",
+    "tagline": "What should I do this weekend?"
+  },
+  "common": {
+    "back": "Back",
+    "close": "Close",
+    "retry": "Try again",
+    "continue": "Continue",
+    "replay": "Replay",
+    "gotIt": "Got it",
+    "restart": "Start over",
+    "loading": "Loading"
+  },
+  "hud": {
+    "level": "Lv.{level}",
+    "xp": "{xp} XP",
+    "xpToNext": "{xp} XP to next level",
+    "xpProgress": "{xp} / {total} XP",
+    "questLevel": "Quest Level",
+    "pocket": "Saved Pocket",
+    "language": "Language",
+    "levelsOpen": "Open level rewards",
+    "myPage": "My Page"
+  },
+  "lobby": {
+    "title": "Pick your weekend card",
+    "subtitle": "Drag cards to reorder. Tap one to start your quest.",
+    "spin": "Gacha Spin",
+    "reset": "Reset Order",
+    "stack": "Stack",
+    "expand": "Expand",
+    "dragHandle": "Drag to reorder",
+    "start": "Start quest",
+    "preview": "Preview",
+    "cardsLabel": "Weekend quest cards",
+    "step": "Step"
+  },
+  "categories": {
+    "aiChoice": {
+      "name": "Just Let AI Choose",
+      "tagline": "Spin the gacha and let fate decide"
+    },
+    "hobby": {
+      "name": "My Own Hobby",
+      "tagline": "Recharge with something you love"
+    },
+    "friends": {
+      "name": "Outing with Friends",
+      "tagline": "Cafe or restaurant with your crew"
+    },
+    "movie": {
+      "name": "Home Movie Night",
+      "tagline": "Cozy couch, great film"
+    },
+    "domestic": {
+      "name": "Domestic Trip",
+      "tagline": "A refreshing getaway close to home"
+    },
+    "overseas": {
+      "name": "Best-Value Overseas Trip",
+      "tagline": "Big adventure, smart budget"
+    },
+    "cafe": {
+      "name": "Solo Cafe Hopping",
+      "tagline": "Slow sips, quiet corners"
+    }
+  },
+  "gacha": {
+    "title": "Weekend Gacha Roulette",
+    "subtitle": "Let fate pick your quest!",
+    "idle": "Press spin and see where your weekend takes you.",
+    "spin": "Spin",
+    "spinning": "Spinning...",
+    "again": "Spin again",
+    "go": "Go with this quest!",
+    "winnerLabel": "Your weekend quest"
+  },
+  "menu": {
+    "open": "Open menu",
+    "close": "Close menu",
+    "language": "Language",
+    "layout": "Layout",
+    "passport": "Stamp Passport",
+    "badges": "Badges",
+    "lab": "Animation Lab",
+    "reset": "Reset Order",
+    "home": "Lobby",
+    "install": "Install app",
+    "levels": "Level Rewards",
+    "myPage": "My Page"
+  },
+  "layout": {
+    "auto": "Auto",
+    "mobile_portrait": "Phone Portrait",
+    "mobile_landscape": "Phone Landscape",
+    "desktop": "Desktop"
+  },
+  "auth": {
+    "title": "Welcome, Guest!",
+    "subtitle": "Create a nickname and set your MBTI so quests fit you.",
+    "nicknameLabel": "Nickname",
+    "nicknamePlaceholder": "e.g. SunnyFox",
+    "nicknameError": "Please enter a nickname first.",
+    "nicknameTooLong": "Use 12 characters or fewer.",
+    "mbtiTitle": "Your MBTI",
+    "mbtiHint": "Tap a card to flip it.",
+    "yourType": "Your type",
+    "save": "Save & continue",
+    "guest": "Guest"
+  },
+  "mbti": {
+    "E": "Extrovert",
+    "I": "Introvert",
+    "N": "Intuitive",
+    "S": "Sensing",
+    "F": "Feeling",
+    "T": "Thinking",
+    "P": "Perceiving",
+    "J": "Judging",
+    "axis": {
+      "ei": "Energy",
+      "ns": "Information",
+      "ft": "Decisions",
+      "pj": "Lifestyle"
+    }
+  },
+  "timeframe": {
+    "title": "When is your quest?",
+    "subtitle": "Tune your energy, then pick your time.",
+    "energyTitle": "Today's energy",
+    "energyHint": "Slide to match your weekend mood.",
+    "energyLabel": "Energy level",
+    "tiers": {
+      "low": "Recharge mode",
+      "mid": "Easygoing",
+      "high": "Ready to roam",
+      "max": "Full power!"
+    },
+    "chipsTitle": "Pick a timeframe",
+    "chips": {
+      "ai": "AI's Choice",
+      "fri": "Friday",
+      "sat": "Saturday",
+      "sun": "Sunday",
+      "weekend": "Weekend",
+      "fri_sun": "Fri–Sun (3 Days)"
+    },
+    "find": "Find my quest"
+  },
+  "loading": {
+    "title": "Finding your perfect weekend...",
+    "hint1": "Reading your vibe",
+    "hint2": "Matching your energy",
+    "hint3": "Polishing the best ideas",
+    "error": "We could not fetch ideas right now.",
+    "sourceGemini": "Powered by Gemini",
+    "sourceMock": "Curated picks (demo mode)"
+  },
+  "suggestions": {
+    "title": "Your quest picks",
+    "subtitle": "Swipe right to like, left to pass.",
+    "like": "LIKE",
+    "pass": "PASS",
+    "inspect": "Inspect Guide",
+    "passBtn": "Pass",
+    "likeBtn": "Like",
+    "pocket": "Saved Pocket",
+    "pocketEmpty": "Nothing saved yet. Swipe right on ideas you love!",
+    "done": "All caught up!",
+    "doneBody": "You saved {count} quest(s). Pick one to inspect or start over.",
+    "startOver": "Start over",
+    "toLobby": "Back to lobby",
+    "vibe": "Vibe",
+    "days": {
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "remaining": "{count} left",
+    "upNext": "Up next",
+    "hint": "Drag the card or use the buttons."
+  },
+  "report": {
+    "back": "Back to picks",
+    "steps": "How to enjoy it",
+    "checklist": "Before you go",
+    "checklistProgress": "{done}/{total} ready",
+    "tip": "Weekend mood tip",
+    "vibe": "Vibe score",
+    "duration": "Duration",
+    "budget": "Budget",
+    "credit": "Photo by {name} on Pexels",
+    "providedBy": "Photos provided by Pexels",
+    "photoPlaceholder": "Photos appear once a Pexels key is added",
+    "save": "Save this quest",
+    "saved": "Saved - tap to remove",
+    "ticketTitle": "Boarding pass",
+    "ticketFrom": "Weekend",
+    "ticketHint": "Drag the scissors along the dotted line to start your quest",
+    "ticketPass": "Pass No.",
+    "ticketTorn": "Quest started!",
+    "ticketAlready": "This quest is already stamped in your passport.",
+    "openPassport": "Open Stamp Passport",
+    "xpGain": "+{xp} XP",
+    "stampLabel": "STARTED",
+    "handle": "Scissors handle. Drag right, or press Enter, to tear the ticket."
+  },
+  "passport": {
+    "title": "Weekend Stamp Passport",
+    "subtitle": "Every torn ticket leaves a stamp.",
+    "empty": "No stamps yet. Tear your first ticket to collect one!",
+    "stampedOn": "Stamped on {date}",
+    "xpEarned": "XP earned",
+    "statStamps": "Stamps",
+    "statXp": "Total XP",
+    "statLevel": "Level",
+    "chartTitle": "XP by category",
+    "noData": "Nothing to chart yet"
+  },
+  "badges": {
+    "title": "Achievement Badges",
+    "subtitle": "Hidden badges unlock as you explore.",
+    "locked": "Locked",
+    "unlocked": "Unlocked",
+    "howTo": "How to unlock",
+    "items": {
+      "neatFreak": {
+        "name": "Neat Freak Organizer",
+        "desc": "Reorder the wallet cards 3 times."
+      },
+      "curiousExplorer": {
+        "name": "Curious Explorer",
+        "desc": "Tap the floating menu 5 times in a row."
+      },
+      "fateSeeker": {
+        "name": "Fate Seeker",
+        "desc": "Spin the Weekend Gacha Roulette."
+      },
+      "weekendPioneer": {
+        "name": "Weekend Pioneer",
+        "desc": "Tear your very first ticket."
+      }
+    }
+  },
+  "reward": {
+    "title": "Hidden badge unlocked!",
+    "tap": "Tap the box to open it",
+    "earned": "You earned",
+    "bonus": "+{xp} XP bonus",
+    "cta": "Awesome!"
+  },
+  "levelUp": {
+    "title": "LEVEL UP!",
+    "subtitle": "You reached Level {level}",
+    "cta": "Keep going",
+    "newTitle": "New title",
+    "unlockedTheme": "New card theme: {name}",
+    "unlockedScenes": "{count} new HUD scenes",
+    "viewRewards": "See rewards"
+  },
+  "toast": {
+    "orderReset": "Order restored to 01–07",
+    "orderSaved": "New card order saved",
+    "questSaved": "Saved to your pocket!",
+    "questUnsaved": "Removed from your pocket",
+    "badge": "New badge: {name}",
+    "langChanged": "Language: {lang}",
+    "layoutChanged": "Layout: {layout}",
+    "stamped": "Stamp collected!",
+    "profileSaved": "Welcome aboard, {name}!",
+    "error": "Something went wrong. Please try again.",
+    "xpGain": "+{xp} XP",
+    "questSavedXp": "Saved to your pocket! +{xp} XP",
+    "checklistDone": "Checklist complete! +{xp} XP",
+    "themeChanged": "Card theme changed",
+    "passwordChanged": "Password updated",
+    "loggedOut": "You're logged out",
+    "sessionExpired": "Your session ended. Please log in again.",
+    "welcomeBack": "Welcome back!",
+    "accountCreated": "Account created. Welcome aboard!",
+    "accountDeleted": "Your account was deleted"
+  },
+  "spotlight": {
+    "title": "Try the gacha!",
+    "body": "Spin the roulette and let fate pick your weekend quest."
+  },
+  "lab": {
+    "title": "Animation Lab",
+    "subtitle": "Every signature and core UI motion, ready to replay.",
+    "replay": "Replay",
+    "demoAction": "Try it",
+    "motion": "Motion",
+    "motionOptions": {
+      "system": "System",
+      "full": "Full",
+      "reduced": "Reduced"
+    },
+    "ambient": "Ambient effects",
+    "ambientOptions": {
+      "off": "Off",
+      "sparkle": "Sparkle",
+      "snow": "Snow",
+      "rain": "Rain"
+    },
+    "groups": {
+      "navigation": "Navigation",
+      "feedback": "Feedback",
+      "attention": "Attention",
+      "state": "State & depth",
+      "loading": "Loading & data",
+      "physics": "Physics & drag",
+      "reward": "Reward",
+      "ambient": "Ambient"
+    },
+    "items": {
+      "slide": "Slide & Fade — screens glide in the direction of travel",
+      "hero": "Hero / Shared Element — a card expands into the next screen",
+      "drawer": "Drawer Menu — a panel slides in from the edge",
+      "accordion": "Accordion — collapse and expand details",
+      "scaleDown": "Scale Down — tactile press feedback",
+      "ripple": "Ripple — a wave from the touch point",
+      "shake": "Shake — horizontal error feedback",
+      "toast": "Toast — a transient status message",
+      "badgeBounce": "Badge Bounce — a counter that hops when it changes",
+      "breathing": "Breathing Halo — a calm, continuous call to action",
+      "pulse": "Pulse — a quick heartbeat for new things",
+      "glow": "Hover Glow — light that follows your pointer",
+      "floating": "Floating — a gentle levitation",
+      "wobble": "Wobble — a playful attention shake",
+      "spotlight": "Spotlight — dim everything but one target",
+      "flip": "3D Flip Card — front and back via rotateY",
+      "morph": "SVG Morphing — a mood face that changes shape",
+      "liquid": "Liquid Wave — water rising in a gauge",
+      "gradientMotion": "Gradient Motion — a flowing color field",
+      "tilt": "3D Tilt + Light Sheen — a card that leans toward you",
+      "parallax": "Parallax — layers moving at different speeds",
+      "glass": "Glass Motion — frosted panels drifting over color",
+      "spinner": "Spinner — a spinning sun for waiting",
+      "shimmer": "Skeleton + Shimmer — light sweeping a placeholder",
+      "progress": "Progress Bar — a visible sense of progress",
+      "countUp": "Count Up — numbers that climb",
+      "chart": "Animated Chart — bars growing into place",
+      "drag": "Drag & Drop — grab and move any object",
+      "snapEdge": "Edge Snapping — release near an edge to magnet-snap",
+      "reorder": "Reorder — drag items to change the order",
+      "spring": "Spring & Bounce — elastic motion with overshoot",
+      "swipe": "Swipe Match — tilt and stamp as you drag",
+      "momentum": "Momentum Deceleration — a fast spin that slows gently",
+      "tear": "Tear-to-Start — rip along the perforation",
+      "stamp": "Rubber Stamp Slam — a heavy landing with a bounce",
+      "confetti": "Confetti — a burst of celebration",
+      "firework": "Firework — a grand multi-burst finale",
+      "sparkles": "Sparkles — twinkling reward particles",
+      "rewardBox": "Reward Box Unbox — open a surprise gift",
+      "xpGain": "XP Gain — floating +XP with count up",
+      "levelUp": "Level Up — a full-screen achievement moment",
+      "ambient": "Ambient Particles — sparkle, snow or rain backdrop"
+    }
+  },
+  "pwa": {
+    "iosHint": "On iPhone, tap Share, then Add to Home Screen."
+  },
+  "levels": {
+    "title": "Level Rewards",
+    "subtitle": "Level up to unlock titles, card themes and HUD scenes.",
+    "current": "Your title",
+    "earnTitle": "How to earn XP",
+    "earn": {
+      "ticket": "Tear a quest ticket",
+      "badge": "Open a badge reward box",
+      "save": "Save a quest (once a day per quest)",
+      "check": "Tick a checklist item",
+      "checkAll": "Finish a whole checklist"
+    },
+    "xpValue": "+{xp} XP",
+    "themesTitle": "Card themes",
+    "scenesTitle": "HUD scenes",
+    "titlesTitle": "Titles",
+    "random": "Random",
+    "randomHint": "A random unlocked scene on every start",
+    "lockedAt": "Lv.{level}",
+    "inUse": "In use",
+    "themes": {
+      "classic": "Classic Pastel",
+      "sorbet": "Sorbet",
+      "cotton": "Cotton Candy",
+      "sunset": "Sunset Glow",
+      "forest": "Forest Mint"
+    },
+    "titles": {
+      "1": "Rookie Explorer",
+      "2": "Curious Wanderer",
+      "3": "Cozy Planner",
+      "4": "Trail Spotter",
+      "5": "Quest Seeker",
+      "6": "Weekend Ranger",
+      "7": "Adventure Ace",
+      "8": "Memory Maker",
+      "9": "Weekend Legend",
+      "10": "Quest Master"
+    }
+  },
+  "login": {
+    "title": "Welcome back",
+    "subtitle": "Log in to pick up your weekend quests.",
+    "google": "Continue with Google",
+    "googleDemoNote": "Demo mode (this computer only): type any Gmail address.",
+    "googleDemoPlaceholder": "you@gmail.com",
+    "googleDemoContinue": "Continue",
+    "or": "or",
+    "tabEmail": "Email",
+    "tabPhone": "Mobile number",
+    "idTabs": "Log in with",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "phoneLabel": "Mobile number",
+    "countryCode": "Country code",
+    "phonePlaceholder": "10 1234 5678",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Your password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "submit": "Log in",
+    "firstTime": "First time here?",
+    "signupLink": "Sign up",
+    "guestStart": "Start as guest",
+    "guestEnter": "Enter as guest"
+  },
+  "signup": {
+    "title": "Create your account",
+    "subtitle": "Choose how you want to sign up.",
+    "withEmail": "Sign up with email",
+    "withEmailHint": "Your email is only your ID. No verification needed.",
+    "withPhone": "Sign up with mobile number",
+    "withPhoneHint": "Your number is only your ID. No SMS code needed.",
+    "emailTitle": "Sign up with email",
+    "phoneTitle": "Sign up with mobile number",
+    "formSubtitle": "No verification step. You can start playing right away.",
+    "passwordConfirm": "Confirm password",
+    "passwordConfirmPlaceholder": "Type it again",
+    "passwordHint": "At least 8 characters.",
+    "strengthLabel": "Strength",
+    "strength": {
+      "1": "Weak",
+      "2": "Okay",
+      "3": "Good",
+      "4": "Strong"
+    },
+    "submit": "Sign up",
+    "haveAccount": "Already have an account?",
+    "loginLink": "Log in"
+  },
+  "authErrors": {
+    "invalid_input": "Please check what you entered.",
+    "invalid_email": "Enter a valid email address.",
+    "invalid_phone": "Enter a valid mobile number.",
+    "invalid_nickname": "Enter a nickname of up to 12 characters.",
+    "invalid_credentials": "The ID or password is incorrect.",
+    "already_registered": "This ID is already registered. Try logging in instead.",
+    "rate_limited": "Too many attempts. Please wait a few minutes.",
+    "wrong_password": "The current password is incorrect.",
+    "no_password": "This account has no password.",
+    "google_not_configured": "Google login isn't set up yet.",
+    "google_unverified": "Google couldn't verify this account.",
+    "google_cancelled": "Google sign-in was cancelled.",
+    "unauthorized": "Please log in again.",
+    "network": "Can't reach the server. Check your connection.",
+    "passwordShort": "Use at least 8 characters.",
+    "passwordLong": "Use 64 characters or fewer.",
+    "passwordMismatch": "The passwords don't match.",
+    "passwordRequired": "Enter your password.",
+    "emailRequired": "Enter your email.",
+    "phoneRequired": "Enter your mobile number.",
+    "countryRequired": "Enter a country code."
+  },
+  "mypage": {
+    "title": "My Page",
+    "subtitle": "Your account and past searches.",
+    "account": "Account",
+    "id": "ID",
+    "password": "Password",
+    "passwordNote": "Passwords are stored encrypted, so they can't be shown. You can change yours any time.",
+    "changePassword": "Change password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmNew": "Confirm new password",
+    "savePassword": "Save new password",
+    "cancel": "Cancel",
+    "noPasswordGoogle": "You signed in with Google, so there is no password to manage here.",
+    "noPasswordGuest": "Guest accounts have no password.",
+    "provider": {
+      "google": "Google",
+      "email": "Email",
+      "phone": "Mobile number",
+      "guest": "Guest"
+    },
+    "keepUntil": "Your data is kept until {date}.",
+    "guestNote": "Guest data is deleted 72 hours after the nickname was created.",
+    "memberNote": "Member data is kept for 100 days after your last login.",
+    "historyTitle": "Search history",
+    "historyEmpty": "No searches yet. Pick a card to start your first quest!",
+    "historyLoading": "Loading your searches...",
+    "historyError": "Couldn't load your search history.",
+    "historyCount": "{count} quests",
+    "view": "View results",
+    "viewHint": "Open these suggestions again",
+    "logout": "Log out",
+    "deleteAccount": "Delete my account",
+    "deleteConfirm": "Delete your account, progress and search history? This can't be undone.",
+    "deleteYes": "Yes, delete everything",
+    "sources": {
+      "gemini": "AI picks",
+      "mock": "Curated picks"
+    }
+  },
+  "guest": {
+    "title": "Pick your nickname",
+    "subtitle": "Your nickname is your guest ID, and your type shapes the suggestions.",
+    "keepNote": "Guest progress is kept for 72 hours, then deleted."
+  }
+}

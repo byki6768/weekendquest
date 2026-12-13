@@ -1,0 +1,164 @@
+{
+  "hobby-1": {
+    "title": "Clay & Calm Pottery Session",
+    "summary": "Shape a tiny bowl with your own hands and let the week melt away.",
+    "duration": "3 hours",
+    "budget": "~$35",
+    "steps": ["Book a beginner pottery studio nearby.", "Center the clay and shape your piece slowly.", "Pick a glaze color and plan your pickup day."],
+    "checklist": ["Reserve a studio slot", "Wear clothes that can get messy", "Bring a tote for your finished piece"],
+    "moodTip": "Imperfect is perfect. Your bowl will be one of a kind."
+  },
+  "hobby-2": {
+    "title": "Sunrise Sketch Walk",
+    "summary": "Wander a quiet park with a sketchbook and draw whatever catches your eye.",
+    "duration": "2 hours",
+    "budget": "~$10",
+    "steps": ["Pick a park and arrive near sunrise.", "Draw three quick sketches of small details.", "Finish with a warm drink and add colors."],
+    "checklist": ["Pack a sketchbook and pencils", "Check the sunrise time", "Bring a thermos of tea"],
+    "moodTip": "Draw what you feel, not what you see."
+  },
+  "hobby-3": {
+    "title": "Home Bake-Off Afternoon",
+    "summary": "Bake something simple, fill the house with the smell, and eat it warm.",
+    "duration": "3 hours",
+    "budget": "~$20",
+    "steps": ["Choose an easy recipe like cookies or scones.", "Put on a playlist and bake at your own pace.", "Plate it nicely and share a slice with someone."],
+    "checklist": ["Check your ingredients", "Preheat the oven", "Pick a feel-good playlist"],
+    "moodTip": "The smell of fresh baking is a free mood booster."
+  },
+  "friends-1": {
+    "title": "Brunch & Board-Game Cafe",
+    "summary": "Start with a slow brunch, then challenge your friends to a few friendly games.",
+    "duration": "4 hours",
+    "budget": "~$30",
+    "steps": ["Reserve a brunch table for late morning.", "Walk to a nearby board-game cafe.", "Play two quick games and vote on the winner."],
+    "checklist": ["Message your friends a time", "Reserve a table", "Charge your phone for photos"],
+    "moodTip": "Loser buys the next round of drinks."
+  },
+  "friends-2": {
+    "title": "Rooftop Sunset Dinner",
+    "summary": "Golden hour, good food, great company. Catch the sunset with your crew.",
+    "duration": "3 hours",
+    "budget": "~$45",
+    "steps": ["Book a rooftop spot about an hour before sunset.", "Order a few dishes to share.", "Toast as the sky changes color."],
+    "checklist": ["Check the sunset time", "Bring a light jacket", "Share the location with everyone"],
+    "moodTip": "Put the phones down for one full toast."
+  },
+  "friends-3": {
+    "title": "Street-Food Market Crawl",
+    "summary": "Graze your way through a night market with friends and vote on the best bite.",
+    "duration": "3 hours",
+    "budget": "~$25",
+    "steps": ["Meet at the market entrance at dusk.", "Each person picks one dish for the group.", "Rate every bite from 1 to 10 and crown a champion."],
+    "checklist": ["Bring small cash", "Wear comfy shoes", "Keep napkins handy"],
+    "moodTip": "Go hungry and share everything."
+  },
+  "movie-1": {
+    "title": "Cozy Classics Marathon",
+    "summary": "Three beloved movies, one big blanket, and zero plans.",
+    "duration": "5 hours",
+    "budget": "~$8",
+    "steps": ["Pick three feel-good classics.", "Build a blanket nest with snacks within reach.", "Take a short stretch break between films."],
+    "checklist": ["Choose the movie list", "Stock easy snacks", "Silence your notifications"],
+    "moodTip": "A weekend can be fully spent on the couch. That is allowed."
+  },
+  "movie-2": {
+    "title": "Home Cinema Popcorn Bar",
+    "summary": "Turn the living room into a mini theater with a popcorn bar and dimmed lights.",
+    "duration": "3 hours",
+    "budget": "~$15",
+    "steps": ["Set up a popcorn bar with three toppings.", "Dim the lights and raise the volume a little.", "Pick a film and vote on the best topping."],
+    "checklist": ["Buy popcorn kernels", "Prepare toppings", "Test the sound and screen"],
+    "moodTip": "Intermission snacks make it feel like the real thing."
+  },
+  "movie-3": {
+    "title": "Animated Feel-Good Double Feature",
+    "summary": "Two heartwarming animated films that feel like a hug.",
+    "duration": "4 hours",
+    "budget": "~$6",
+    "steps": ["Choose two animated films you loved as a kid.", "Make a pot of warm tea or cocoa.", "Write down one line you loved from each film."],
+    "checklist": ["Pick two films", "Prepare a warm drink", "Grab a soft blanket"],
+    "moodTip": "Rewatching old favorites is a cozy kind of time travel."
+  },
+  "domestic-1": {
+    "title": "Seaside Drive & Fresh Seafood",
+    "summary": "Follow the coastline, stop at a viewpoint, and finish with a seafood lunch.",
+    "duration": "8 hours",
+    "budget": "~$90",
+    "steps": ["Leave early and take the coastal road.", "Stop at two scenic viewpoints for photos.", "Have a seafood lunch by the harbor."],
+    "checklist": ["Check the route and traffic", "Fill up the tank", "Pack sunglasses and a playlist"],
+    "moodTip": "Roll the windows down at least once."
+  },
+  "domestic-2": {
+    "title": "Forest Cabin Reset",
+    "summary": "Swap screens for trees. A quiet cabin stay with a morning forest walk.",
+    "duration": "2 days",
+    "budget": "~$130",
+    "steps": ["Book a cabin with a view.", "Take a slow forest walk before breakfast.", "Cook a simple dinner and stargaze."],
+    "checklist": ["Reserve the cabin", "Pack warm layers", "Download offline maps"],
+    "moodTip": "Leave one hour fully unplanned."
+  },
+  "domestic-3": {
+    "title": "Traditional Village Stroll",
+    "summary": "Wander old streets, try local snacks, and take your time with tea.",
+    "duration": "6 hours",
+    "budget": "~$50",
+    "steps": ["Arrive in the morning to beat the crowds.", "Walk the main lanes and visit a small gallery.", "Rest at a tea house with a local treat."],
+    "checklist": ["Check opening hours", "Wear walking shoes", "Charge your camera"],
+    "moodTip": "Slow walking reveals the best details."
+  },
+  "overseas-1": {
+    "title": "Osaka Street-Food Weekender",
+    "summary": "A short hop abroad for neon lights, takoyaki, and late-night snacks.",
+    "duration": "3 days",
+    "budget": "~$450",
+    "steps": ["Book an early flight and a central stay.", "Eat your way through the main food streets.", "Spend the last evening at a local izakaya."],
+    "checklist": ["Check passport validity", "Compare flight prices", "Download a translation app"],
+    "moodTip": "Say yes to the longest queue. It is usually worth it."
+  },
+  "overseas-2": {
+    "title": "Taipei Night Market & Tea",
+    "summary": "Lantern-lit markets, bubble tea, and a hillside tea house at sunset.",
+    "duration": "3 days",
+    "budget": "~$400",
+    "steps": ["Fly out Friday night and settle in.", "Explore two night markets on Saturday.", "Sunday: a tea house in the hills."],
+    "checklist": ["Book flights early", "Get a transit card", "Pack a light rain jacket"],
+    "moodTip": "Try one thing you cannot pronounce."
+  },
+  "overseas-3": {
+    "title": "Fukuoka Onsen Escape",
+    "summary": "A budget-friendly hot spring weekend with ramen and gentle city strolls.",
+    "duration": "3 days",
+    "budget": "~$480",
+    "steps": ["Land and drop your bags at the stay.", "Enjoy a hot spring bath in the evening.", "Finish with a late ramen bowl."],
+    "checklist": ["Reserve an onsen stay", "Learn basic onsen etiquette", "Pack a small towel"],
+    "moodTip": "Slow down. The water does the work."
+  },
+  "cafe-1": {
+    "title": "Hidden Alley Cafe Crawl",
+    "summary": "Find three tucked-away cafes and order one signature drink at each.",
+    "duration": "4 hours",
+    "budget": "~$20",
+    "steps": ["Save three cafes within walking distance.", "Order the house special at each stop.", "Write one sentence about each place in a journal."],
+    "checklist": ["Save cafes on a map", "Bring a notebook", "Carry a small tote"],
+    "moodTip": "Sit by the window. The light is free."
+  },
+  "cafe-2": {
+    "title": "Bookstore & Coffee Pairing",
+    "summary": "Browse a bookstore, pick one book, and read the first chapter over coffee.",
+    "duration": "3 hours",
+    "budget": "~$25",
+    "steps": ["Wander the shelves with no goal.", "Choose one book by its cover.", "Read a chapter at a nearby cafe."],
+    "checklist": ["Pick a bookstore", "Bring a bookmark", "Silence your phone"],
+    "moodTip": "Judge a book by its cover just this once."
+  },
+  "cafe-3": {
+    "title": "Dessert Cafe Photo Walk",
+    "summary": "Sweet treats and pretty corners. Collect photos and flavors in one afternoon.",
+    "duration": "4 hours",
+    "budget": "~$30",
+    "steps": ["Choose two dessert cafes near each other.", "Order one dessert and one drink at each.", "Take your favorite photo and share it."],
+    "checklist": ["Check opening hours", "Charge your phone", "Pick a favorite filter"],
+    "moodTip": "Eat first, photograph second (or at least quickly)."
+  }
+}

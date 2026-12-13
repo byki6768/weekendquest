@@ -1,0 +1,523 @@
+{
+  "app": {
+    "name": "Weekend Quest!",
+    "tagline": "이번 주말엔 뭘 하지?"
+  },
+  "common": {
+    "back": "뒤로",
+    "close": "닫기",
+    "retry": "다시 시도",
+    "continue": "계속",
+    "replay": "다시 재생",
+    "gotIt": "확인",
+    "restart": "처음부터",
+    "loading": "불러오는 중"
+  },
+  "hud": {
+    "level": "Lv.{level}",
+    "xp": "{xp} XP",
+    "xpToNext": "다음 레벨까지 {xp} XP",
+    "xpProgress": "{xp} / {total} XP",
+    "questLevel": "퀘스트 레벨",
+    "pocket": "찜 포켓",
+    "language": "언어",
+    "levelsOpen": "레벨 보상 열기",
+    "myPage": "마이페이지"
+  },
+  "lobby": {
+    "title": "이번 주말 카드를 골라요",
+    "subtitle": "카드를 드래그해 순서를 바꾸고, 탭해서 퀘스트를 시작하세요.",
+    "spin": "가챠 돌리기",
+    "reset": "순서 초기화",
+    "stack": "겹치기",
+    "expand": "펼치기",
+    "dragHandle": "드래그해서 순서 변경",
+    "start": "퀘스트 시작",
+    "preview": "미리보기",
+    "cardsLabel": "주말 퀘스트 카드",
+    "step": "단계"
+  },
+  "categories": {
+    "aiChoice": {
+      "name": "그냥 AI가 선택해줘",
+      "tagline": "가챠를 돌리고 운명에 맡겨요"
+    },
+    "hobby": {
+      "name": "나만의 취미생활",
+      "tagline": "좋아하는 일로 충전해요"
+    },
+    "friends": {
+      "name": "친구랑 외출",
+      "tagline": "카페나 레스토랑에서 함께해요"
+    },
+    "movie": {
+      "name": "방구석 영화 보기",
+      "tagline": "아늑한 소파, 멋진 영화"
+    },
+    "domestic": {
+      "name": "기분 전환 국내 여행",
+      "tagline": "가까운 곳으로 떠나는 상쾌한 여행"
+    },
+    "overseas": {
+      "name": "가성비 최고 해외 여행",
+      "tagline": "알뜰하게 떠나는 큰 모험"
+    },
+    "cafe": {
+      "name": "나홀로 카페 순례",
+      "tagline": "느긋한 한 모금, 조용한 구석자리"
+    }
+  },
+  "gacha": {
+    "title": "주말 가챠 룰렛",
+    "subtitle": "운명이 퀘스트를 골라줄 거예요!",
+    "idle": "스핀을 눌러 이번 주말이 어디로 향할지 확인해요.",
+    "spin": "스핀",
+    "spinning": "돌아가는 중...",
+    "again": "다시 돌리기",
+    "go": "이 퀘스트로 갈래요!",
+    "winnerLabel": "당신의 주말 퀘스트"
+  },
+  "menu": {
+    "open": "메뉴 열기",
+    "close": "메뉴 닫기",
+    "language": "언어",
+    "layout": "화면 배치",
+    "passport": "스탬프 여권",
+    "badges": "배지",
+    "lab": "모션 도감",
+    "reset": "순서 초기화",
+    "home": "로비",
+    "install": "앱 설치",
+    "levels": "레벨 보상",
+    "myPage": "마이페이지"
+  },
+  "layout": {
+    "auto": "자동",
+    "mobile_portrait": "모바일 세로",
+    "mobile_landscape": "모바일 가로",
+    "desktop": "데스크톱"
+  },
+  "auth": {
+    "title": "게스트님, 환영해요!",
+    "subtitle": "별명과 MBTI를 설정하면 퀘스트가 더 잘 맞아요.",
+    "nicknameLabel": "별명",
+    "nicknamePlaceholder": "예: 햇살여우",
+    "nicknameError": "먼저 별명을 입력해 주세요.",
+    "nicknameTooLong": "12자 이하로 입력해 주세요.",
+    "mbtiTitle": "나의 MBTI",
+    "mbtiHint": "카드를 탭하면 뒤집혀요.",
+    "yourType": "내 유형",
+    "save": "저장하고 계속",
+    "guest": "게스트"
+  },
+  "mbti": {
+    "E": "외향형",
+    "I": "내향형",
+    "N": "직관형",
+    "S": "감각형",
+    "F": "감정형",
+    "T": "사고형",
+    "P": "인식형",
+    "J": "판단형",
+    "axis": {
+      "ei": "에너지",
+      "ns": "인식",
+      "ft": "판단",
+      "pj": "생활양식"
+    }
+  },
+  "timeframe": {
+    "title": "퀘스트는 언제인가요?",
+    "subtitle": "에너지를 맞추고 시간을 골라요.",
+    "energyTitle": "오늘의 에너지",
+    "energyHint": "슬라이더로 주말 기분을 맞춰 보세요.",
+    "energyLabel": "에너지 수준",
+    "tiers": {
+      "low": "충전 모드",
+      "mid": "느긋한 기분",
+      "high": "나갈 준비 완료",
+      "max": "에너지 폭발!"
+    },
+    "chipsTitle": "시간대 선택",
+    "chips": {
+      "ai": "AI 맘대로",
+      "fri": "금요일",
+      "sat": "토요일",
+      "sun": "일요일",
+      "weekend": "주말",
+      "fri_sun": "금토일 3일간"
+    },
+    "find": "퀘스트 찾기"
+  },
+  "loading": {
+    "title": "딱 맞는 주말을 찾는 중...",
+    "hint1": "분위기를 읽는 중",
+    "hint2": "에너지에 맞추는 중",
+    "hint3": "최고의 아이디어를 다듬는 중",
+    "error": "지금은 아이디어를 가져오지 못했어요.",
+    "sourceGemini": "Gemini 제공",
+    "sourceMock": "엄선 추천 (데모 모드)"
+  },
+  "suggestions": {
+    "title": "추천 퀘스트",
+    "subtitle": "오른쪽은 좋아요, 왼쪽은 패스!",
+    "like": "LIKE",
+    "pass": "PASS",
+    "inspect": "가이드 보기",
+    "passBtn": "패스",
+    "likeBtn": "좋아요",
+    "pocket": "찜 포켓",
+    "pocketEmpty": "아직 찜한 게 없어요. 마음에 드는 건 오른쪽으로 넘겨요!",
+    "done": "모두 확인했어요!",
+    "doneBody": "{count}개를 찜했어요. 하나를 골라 가이드를 보거나 처음부터 다시 해요.",
+    "startOver": "처음부터",
+    "toLobby": "로비로",
+    "vibe": "바이브",
+    "days": {
+      "fri": "금",
+      "sat": "토",
+      "sun": "일"
+    },
+    "remaining": "{count}개 남음",
+    "upNext": "다음 카드",
+    "hint": "카드를 드래그하거나 버튼을 눌러요."
+  },
+  "report": {
+    "back": "추천으로 돌아가기",
+    "steps": "즐기는 방법",
+    "checklist": "출발 전 체크",
+    "checklistProgress": "{done}/{total} 준비 완료",
+    "tip": "주말 무드 팁",
+    "vibe": "바이브 점수",
+    "duration": "소요 시간",
+    "budget": "예산",
+    "credit": "사진: {name} (Pexels)",
+    "providedBy": "사진 제공: Pexels",
+    "photoPlaceholder": "Pexels 키를 추가하면 사진이 표시돼요",
+    "save": "퀘스트 저장하기",
+    "saved": "저장됨 - 눌러서 해제",
+    "ticketTitle": "탑승권",
+    "ticketFrom": "주말",
+    "ticketHint": "점선을 따라 가위를 밀어 퀘스트를 시작해요",
+    "ticketPass": "탑승 번호",
+    "ticketTorn": "퀘스트 시작!",
+    "ticketAlready": "이 퀘스트는 이미 여권에 도장이 찍혀 있어요.",
+    "openPassport": "스탬프 여권 열기",
+    "xpGain": "+{xp} XP",
+    "stampLabel": "시작",
+    "handle": "가위 손잡이입니다. 오른쪽으로 밀거나 Enter를 눌러 티켓을 찢어요."
+  },
+  "passport": {
+    "title": "주말 스탬프 여권",
+    "subtitle": "티켓을 찢을 때마다 도장이 찍혀요.",
+    "empty": "아직 도장이 없어요. 첫 티켓을 찢어 보세요!",
+    "stampedOn": "{date}에 찍음",
+    "xpEarned": "획득 XP",
+    "statStamps": "스탬프",
+    "statXp": "총 XP",
+    "statLevel": "레벨",
+    "chartTitle": "카테고리별 XP",
+    "noData": "아직 차트로 보여줄 데이터가 없어요"
+  },
+  "badges": {
+    "title": "업적 배지",
+    "subtitle": "숨겨진 배지는 탐험하면 열려요.",
+    "locked": "잠김",
+    "unlocked": "획득",
+    "howTo": "획득 방법",
+    "items": {
+      "neatFreak": {
+        "name": "완벽주의 정리왕",
+        "desc": "지갑 카드를 3번 재정렬하세요."
+      },
+      "curiousExplorer": {
+        "name": "호기심 대마왕",
+        "desc": "플로팅 메뉴를 5번 연속 탭하세요."
+      },
+      "fateSeeker": {
+        "name": "운명의 개척자",
+        "desc": "주말 가챠 룰렛을 돌려 보세요."
+      },
+      "weekendPioneer": {
+        "name": "주말 파일럿",
+        "desc": "첫 번째 티켓을 찢어 보세요."
+      }
+    }
+  },
+  "reward": {
+    "title": "숨겨진 배지 획득!",
+    "tap": "상자를 탭해서 열어요",
+    "earned": "획득한 배지",
+    "bonus": "+{xp} XP 보너스",
+    "cta": "좋아요!"
+  },
+  "levelUp": {
+    "title": "레벨 업!",
+    "subtitle": "레벨 {level}에 도달했어요",
+    "cta": "계속하기",
+    "newTitle": "새 칭호",
+    "unlockedTheme": "새 카드 테마: {name}",
+    "unlockedScenes": "새 HUD 그림 {count}개",
+    "viewRewards": "보상 보기"
+  },
+  "toast": {
+    "orderReset": "순서를 01–07로 되돌렸어요",
+    "orderSaved": "새 카드 순서를 저장했어요",
+    "questSaved": "찜 포켓에 저장했어요!",
+    "questUnsaved": "찜 포켓에서 뺐어요",
+    "badge": "새 배지: {name}",
+    "langChanged": "언어: {lang}",
+    "layoutChanged": "화면 배치: {layout}",
+    "stamped": "스탬프를 모았어요!",
+    "profileSaved": "{name}님, 환영해요!",
+    "error": "문제가 생겼어요. 다시 시도해 주세요.",
+    "xpGain": "+{xp} XP",
+    "questSavedXp": "찜 포켓에 저장했어요! +{xp} XP",
+    "checklistDone": "체크리스트 완료! +{xp} XP",
+    "themeChanged": "카드 테마를 바꿨어요",
+    "passwordChanged": "비밀번호를 바꿨어요",
+    "loggedOut": "로그아웃했어요",
+    "sessionExpired": "로그인이 만료되었어요. 다시 로그인해 주세요.",
+    "welcomeBack": "다시 오신 걸 환영해요!",
+    "accountCreated": "가입 완료! 환영해요!",
+    "accountDeleted": "계정을 삭제했어요"
+  },
+  "spotlight": {
+    "title": "가챠를 돌려 보세요!",
+    "body": "룰렛을 돌리면 운명이 이번 주말 퀘스트를 골라줘요."
+  },
+  "lab": {
+    "title": "모션 도감",
+    "subtitle": "앱에 쓰인 시그니처 모션과 핵심 UI 모션을 하나씩 다시 볼 수 있어요.",
+    "replay": "다시 재생",
+    "demoAction": "체험하기",
+    "motion": "모션",
+    "motionOptions": {
+      "system": "시스템",
+      "full": "전체",
+      "reduced": "줄이기"
+    },
+    "ambient": "배경 효과",
+    "ambientOptions": {
+      "off": "끄기",
+      "sparkle": "반짝임",
+      "snow": "눈",
+      "rain": "비"
+    },
+    "groups": {
+      "navigation": "화면 이동",
+      "feedback": "조작 피드백",
+      "attention": "시선 유도",
+      "state": "상태 & 깊이감",
+      "loading": "로딩 & 데이터",
+      "physics": "물리 & 드래그",
+      "reward": "보상",
+      "ambient": "배경 분위기"
+    },
+    "items": {
+      "slide": "슬라이드 & 페이드 — 진행 방향대로 화면이 미끄러져 들어와요",
+      "hero": "히어로 / 공유 요소 — 카드가 다음 화면으로 확장돼요",
+      "drawer": "드로어 메뉴 — 가장자리에서 패널이 밀려 나와요",
+      "accordion": "아코디언 — 상세 내용을 접고 펼쳐요",
+      "scaleDown": "스케일 다운 — 눌리는 촉감 피드백",
+      "ripple": "리플 — 터치한 곳에서 퍼지는 물결",
+      "shake": "셰이크 — 좌우로 흔들리는 오류 피드백",
+      "toast": "토스트 — 잠깐 보이는 상태 메시지",
+      "badgeBounce": "배지 바운스 — 숫자가 바뀔 때 통통 튀어요",
+      "breathing": "브리딩 헤일로 — 숨 쉬듯 이어지는 행동 유도",
+      "pulse": "펄스 — 새로운 것을 알리는 빠른 심장박동",
+      "glow": "호버 글로우 — 포인터를 따라오는 빛",
+      "floating": "플로팅 — 부드럽게 떠 있는 느낌",
+      "wobble": "워블 — 장난스럽게 시선을 끄는 흔들림",
+      "spotlight": "스포트라이트 — 한 곳만 남기고 어둡게",
+      "flip": "3D 플립 카드 — rotateY로 앞뒤 전환",
+      "morph": "SVG 모핑 — 모양이 변하는 기분 얼굴",
+      "liquid": "액체 파도 — 게이지 안에서 차오르는 물",
+      "gradientMotion": "그라데이션 모션 — 흐르는 색의 장",
+      "tilt": "3D 틸트 + 광택 — 나를 향해 기우는 카드",
+      "parallax": "패럴랙스 — 속도가 다른 레이어",
+      "glass": "글래스 모션 — 색 위를 떠다니는 반투명 패널",
+      "spinner": "스피너 — 기다림을 위한 회전하는 태양",
+      "shimmer": "스켈레톤 + 쉬머 — 자리표시자를 훑는 빛",
+      "progress": "진행 바 — 진행 상황을 눈으로 확인",
+      "countUp": "카운트 업 — 올라가는 숫자",
+      "chart": "애니메이션 차트 — 자라나는 막대",
+      "drag": "드래그 앤 드롭 — 무엇이든 잡아서 이동",
+      "snapEdge": "가장자리 스냅 — 놓으면 가까운 가장자리에 착!",
+      "reorder": "순서 변경 — 항목을 끌어 순서를 바꿔요",
+      "spring": "스프링 & 바운스 — 튕겨 나가는 탄성",
+      "swipe": "스와이프 매칭 — 드래그에 따라 기울고 도장이 나타나요",
+      "momentum": "관성 감속 — 빠르게 돌다 부드럽게 멈춰요",
+      "tear": "티켓 찢기 — 절취선을 따라 쭉",
+      "stamp": "고무 도장 — 묵직하게 찍히고 튕겨요",
+      "confetti": "컨페티 — 축하 폭죽",
+      "firework": "불꽃놀이 — 여러 번 터지는 피날레",
+      "sparkles": "스파클 — 반짝이는 보상 입자",
+      "rewardBox": "선물 상자 언박싱 — 깜짝 선물 열기",
+      "xpGain": "XP 획득 — 떠오르는 +XP와 카운트 업",
+      "levelUp": "레벨 업 — 전체 화면 성취 연출",
+      "ambient": "배경 입자 — 반짝임, 눈, 비 배경"
+    }
+  },
+  "pwa": {
+    "iosHint": "아이폰에서는 공유 버튼을 누르고 '홈 화면에 추가'를 선택하세요."
+  },
+  "levels": {
+    "title": "레벨 보상",
+    "subtitle": "레벨을 올려 칭호, 카드 테마, HUD 그림을 열어 보세요.",
+    "current": "나의 칭호",
+    "earnTitle": "XP 얻는 법",
+    "earn": {
+      "ticket": "퀘스트 티켓 찢기",
+      "badge": "배지 보상 상자 열기",
+      "save": "퀘스트 저장하기 (퀘스트당 하루 1번)",
+      "check": "체크리스트 항목 체크",
+      "checkAll": "체크리스트 전부 완료"
+    },
+    "xpValue": "+{xp} XP",
+    "themesTitle": "카드 테마",
+    "scenesTitle": "HUD 그림",
+    "titlesTitle": "칭호",
+    "random": "랜덤",
+    "randomHint": "앱을 켤 때마다 열린 그림 중 하나",
+    "lockedAt": "Lv.{level}",
+    "inUse": "사용 중",
+    "themes": {
+      "classic": "클래식 파스텔",
+      "sorbet": "셔벗",
+      "cotton": "솜사탕",
+      "sunset": "노을빛",
+      "forest": "숲속 민트"
+    },
+    "titles": {
+      "1": "주말 초보 탐험가",
+      "2": "호기심 많은 산책러",
+      "3": "아늑한 계획가",
+      "4": "길잡이 새내기",
+      "5": "퀘스트 탐색가",
+      "6": "주말 레인저",
+      "7": "모험의 달인",
+      "8": "추억 수집가",
+      "9": "주말 전설",
+      "10": "퀘스트 마스터"
+    }
+  },
+  "login": {
+    "title": "다시 오셨네요!",
+    "subtitle": "로그인하고 주말 퀘스트를 이어가 보세요.",
+    "google": "Google로 계속하기",
+    "googleDemoNote": "데모 모드(이 컴퓨터에서만): 아무 Gmail 주소나 입력하세요.",
+    "googleDemoPlaceholder": "you@gmail.com",
+    "googleDemoContinue": "계속",
+    "or": "또는",
+    "tabEmail": "이메일",
+    "tabPhone": "휴대폰번호",
+    "idTabs": "로그인 방법",
+    "emailLabel": "이메일",
+    "emailPlaceholder": "you@example.com",
+    "phoneLabel": "휴대폰번호",
+    "countryCode": "국가번호",
+    "phonePlaceholder": "10 1234 5678",
+    "passwordLabel": "비밀번호",
+    "passwordPlaceholder": "비밀번호를 입력하세요",
+    "showPassword": "비밀번호 보기",
+    "hidePassword": "비밀번호 숨기기",
+    "submit": "로그인",
+    "firstTime": "처음이면",
+    "signupLink": "신규가입",
+    "guestStart": "게스트로 시작",
+    "guestEnter": "게스트로 들어가기"
+  },
+  "signup": {
+    "title": "회원가입",
+    "subtitle": "가입 방법을 선택하세요.",
+    "withEmail": "이메일 회원가입",
+    "withEmailHint": "이메일은 ID로만 사용해요. 인증 절차는 없어요.",
+    "withPhone": "휴대폰번호 회원가입",
+    "withPhoneHint": "휴대폰번호는 ID로만 사용해요. SMS 인증은 없어요.",
+    "emailTitle": "이메일 회원가입",
+    "phoneTitle": "휴대폰번호 회원가입",
+    "formSubtitle": "인증 절차 없이 바로 게임을 시작할 수 있어요.",
+    "passwordConfirm": "비밀번호 확인",
+    "passwordConfirmPlaceholder": "한 번 더 입력하세요",
+    "passwordHint": "8자 이상으로 만들어 주세요.",
+    "strengthLabel": "안전도",
+    "strength": {
+      "1": "약함",
+      "2": "보통",
+      "3": "좋음",
+      "4": "매우 좋음"
+    },
+    "submit": "가입하기",
+    "haveAccount": "이미 계정이 있나요?",
+    "loginLink": "로그인"
+  },
+  "authErrors": {
+    "invalid_input": "입력한 내용을 확인해 주세요.",
+    "invalid_email": "올바른 이메일 주소를 입력하세요.",
+    "invalid_phone": "올바른 휴대폰번호를 입력하세요.",
+    "invalid_nickname": "12자 이내의 별명을 입력하세요.",
+    "invalid_credentials": "ID 또는 비밀번호가 올바르지 않아요.",
+    "already_registered": "이미 가입된 ID예요. 로그인해 주세요.",
+    "rate_limited": "시도가 너무 많아요. 몇 분 뒤에 다시 해 주세요.",
+    "wrong_password": "현재 비밀번호가 올바르지 않아요.",
+    "no_password": "이 계정에는 비밀번호가 없어요.",
+    "google_not_configured": "Google 로그인이 아직 설정되지 않았어요.",
+    "google_unverified": "Google 계정을 확인하지 못했어요.",
+    "google_cancelled": "Google 로그인이 취소되었어요.",
+    "unauthorized": "다시 로그인해 주세요.",
+    "network": "서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.",
+    "passwordShort": "8자 이상 입력하세요.",
+    "passwordLong": "64자 이하로 입력하세요.",
+    "passwordMismatch": "비밀번호가 서로 달라요.",
+    "passwordRequired": "비밀번호를 입력하세요.",
+    "emailRequired": "이메일을 입력하세요.",
+    "phoneRequired": "휴대폰번호를 입력하세요.",
+    "countryRequired": "국가번호를 입력하세요."
+  },
+  "mypage": {
+    "title": "마이페이지",
+    "subtitle": "내 계정과 지난 검색 기록이에요.",
+    "account": "계정",
+    "id": "ID",
+    "password": "비밀번호",
+    "passwordNote": "비밀번호는 암호화되어 저장돼서 화면에 보여 드릴 수 없어요. 언제든 새로 바꿀 수 있어요.",
+    "changePassword": "비밀번호 변경",
+    "currentPassword": "현재 비밀번호",
+    "newPassword": "새 비밀번호",
+    "confirmNew": "새 비밀번호 확인",
+    "savePassword": "새 비밀번호 저장",
+    "cancel": "취소",
+    "noPasswordGoogle": "Google로 로그인해서 관리할 비밀번호가 없어요.",
+    "noPasswordGuest": "게스트 계정에는 비밀번호가 없어요.",
+    "provider": {
+      "google": "Google",
+      "email": "이메일",
+      "phone": "휴대폰번호",
+      "guest": "게스트"
+    },
+    "keepUntil": "내 데이터는 {date}까지 보관돼요.",
+    "guestNote": "게스트 데이터는 별명을 만든 지 72시간 뒤에 삭제돼요.",
+    "memberNote": "회원 데이터는 마지막 로그인 후 100일 동안 보관돼요.",
+    "historyTitle": "검색 기록",
+    "historyEmpty": "아직 검색 기록이 없어요. 카드를 골라 첫 퀘스트를 시작해 보세요!",
+    "historyLoading": "검색 기록을 불러오는 중...",
+    "historyError": "검색 기록을 불러오지 못했어요.",
+    "historyCount": "퀘스트 {count}개",
+    "view": "결과 보기",
+    "viewHint": "이 추천 결과를 다시 열어요",
+    "logout": "로그아웃",
+    "deleteAccount": "계정 삭제",
+    "deleteConfirm": "계정, 진행 기록, 검색 기록을 모두 삭제할까요? 되돌릴 수 없어요.",
+    "deleteYes": "네, 모두 삭제할게요",
+    "sources": {
+      "gemini": "AI 추천",
+      "mock": "큐레이션 추천"
+    }
+  },
+  "guest": {
+    "title": "별명을 정해 주세요",
+    "subtitle": "별명이 게스트 ID가 되고, 내 유형으로 추천이 맞춰져요.",
+    "keepNote": "게스트 기록은 72시간 동안만 보관되고 이후 삭제돼요."
+  }
+}
