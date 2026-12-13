@@ -1,0 +1,66 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Concept C: "Bubble Blossom" - a round chibi fairy floating in a soap bubble, cherry-blossom petal hair and butterfly wings -->
+  <defs>
+    <linearGradient id="c-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9E6FF"/><stop offset="0.55" stop-color="#E5DAFF"/><stop offset="1" stop-color="#FFD3E8"/></linearGradient>
+    <radialGradient id="c-bubble" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"/><stop offset="0.7" stop-color="#FFFFFF" stop-opacity="0.18"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.5"/></radialGradient>
+    <linearGradient id="c-petal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD4E6"/><stop offset="1" stop-color="#FFA9CB"/></linearGradient>
+    <linearGradient id="c-wingL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B7E2FF"/><stop offset="1" stop-color="#FFD0EC"/></linearGradient>
+    <radialGradient id="c-eye" cx="0.5" cy="0.3" r="0.8"><stop offset="0" stop-color="#8FD6FF"/><stop offset="0.6" stop-color="#4C9BE0"/><stop offset="1" stop-color="#2E5EA8"/></radialGradient>
+    <clipPath id="c-clip"><rect width="512" height="512" rx="120"/></clipPath>
+  </defs>
+  <g clip-path="url(#c-clip)">
+    <rect width="512" height="512" fill="url(#c-bg)"/>
+    <!-- bubbles -->
+    <g fill="#FFFFFF" fill-opacity="0.45" stroke="#FFFFFF" stroke-opacity="0.9" stroke-width="3">
+      <circle cx="70" cy="110" r="22"/><circle cx="446" cy="96" r="16"/><circle cx="440" cy="420" r="26"/><circle cx="66" cy="410" r="14"/>
+    </g>
+    <!-- butterfly wings -->
+    <g stroke="#FFFFFF" stroke-width="5" stroke-opacity="0.9">
+      <path d="M170 330 C70 290 40 380 80 440 C130 470 176 420 190 372Z" fill="url(#c-wingL)"/>
+      <path d="M342 330 C442 290 472 380 432 440 C382 470 336 420 322 372Z" fill="url(#c-wingL)"/>
+      <path d="M172 300 C60 200 50 110 110 100 C176 110 196 220 196 290Z" fill="url(#c-wingL)" fill-opacity="0.9"/>
+      <path d="M340 300 C452 200 462 110 402 100 C336 110 316 220 316 290Z" fill="url(#c-wingL)" fill-opacity="0.9"/>
+    </g>
+    <g fill="#FFFFFF" fill-opacity="0.85"><circle cx="106" cy="170" r="12"/><circle cx="406" cy="170" r="12"/><circle cx="108" cy="408" r="9"/><circle cx="404" cy="408" r="9"/></g>
+    <!-- bubble -->
+    <circle cx="256" cy="270" r="186" fill="url(#c-bubble)" stroke="#FFFFFF" stroke-width="6" stroke-opacity="0.95"/>
+    <path d="M132 190 A150 150 0 0 1 220 112" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" fill="none" opacity="0.9"/>
+    <!-- antennae with stars -->
+    <path d="M226 128 C214 92 196 76 176 70" stroke="#C99BF0" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M286 128 C298 92 316 76 336 70" stroke="#C99BF0" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path transform="translate(172 66) scale(2)" d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z" fill="#FFE27A" stroke="#F7C948" stroke-width="1.2"/>
+    <path transform="translate(340 66) scale(2)" d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z" fill="#FFE27A" stroke="#F7C948" stroke-width="1.2"/>
+    <!-- petal hair (cherry blossom halo) -->
+    <g fill="url(#c-petal)" stroke="#FFFFFF" stroke-width="3">
+      <ellipse cx="256" cy="150" rx="40" ry="62" transform="rotate(0 256 270)"/>
+      <ellipse cx="256" cy="150" rx="40" ry="62" transform="rotate(45 256 270)"/>
+      <ellipse cx="256" cy="150" rx="40" ry="62" transform="rotate(-45 256 270)"/>
+      <ellipse cx="256" cy="150" rx="40" ry="62" transform="rotate(90 256 270)"/>
+      <ellipse cx="256" cy="150" rx="40" ry="62" transform="rotate(-90 256 270)"/>
+      <ellipse cx="256" cy="150" rx="40" ry="62" transform="rotate(135 256 270)"/>
+      <ellipse cx="256" cy="150" rx="40" ry="62" transform="rotate(-135 256 270)"/>
+    </g>
+    <!-- face -->
+    <circle cx="256" cy="278" r="108" fill="#FFEDE0"/>
+    <path d="M160 262 C176 200 236 178 256 196 C276 178 336 200 352 262 C322 232 292 224 256 244 C220 224 190 232 160 262Z" fill="#FFB3D0"/>
+    <path d="M196 214 C214 196 238 192 256 198" stroke="#FFDDEA" stroke-width="8" stroke-linecap="round" fill="none"/>
+    <!-- eyes -->
+    <ellipse cx="212" cy="292" rx="28" ry="33" fill="url(#c-eye)"/>
+    <ellipse cx="300" cy="292" rx="28" ry="33" fill="url(#c-eye)"/>
+    <ellipse cx="212" cy="302" rx="14" ry="17" fill="#173F78" opacity="0.5"/>
+    <ellipse cx="300" cy="302" rx="14" ry="17" fill="#173F78" opacity="0.5"/>
+    <circle cx="201" cy="278" r="10" fill="#FFFFFF"/><circle cx="289" cy="278" r="10" fill="#FFFFFF"/>
+    <circle cx="223" cy="312" r="5" fill="#FFFFFF"/><circle cx="311" cy="312" r="5" fill="#FFFFFF"/>
+    <path transform="translate(236 262) scale(0.7)" d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z" fill="#FFFFFF" opacity="0"/>
+    <!-- blush + happy open mouth -->
+    <ellipse cx="170" cy="330" rx="20" ry="12" fill="#FF8FB0" opacity="0.55"/>
+    <ellipse cx="342" cy="330" rx="20" ry="12" fill="#FF8FB0" opacity="0.55"/>
+    <path d="M244 332 Q256 356 268 332 Z" fill="#E4577A"/>
+    <!-- sparkles -->
+    <g fill="#FFFFFF">
+      <path transform="translate(60 250) scale(1.2)" d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z"/>
+      <path transform="translate(458 260) scale(1.4)" d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z"/>
+      <path transform="translate(256 478) scale(1)" d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z"/>
+    </g>
+  </g>
+</svg>

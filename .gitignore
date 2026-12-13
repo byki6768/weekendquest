@@ -64,3 +64,5 @@ build.log
 
 .local-server.log
 .local-dev.log
+.data-photo/
+.local-photo.log

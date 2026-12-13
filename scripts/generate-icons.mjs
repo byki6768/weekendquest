@@ -1,87 +1,56 @@
-// Generates the PWA icons (no image dependencies): a sunset-gradient tile with a white sun.
+// Generates every install / app icon from the brand artwork `public/icons/logo.svg`
+// (the "Moonlight Sprite" fairy). Uses `sharp`, which ships with Next.js.
 // Usage: node scripts/generate-icons.mjs
-import { mkdirSync, writeFileSync } from "node:fs";
+//
+// Outputs:
+//   public/icons/icon-192.png, icon-512.png   rounded corners (Android / desktop PWA, "any")
+//   public/icons/maskable-512.png             full bleed, art inside the safe zone (Android adaptive icons)
+//   public/icons/apple-touch-icon.png         full bleed 180x180 (iPhone / iPad home screen)
+//   src/app/icon.png                          512x512 browser tab / desktop shortcut icon
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { crc32, deflateSync } from "node:zlib";
+import sharp from "sharp";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const outDir = join(root, "public", "icons");
 mkdirSync(outDir, { recursive: true });
 
-function chunk(type, data) {
-  const body = Buffer.concat([Buffer.from(type), data]);
-  const out = Buffer.alloc(8 + data.length + 4);
-  out.writeUInt32BE(data.length, 0);
-  body.copy(out, 4);
-  out.writeUInt32BE(crc32(body) >>> 0, 8 + data.length);
-  return out;
-}
+const source = readFileSync(join(outDir, "logo.svg"), "utf8");
+const VIEW = 512;
 
-function encodePng(size, pixel) {
-  const raw = Buffer.alloc(size * (size * 4 + 1));
-  for (let y = 0; y < size; y += 1) {
-    const row = y * (size * 4 + 1);
-    raw[row] = 0;
-    for (let x = 0; x < size; x += 1) {
-      const [r, g, b, a] = pixel(x / size, y / size);
-      const i = row + 1 + x * 4;
-      raw[i] = r;
-      raw[i + 1] = g;
-      raw[i + 2] = b;
-      raw[i + 3] = a;
-    }
-  }
-  const ihdr = Buffer.alloc(13);
-  ihdr.writeUInt32BE(size, 0);
-  ihdr.writeUInt32BE(size, 4);
-  ihdr[8] = 8;
-  ihdr[9] = 6;
-  return Buffer.concat([
-    Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
-    chunk("IHDR", ihdr),
-    chunk("IDAT", deflateSync(raw, { level: 9 })),
-    chunk("IEND", Buffer.alloc(0)),
-  ]);
-}
+// Rounded artwork as-is; full-bleed artwork without the rounded clip.
+const roundedSvg = source;
+const bleedSvg = source.replace(/<rect width="512" height="512" rx="\d+"\/>/, '<rect width="512" height="512"/>');
+if (bleedSvg === source) throw new Error("logo.svg must contain the rounded clip rect (rx) so full-bleed variants can be derived");
 
-const mix = (a, b, t) => Math.round(a + (b - a) * t);
-
-// `rounded`: transparent rounded corners (any); otherwise full-bleed (maskable / apple-touch).
-function makePixel({ rounded, scale }) {
-  return (u, v) => {
-    if (rounded) {
-      const r = 0.22;
-      const dx = Math.max(Math.abs(u - 0.5) - (0.5 - r), 0);
-      const dy = Math.max(Math.abs(v - 0.5) - (0.5 - r), 0);
-      if (Math.hypot(dx, dy) > r) return [0, 0, 0, 0];
-    }
-    // Sunset gradient (#FF7A2F -> #FF5E6C) on the diagonal.
-    const t = Math.min(1, Math.max(0, (u + v) / 2));
-    let color = [mix(255, 255, t), mix(122, 94, t), mix(47, 108, t)];
-
-    // White sun with soft rays, centered, scaled to stay inside the maskable safe zone.
-    const cx = 0.5;
-    const cy = 0.5;
-    const du = (u - cx) / scale;
-    const dv = (v - cy) / scale;
-    const dist = Math.hypot(du, dv);
-    const angle = Math.atan2(dv, du);
-    const core = dist < 0.2;
-    const rays = dist > 0.27 && dist < 0.38 && Math.cos(angle * 8) > 0.55;
-    if (core || rays) color = [255, 255, 255];
-    return [...color, 255];
-  };
+/** Full-bleed tile whose artwork is scaled down inside the safe zone; the gradient keeps filling the edges. */
+function paddedBleedSvg(scale) {
+  const inner = bleedSvg.replace(/<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
+  const offset = ((1 - scale) / 2) * VIEW;
+  // Full-size background layers (gradient + glow) stay unscaled so the edges are filled without a seam.
+  const fills = inner.match(/<rect width="512" height="512" fill="url\(#[^"]+\)"\/>/g) ?? [];
+  if (fills.length === 0) throw new Error("logo.svg needs full-size background rects with a gradient fill");
+  const artwork = fills.reduce((markup, fill) => markup.replace(fill, ""), inner);
+  const defs = inner.match(/<defs>[\s\S]*?<\/defs>/)?.[0] ?? "";
+  const artworkWithoutDefs = artwork.replace(defs, "");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${VIEW} ${VIEW}" width="${VIEW}" height="${VIEW}">
+  ${defs}
+  ${fills.join("\n  ")}
+  <g transform="translate(${offset} ${offset}) scale(${scale})">${artworkWithoutDefs}</g>
+</svg>`;
 }
 
 const jobs = [
-  { file: "icon-192.png", size: 192, rounded: true, scale: 1 },
-  { file: "icon-512.png", size: 512, rounded: true, scale: 1 },
-  { file: "maskable-512.png", size: 512, rounded: false, scale: 0.8 },
-  { file: "apple-touch-icon.png", size: 180, rounded: false, scale: 0.9 },
+  { path: join(outDir, "icon-192.png"), size: 192, svg: roundedSvg },
+  { path: join(outDir, "icon-512.png"), size: 512, svg: roundedSvg },
+  { path: join(outDir, "maskable-512.png"), size: 512, svg: paddedBleedSvg(0.8) },
+  { path: join(outDir, "apple-touch-icon.png"), size: 180, svg: paddedBleedSvg(0.94) },
+  { path: join(root, "src", "app", "icon.png"), size: 512, svg: roundedSvg },
 ];
 
 for (const job of jobs) {
-  writeFileSync(join(outDir, job.file), encodePng(job.size, makePixel(job)));
-  console.log(`wrote public/icons/${job.file}`);
+  const png = await sharp(Buffer.from(job.svg), { density: 384 }).resize(job.size, job.size).png({ compressionLevel: 9 }).toBuffer();
+  writeFileSync(job.path, png);
+  console.log(`wrote ${job.path.replace(root + "\\", "").replace(root + "/", "")} (${job.size}x${job.size})`);
 }

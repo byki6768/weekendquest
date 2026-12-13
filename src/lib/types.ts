@@ -104,3 +104,34 @@ export interface PhotoInfo {
   /** Link to the provider's site (the credit must link back to it). */
   providerUrl: string;
 }
+
+/** A stock photo used as the (semi-transparent) background of a lobby card. Shared by server and browser. */
+export interface CardPhoto {
+  id: string;
+  cardId: CategoryId;
+  /** Unsplash photo id, used to avoid picking the same photo twice for a card. */
+  sourceId: string;
+  url: string;
+  avgColor: string;
+  alt: string;
+  photographerName: string;
+  photographerUrl: string;
+  providerUrl: string;
+  /** ISO time the photo entered the pool; photos older than 30 days are removed. */
+  createdAt: string;
+}
+
+/** A stock photo shown in the lobby level card. One photo per level theme at first, then one new photo per day. */
+export interface HudPhoto {
+  id: string;
+  /** The level theme (1..10) the photo was searched for. */
+  level: number;
+  sourceId: string;
+  url: string;
+  avgColor: string;
+  alt: string;
+  photographerName: string;
+  photographerUrl: string;
+  providerUrl: string;
+  createdAt: string;
+}

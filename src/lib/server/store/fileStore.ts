@@ -2,6 +2,7 @@ import { promises as fs } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import type { AccountKind } from "@/lib/identity";
+import type { CardPhoto, HudPhoto } from "@/lib/types";
 import {
   MAX_SEARCHES_PER_ACCOUNT,
   type Account,
@@ -14,6 +15,8 @@ interface Database {
   accounts: Account[];
   snapshots: Record<string, StoredSnapshot>;
   searches: SearchRecord[];
+  cardPhotos: CardPhoto[];
+  hudPhotos: HudPhoto[];
 }
 
 function dataDir(): string {
@@ -31,9 +34,15 @@ export function createFileStore(): DataStore {
   async function load(): Promise<Database> {
     try {
       const parsed = JSON.parse(await fs.readFile(file, "utf8")) as Partial<Database>;
-      return { accounts: parsed.accounts ?? [], snapshots: parsed.snapshots ?? {}, searches: parsed.searches ?? [] };
+      return {
+        accounts: parsed.accounts ?? [],
+        snapshots: parsed.snapshots ?? {},
+        searches: parsed.searches ?? [],
+        cardPhotos: parsed.cardPhotos ?? [],
+        hudPhotos: parsed.hudPhotos ?? [],
+      };
     } catch {
-      return { accounts: [], snapshots: {}, searches: [] };
+      return { accounts: [], snapshots: {}, searches: [], cardPhotos: [], hudPhotos: [] };
     }
   }
 
@@ -102,6 +111,27 @@ export function createFileStore(): DataStore {
             .slice(0, limit),
         false,
       ),
+    listCardPhotos: () => run((db) => [...db.cardPhotos], false),
+    addCardPhoto: (photo) =>
+      run((db) => {
+        db.cardPhotos.push(photo);
+      }, true),
+    deleteCardPhotosBefore: (cutoff) =>
+      run((db) => {
+        const before = db.cardPhotos.length;
+        db.cardPhotos = db.cardPhotos.filter((photo) => photo.createdAt >= cutoff);
+        return before - db.cardPhotos.length;
+      }, true),
+    listHudPhotos: () => run((db) => [...db.hudPhotos], false),
+    addHudPhoto: (photo) =>
+      run((db) => {
+        db.hudPhotos.push(photo);
+      }, true),
+    deleteHudPhotos: (ids) =>
+      run((db) => {
+        const gone = new Set(ids);
+        db.hudPhotos = db.hudPhotos.filter((photo) => !gone.has(photo.id));
+      }, true),
     deleteExpired: (now, limit) =>
       run((db) => {
         const expired = db.accounts

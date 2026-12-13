@@ -130,7 +130,7 @@ async function generateWithModel(
 }
 
 /**
- * Model failover (2.5-flash -> 3.5-flash -> neon -> argon -> hydrogen -> carbon, see geminiModels.ts):
+ * Model failover (order defined in geminiModels.ts):
  * a failed or slow model hands over to the next one until valid data arrives.
  */
 async function generateWithGemini(request: QuestRequest, apiKey: string): Promise<{ quests: Quest[]; model: string }> {

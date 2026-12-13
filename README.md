@@ -52,6 +52,17 @@ Never commit `.env.local`. Keys are only read on the server except the public `N
 Photos come from the Unsplash API through `/api/photo` (Pexels stays disabled unless `PEXELS_ENABLED` is switched on in code). The app shows the photographer credit and a
 Unsplash link next to every photo, as the API guidelines require. Without a key a category gradient placeholder is shown.
 
+### Lobby card photos
+Each of the 7 lobby cards shows a semi-transparent (75-85 % opacity) Unsplash photo behind its gradient. The pool is stored
+in the database (`wq_card_photos` in Firestore, or the local JSON file) and shared by all users: 5 photos per card at
+first, then one new seasonal photo per card per day (`/api/cron/card-photos`, 03:23 KST), and photos older than 30 days
+are deleted. A card changes its photo at a random 10-60 minute interval. A day that fails is skipped and retried the next
+day. Without `UNSPLASH_ACCESS_KEY` the cards simply keep their gradient.
+
+The picture in the level card is a photo too (`wq_hud_photos`): one photo per level theme (10) at first, then one new
+photo per day, at most 30 photos / 30 days (oldest removed first). Tapping the photo steps back to the previous one (wraps
+around); it is fully opaque. Without photos the drawn illustration stays.
+
 ## Deploy (Vercel)
 
 1. Import the repository in Vercel (framework preset: Next.js).

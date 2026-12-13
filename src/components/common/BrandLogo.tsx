@@ -1,8 +1,9 @@
 import { cn } from "@/lib/cn";
 
 /**
- * Weekend Quest! app mark: a glossy squircle with a rising sun, two peaks and a quest flag.
- * The artwork lives in `public/icons/logo.svg` (also the source of the PWA icons); the layered drop shadow
+ * Weekend Quest! app mark: a pastel squircle with the winking "Moonlight Sprite" fairy who tells you what to do.
+ * The artwork lives in `public/icons/logo.svg` (also the source of every install icon, see
+ * `scripts/generate-icons.mjs`); the layered drop shadow
  * below gives it a physical, lifted look.
  */
 export function LogoMark({ size = 80, className }: { size?: number; className?: string }) {
@@ -17,9 +18,9 @@ export function LogoMark({ size = 80, className }: { size?: number; className?: 
         height: size,
         backgroundImage: "url(/icons/logo.svg)",
         backgroundSize: "100% 100%",
-        borderRadius: size * 0.28,
+        borderRadius: size * 0.234,
         filter:
-          "drop-shadow(0 2px 0 rgba(150,50,85,0.55)) drop-shadow(0 8px 8px rgba(190,70,110,0.4)) drop-shadow(0 20px 22px rgba(120,60,70,0.28))",
+          "drop-shadow(0 2px 0 rgba(110,92,170,0.45)) drop-shadow(0 8px 8px rgba(140,110,200,0.35)) drop-shadow(0 20px 22px rgba(90,80,140,0.24))",
       }}
     />
   );

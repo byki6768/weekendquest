@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { getFirestore, type Firestore } from "firebase-admin/firestore";
 import type { AccountKind } from "@/lib/identity";
+import type { CardPhoto, HudPhoto } from "@/lib/types";
 import { getAdminApp } from "../firebaseAdmin";
 import { MAX_SEARCHES_PER_ACCOUNT, type Account, type DataStore, type SearchRecord, type StoredSnapshot } from "./types";
 
@@ -10,9 +11,13 @@ import { MAX_SEARCHES_PER_ACCOUNT, type Account, type DataStore, type SearchReco
  *   wq_accounts/{accountId}/data/snapshot      { json, updatedAt }   (game progress)
  *   wq_accounts/{accountId}/searches/{id}      search history (quests stored as a JSON string)
  *   wq_logins/{sha256(kind + loginId)}         { accountId }         (unique-ID guard)
+ *   wq_card_photos/{photoId}                   lobby card background photos (shared pool, max ~30 days old)
+ *   wq_hud_photos/{photoId}                    level-card photos (shared pool, max 30 photos / 30 days)
  */
 const ACCOUNTS = "wq_accounts";
 const LOGINS = "wq_logins";
+const CARD_PHOTOS = "wq_card_photos";
+const HUD_PHOTOS = "wq_hud_photos";
 
 function loginKey(kind: AccountKind, loginId: string): string {
   return createHash("sha256").update(`${kind}\n${loginId}`).digest("hex");
@@ -103,6 +108,30 @@ export function createFirestoreStore(): DataStore {
         }
         return { ...(data as Omit<SearchRecord, "id" | "accountId" | "quests">), id: doc.id, accountId, quests };
       });
+    },
+    async listCardPhotos() {
+      const result = await database().collection(CARD_PHOTOS).get();
+      return result.docs.map((doc) => ({ ...(doc.data() as Omit<CardPhoto, "id">), id: doc.id }));
+    },
+    async addCardPhoto(photo) {
+      const { id, ...fields } = photo;
+      await database().collection(CARD_PHOTOS).doc(id).set(fields);
+    },
+    async deleteCardPhotosBefore(cutoff) {
+      const old = await database().collection(CARD_PHOTOS).where("createdAt", "<", cutoff).get();
+      await Promise.all(old.docs.map((doc) => doc.ref.delete()));
+      return old.size;
+    },
+    async listHudPhotos() {
+      const result = await database().collection(HUD_PHOTOS).get();
+      return result.docs.map((doc) => ({ ...(doc.data() as Omit<HudPhoto, "id">), id: doc.id }));
+    },
+    async addHudPhoto(photo) {
+      const { id, ...fields } = photo;
+      await database().collection(HUD_PHOTOS).doc(id).set(fields);
+    },
+    async deleteHudPhotos(ids) {
+      await Promise.all(ids.map((id) => database().collection(HUD_PHOTOS).doc(id).delete()));
     },
     async deleteExpired(now, limit) {
       const expired = await database()

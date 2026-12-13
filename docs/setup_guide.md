@@ -82,7 +82,7 @@ FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nMIIE...\n-----END PRIVATE KEY
 ```
 GEMINI_API_KEY=AIza...
 GEMINI_MODEL=gemini-2.5-flash
-# 혼잡/한도/오류 시 자동 순차 전환: gemini-2.5-flash -> gemini-3.5-flash -> gemini-4-argon -> gemini-4-hydrogen -> gemini-3.5-flash-lite -> gemini-3.1-flash-lite -> gemini-3.8-flash -> gemini-3.7-flash -> gemma-4-31b-it
+# 혼잡/한도/오류 시 자동 순차 전환: gemini-2.5-flash -> gemini-3.5-flash -> gemini-4-hydrogen -> gemini-3.5-flash-lite -> gemini-3.1-flash-lite -> gemini-3.8-flash -> gemini-3.7-flash -> gemma-4-31b-it
 ```
 
 키가 없으면 앱은 미리 준비된 추천(목업)을 사용합니다. 무료 한도를 넘으면 429 오류가 나며, 이때도 목업으로 자동 전환됩니다.
@@ -103,6 +103,12 @@ UNSPLASH_ACCESS_KEY=...
 - 처음에는 "데모 모드"로 시간당 50회 호출 제한이 있습니다. 앱이 서버에서 같은 검색어를 6시간 동안 저장해 두므로 개인 사용에는 충분합니다. 사용자가 늘면 Unsplash에서 "Apply for Production"으로 시간당 1,000회로 올릴 수 있습니다.
 - 규칙(앱이 이미 지킵니다): 사진 아래에 촬영자 이름과 Unsplash 링크를 표시하고, Unsplash가 준 이미지 주소를 그대로 사용합니다.
 - 키가 없거나 한도를 넘으면 카테고리 색상 자리표시가 나옵니다.
+### 카드 배경 사진 (자동)
+- 로비 카드 7장의 배경 사진은 Unsplash 사진을 DB(`wq_card_photos`)에 모아 두고 쓰며, 별도 설정은 필요 없습니다(`UNSPLASH_ACCESS_KEY`만 있으면 됩니다).
+- 처음 접속한 사람이 있을 때 카드마다 5장씩 자동 생성되고, 이후 매일 새벽(한국 시간 약 03:23, `vercel.json`의 cron) 카드마다 계절에 맞는 사진이 1장씩(카드 배경 불투명도 75~85%) 추가됩니다. 30일이 지난 사진은 삭제됩니다.
+- 레벨 카드의 그림 자리도 같은 방식입니다(`wq_hud_photos`): 처음에 레벨 테마별 1장씩 10장, 이후 매일 1장, 최대 30장/30일 보관(오래된 것부터 삭제). 사진을 누르면 직전 사진으로 한 장씩 넘어가고 끝에 닿으면 처음으로 돌아옵니다.
+- 어떤 날 생성에 실패하면 그냥 건너뛰고 다음 날 다시 시도합니다. 수동으로 돌리려면 `/api/cron/card-photos`를 `Authorization: Bearer <CRON_SECRET>` 헤더로 호출하세요.
+
 ## 7. 보안 비밀값 2개 만들기
 
 로그인 쿠키 서명용(`SESSION_SECRET`)과 만료 데이터 삭제 작업용(`CRON_SECRET`)입니다. 각각 다른 값을 만드세요.

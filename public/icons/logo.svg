@@ -1,71 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Concept B: "Moonlight Sprite" - a dreamy mint-lavender elf fairy with twin tails, a crescent hairpin and a playful wink -->
   <defs>
-    <linearGradient id="bg" x1="10" y1="2" x2="86" y2="96" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFC68E"/>
-      <stop offset="0.48" stop-color="#F6907A"/>
-      <stop offset="1" stop-color="#E86A90"/>
-    </linearGradient>
-    <radialGradient id="sunGlow" cx="70" cy="25" r="34" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"/>
-      <stop offset="0.45" stop-color="#FFF1C9" stop-opacity="0.28"/>
-      <stop offset="1" stop-color="#FFF1C9" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="sun" cx="66" cy="21" r="14" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFF4"/>
-      <stop offset="0.55" stop-color="#FFEBA6"/>
-      <stop offset="1" stop-color="#FFC95E"/>
-    </radialGradient>
-    <linearGradient id="mtBack" x1="80" y1="44" x2="80" y2="96" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.92"/>
-      <stop offset="1" stop-color="#FFD9CE" stop-opacity="0.72"/>
-    </linearGradient>
-    <linearGradient id="mtFront" x1="30" y1="52" x2="30" y2="96" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF"/>
-      <stop offset="1" stop-color="#FFE5D8"/>
-    </linearGradient>
-    <linearGradient id="flag" x1="31" y1="31" x2="45" y2="42" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FF8A94"/>
-      <stop offset="1" stop-color="#F0526A"/>
-    </linearGradient>
-    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.5"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#7A2346" stop-opacity="0"/>
-      <stop offset="1" stop-color="#7A2346" stop-opacity="0.28"/>
-    </linearGradient>
-    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
-      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.12"/>
-      <stop offset="1" stop-color="#FFB7C4" stop-opacity="0.5"/>
-    </linearGradient>
-    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="#9C2F55" flood-opacity="0.32"/>
-    </filter>
-    <clipPath id="clip"><rect width="96" height="96" rx="27"/></clipPath>
+    <linearGradient id="b-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFF5E8"/><stop offset="0.55" stop-color="#D8D2FB"/><stop offset="1" stop-color="#EBCBF3"/></linearGradient>
+    <radialGradient id="b-glow" cx="0.5" cy="0.4" r="0.6"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.8"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient>
+    <linearGradient id="b-hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B8FF"/><stop offset="1" stop-color="#9FD9D0"/></linearGradient>
+    <linearGradient id="b-tail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7A4F7"/><stop offset="1" stop-color="#93D8CC"/></linearGradient>
+    <linearGradient id="b-wing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#C9F2EA" stop-opacity="0.45"/></linearGradient>
+    <radialGradient id="b-eye" cx="0.5" cy="0.3" r="0.8"><stop offset="0" stop-color="#7FE0D2"/><stop offset="0.6" stop-color="#3FA7B8"/><stop offset="1" stop-color="#2A6C93"/></radialGradient>
+    <clipPath id="b-clip"><rect width="512" height="512" rx="120"/></clipPath>
   </defs>
-  <g clip-path="url(#clip)">
-    <rect width="96" height="96" fill="url(#bg)"/>
-    <circle cx="70" cy="25" r="34" fill="url(#sunGlow)"/>
-    <circle cx="66" cy="21" r="11.5" fill="url(#sun)"/>
-    <g filter="url(#soft)">
-      <path d="M34 98 L68 45 L80 63 L86 55 L114 98 Z" fill="url(#mtBack)"/>
-      <path d="M68 45 L61.5 55.5 L66 53 L68 57.5 L72.5 52.5 Z" fill="#FFFFFF"/>
-      <path d="M68 45 L114 98 L86 98 L80 63 Z" fill="#D58AB8" fill-opacity="0.26"/>
+  <g clip-path="url(#b-clip)">
+    <rect width="512" height="512" fill="url(#b-bg)"/>
+    <rect width="512" height="512" fill="url(#b-glow)"/>
+    <!-- dragonfly wings -->
+    <g stroke="#FFFFFF" stroke-width="4" stroke-opacity="0.9">
+      <path d="M150 250 C70 150 40 96 66 76 C116 70 170 150 190 230Z" fill="url(#b-wing)"/>
+      <path d="M362 250 C442 150 472 96 446 76 C396 70 342 150 322 230Z" fill="url(#b-wing)"/>
+      <path d="M150 270 C80 300 56 360 84 372 C130 372 176 330 192 288Z" fill="url(#b-wing)"/>
+      <path d="M362 270 C432 300 456 360 428 372 C382 372 336 330 320 288Z" fill="url(#b-wing)"/>
     </g>
-    <g filter="url(#soft)">
-      <path d="M-8 98 L30 52 L68 98 Z" fill="url(#mtFront)"/>
-      <path d="M30 52 L68 98 L46 98 Z" fill="#E59AB0" fill-opacity="0.3"/>
+    <!-- twin tails -->
+    <path d="M150 230 C84 262 62 340 86 430 C112 452 140 436 144 404 C132 372 150 330 176 304Z" fill="url(#b-tail)"/>
+    <path d="M362 230 C428 262 450 340 426 430 C400 452 372 436 368 404 C380 372 362 330 336 304Z" fill="url(#b-tail)"/>
+    <g fill="#FFF7B8"><circle cx="118" cy="352" r="7"/><circle cx="394" cy="352" r="7"/></g>
+    <!-- elf ears -->
+    <path d="M150 292 L96 262 L146 330Z" fill="#FFEBDF"/>
+    <path d="M362 292 L416 262 L366 330Z" fill="#FFEBDF"/>
+    <path d="M142 296 L116 280 L140 314Z" fill="#FFC7D2" opacity="0.7"/>
+    <path d="M370 296 L396 280 L372 314Z" fill="#FFC7D2" opacity="0.7"/>
+    <!-- head hair back + face -->
+    <ellipse cx="256" cy="262" rx="124" ry="122" fill="url(#b-hair)"/>
+    <ellipse cx="256" cy="300" rx="106" ry="96" fill="#FFEEE3"/>
+    <!-- swoopy bangs -->
+    <path d="M150 268 C152 170 232 134 300 150 C352 162 372 214 366 268 C350 236 322 214 292 214 C270 238 224 244 196 226 C176 236 160 252 150 268Z" fill="url(#b-hair)"/>
+    <path d="M186 196 C214 168 258 160 292 170" stroke="#E7DEFF" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <!-- crescent moon hairpin + star -->
+    <g transform="translate(186 176) rotate(-18)">
+      <path d="M0 -30 A30 30 0 1 0 22 22 A24 24 0 1 1 0 -30Z" fill="#FFE27A" stroke="#F7C948" stroke-width="3"/>
     </g>
-    <line x1="30" y1="52" x2="30" y2="30.5" stroke="#8A4A62" stroke-width="2" stroke-linecap="round"/>
-    <path d="M31.2 31.2 L46 36.8 L31.2 42.6 Z" fill="url(#flag)" stroke="#E04A63" stroke-width="0.6" stroke-linejoin="round"/>
-    <circle cx="30" cy="29.8" r="1.8" fill="#FFD36E"/>
-    <path d="M19 17 L20.6 22 L25.6 23.6 L20.6 25.2 L19 30.2 L17.4 25.2 L12.4 23.6 L17.4 22 Z" fill="#FFFFFF" fill-opacity="0.95"/>
-    <circle cx="47" cy="12" r="1.7" fill="#FFFFFF" fill-opacity="0.85"/>
-    <circle cx="86" cy="42" r="1.2" fill="#FFFFFF" fill-opacity="0.7"/>
-    <rect y="58" width="96" height="40" fill="url(#shade)"/>
-    <path d="M0 0 H96 V40 C74 52 22 52 0 40 Z" fill="url(#gloss)"/>
+    <path transform="translate(330 150) scale(1.5)" d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z" fill="#FFE27A"/>
+    <!-- left eye open, right eye winking -->
+    <ellipse cx="206" cy="298" rx="27" ry="34" fill="url(#b-eye)"/>
+    <ellipse cx="206" cy="308" rx="14" ry="17" fill="#1F4F70" opacity="0.5"/>
+    <circle cx="196" cy="284" r="10" fill="#FFFFFF"/><circle cx="217" cy="318" r="5" fill="#FFFFFF"/>
+    <path d="M176 280 C186 262 208 258 232 268" stroke="#44627F" stroke-width="7" stroke-linecap="round" fill="none"/>
+    <path d="M286 302 C300 280 324 280 338 302" stroke="#44627F" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M338 302 L350 292 M338 302 L352 306" stroke="#44627F" stroke-width="5" stroke-linecap="round"/>
+    <!-- blush + cat mouth -->
+    <ellipse cx="172" cy="342" rx="21" ry="12" fill="#FF9DB5" opacity="0.55"/>
+    <ellipse cx="342" cy="342" rx="21" ry="12" fill="#FF9DB5" opacity="0.55"/>
+    <path d="M238 344 Q247 358 256 346 Q265 358 274 344" stroke="#D95F82" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- sparkles -->
+    <g fill="#FFFFFF">
+      <path transform="translate(256 52) scale(1.5)" d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z"/>
+      <path transform="translate(60 160) scale(1)" d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z"/>
+      <path transform="translate(456 180) scale(1.2)" d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z"/>
+      <path transform="translate(256 470) scale(1.1)" d="M0 -10 L3 -3 L10 0 L3 3 L0 10 L-3 3 L-10 0 L-3 -3Z"/>
+    </g>
+    <circle cx="96" cy="60" r="6" fill="#FFF7B8"/><circle cx="430" cy="440" r="7" fill="#FFF7B8"/>
   </g>
-  <rect x="0.9" y="0.9" width="94.2" height="94.2" rx="26.2" fill="none" stroke="url(#rim)" stroke-width="1.8"/>
 </svg>

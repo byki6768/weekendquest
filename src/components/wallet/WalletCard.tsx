@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { themedCategory } from "@/lib/levels";
 import { useAppStore } from "@/store/useAppStore";
 import { CardEmblem } from "./CardEmblem";
+import { CardPhotoLayer } from "./CardPhotoLayer";
 
 interface WalletCardProps {
   category: CategoryDef;
@@ -61,6 +62,10 @@ export const WalletCard = forwardRef<HTMLDivElement, WalletCardProps>(function W
 
   // Lobby stack cards are short: smaller emblem, text and padding so five of them fit on screen.
   const compact = height < 150;
+  // Soft pastel frame in the card's own colour: a clear thin rim, a white inner line and a gentle inner glow.
+  const frameStyle = {
+    boxShadow: `inset 0 0 0 2.5px color-mix(in srgb, ${category.to} 78%, white), inset 0 0 0 5px rgba(255,255,255,0.5), inset 0 0 18px 2px color-mix(in srgb, ${category.to} 38%, transparent)`,
+  };
   const name = t(`categories.${category.id}.name`);
   const tagline = t(`categories.${category.id}.tagline`);
 
@@ -76,6 +81,7 @@ export const WalletCard = forwardRef<HTMLDivElement, WalletCardProps>(function W
         }}
       >
         <div className="card-finish" aria-hidden />
+        <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit]" style={frameStyle} />
         <div className="relative flex h-full items-center gap-3">
           <span className="glass rounded-full px-2.5 py-1 text-xs font-extrabold tracking-wider text-ink/80">
             {category.number}
@@ -106,6 +112,7 @@ export const WalletCard = forwardRef<HTMLDivElement, WalletCardProps>(function W
         boxShadow: `0 -10px 22px -10px rgba(70,50,50,0.38), 0 6px 0 color-mix(in srgb, ${category.to} 62%, #5f463c), 0 18px 24px -8px ${category.to}, 0 28px 36px -18px rgba(86,70,60,0.35), 0 4px 8px rgba(86,70,60,0.14)`,
       }}
     >
+      <CardPhotoLayer cardId={category.id} showCredit={showDetails} />
       <div className="card-finish" aria-hidden />
       {/* Pointer-following light sheen */}
       <div
@@ -122,6 +129,7 @@ export const WalletCard = forwardRef<HTMLDivElement, WalletCardProps>(function W
         <div className="animate-sheen-sweep absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-transparent via-white/25 to-transparent" />
       </div>
 
+      <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit]" style={frameStyle} />
       {compact ? (
         // Stack card: emblem, number and name share one compact row so the visible strip of every card stays readable.
         <div className="relative flex h-full flex-col px-4 pt-2.5 pb-2.5">

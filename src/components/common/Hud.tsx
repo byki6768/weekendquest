@@ -11,6 +11,7 @@ import { springs } from "@/lib/motion/presets";
 import { LANGS } from "@/lib/types";
 import { titleKey } from "@/lib/levels";
 import { LogoMark, Wordmark } from "./BrandLogo";
+import { HudPhotoSwitcher } from "./HudPhotoSwitcher";
 import { HudArt } from "./HudArt";
 import { XP_PER_LEVEL, levelFromXp, xpIntoLevel, xpToNextLevel } from "@/lib/xp";
 import { useAppStore } from "@/store/useAppStore";
@@ -155,7 +156,7 @@ export function XpMeter({ className, size = "compact" }: { className?: string; s
         data-size="large"
       >
         <div className="relative w-[96px] shrink-0 overflow-hidden rounded-[18px] ring-1 ring-white/80" data-testid="hud-art">
-          <HudArt index={artIndex} className="animate-drift h-[66px] w-full scale-110" />
+          <HudPhotoSwitcher fallback={<HudArt index={artIndex} className="animate-drift h-[66px] w-full scale-110" />} />
           <div className="card-finish" aria-hidden />
         </div>
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">

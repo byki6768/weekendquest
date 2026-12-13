@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { checkRateLimit, clientKey } from "@/lib/server/rateLimit";
+import { searchUnsplash, trackUnsplashDownload } from "@/lib/server/unsplash";
 import type { PhotoInfo } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -18,9 +19,6 @@ type Orientation = "portrait" | "landscape";
  */
 const PEXELS_ENABLED = false as boolean;
 
-// Unsplash asks for these UTM parameters on every link back to them.
-const UTM = "utm_source=weekend_quest&utm_medium=referral";
-
 // Long cache because Unsplash's demo mode allows only 50 API calls per hour.
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 const cache = new Map<string, { at: number; photo: PhotoInfo | null }>();
@@ -35,50 +33,23 @@ function placeholder() {
   return NextResponse.json({ source: "placeholder" as const });
 }
 
-interface UnsplashResult {
-  alt_description?: string | null;
-  description?: string | null;
-  color?: string | null;
-  urls: { regular: string };
-  user: { name: string; links: { html: string } };
-  links: { html: string; download_location: string };
-}
-
-/** Unsplash: https://unsplash.com/documentation (hotlink the returned URLs, credit photographer + Unsplash). */
+/** Unsplash: hotlink the returned URLs, credit photographer + Unsplash (see lib/server/unsplash.ts). */
 async function fromUnsplash(accessKey: string, query: string, orientation: Orientation, seed: string): Promise<PhotoInfo | null | "error"> {
-  const url = new URL("https://api.unsplash.com/search/photos");
-  url.searchParams.set("query", query);
-  url.searchParams.set("orientation", orientation);
-  url.searchParams.set("per_page", "10");
-  url.searchParams.set("content_filter", "high");
-  const response = await fetch(url, {
-    headers: { Authorization: `Client-ID ${accessKey}`, "Accept-Version": "v1" },
-    cache: "no-store",
-  });
-  if (!response.ok) return "error";
-  const remaining = Number(response.headers.get("x-ratelimit-remaining"));
-  if (Number.isFinite(remaining) && remaining <= 0) return "error";
-
-  const results = ((await response.json()) as { results?: UnsplashResult[] }).results ?? [];
+  const results = await searchUnsplash(accessKey, query, orientation, 10);
+  if (results === "error") return "error";
   if (results.length === 0) return null;
   const pick = results[hashString(seed) % results.length];
-
-  // Required by the API guidelines: report that the photo is being used (does not count toward the rate limit).
-  void fetch(`${pick.links.download_location}${pick.links.download_location.includes("?") ? "&" : "?"}client_id=${encodeURIComponent(accessKey)}`, {
-    cache: "no-store",
-  }).catch(() => undefined);
-
+  trackUnsplashDownload(accessKey, pick.downloadLocation);
   return {
-    url: pick.urls.regular,
-    avgColor: pick.color || "#E8DFD2",
-    alt: pick.alt_description || pick.description || query,
-    photographerName: pick.user.name,
-    photographerUrl: `${pick.user.links.html}?${UTM}`,
+    url: pick.url,
+    avgColor: pick.avgColor,
+    alt: pick.alt,
+    photographerName: pick.photographerName,
+    photographerUrl: pick.photographerUrl,
     provider: "unsplash",
-    providerUrl: `https://unsplash.com/?${UTM}`,
+    providerUrl: pick.providerUrl,
   };
 }
-
 interface PexelsPhoto {
   alt?: string;
   avg_color?: string;

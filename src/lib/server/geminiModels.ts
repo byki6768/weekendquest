@@ -8,7 +8,6 @@
 export const GEMINI_MODEL_CHAIN: readonly string[] = [
   "gemini-2.5-flash",
   "gemini-3.5-flash",
-  "gemini-4-argon",
   "gemini-4-hydrogen",
   // Extra models found through the ListModels API (all answer JSON-schema requests).
   "gemini-3.5-flash-lite",

@@ -26,6 +26,7 @@ export default defineConfig({
       WQ_DATA_DIR: ".data-e2e",
       WQ_RATE_LIMIT_SCALE: "50",
       SESSION_SECRET: "e2e-session-secret-not-for-production",
+      CRON_SECRET: "e2e-cron-secret",
       NEXT_PUBLIC_FIREBASE_API_KEY: "",
       NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: "",
       NEXT_PUBLIC_FIREBASE_PROJECT_ID: "",

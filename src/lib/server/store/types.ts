@@ -1,5 +1,5 @@
 import type { AccountKind } from "@/lib/identity";
-import type { Quest, Timeframe } from "@/lib/types";
+import type { CardPhoto, HudPhoto, Quest, Timeframe } from "@/lib/types";
 
 export interface Account {
   id: string;
@@ -47,6 +47,15 @@ export interface DataStore {
   putSnapshot(accountId: string, data: unknown): Promise<void>;
   addSearch(record: SearchRecord): Promise<void>;
   listSearches(accountId: string, limit: number): Promise<SearchRecord[]>;
+  /** Shared pool of lobby card background photos (not tied to an account). */
+  listCardPhotos(): Promise<CardPhoto[]>;
+  addCardPhoto(photo: CardPhoto): Promise<void>;
+  /** Removes photos created before `cutoff` (ISO time). Returns how many were removed. */
+  deleteCardPhotosBefore(cutoff: string): Promise<number>;
+  /** Shared pool of level-card photos (newest first is up to the caller). */
+  listHudPhotos(): Promise<HudPhoto[]>;
+  addHudPhoto(photo: HudPhoto): Promise<void>;
+  deleteHudPhotos(ids: string[]): Promise<void>;
   /** Deletes up to `limit` expired accounts together with their data. Returns how many were removed. */
   deleteExpired(now: Date, limit: number): Promise<number>;
 }
