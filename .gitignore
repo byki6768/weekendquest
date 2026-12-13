@@ -61,3 +61,6 @@ build.log
 .data/
 .data-e2e/
 .next-e2e/
+
+.local-server.log
+.local-dev.log

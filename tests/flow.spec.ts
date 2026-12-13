@@ -225,7 +225,26 @@ test.describe("card emblems, level HUD and mouse drag", () => {
         await expect(page.getByTestId("hud-art").locator("svg")).toHaveAttribute("data-art", /.+/);
         await expect(page.getByTestId("xp-value")).toHaveText("0 / 200 XP");
         const box = await meter.boundingBox();
-        expect(box?.height).toBeGreaterThanOrEqual(100);
+        expect(box?.height).toBeGreaterThanOrEqual(84);
+      });
+
+      test("five cards are visible and the title is a single line", async ({ page }) => {
+        await openApp(page);
+        const scroll = (await page.getByTestId("card-scroll").boundingBox())!;
+        const list = (await page.getByTestId("card-list").boundingBox())!;
+        // The card column is about 10% narrower than the scroll area content.
+        expect(list.width).toBeLessThan(scroll.width * 0.93);
+        let fullyVisible = 0;
+        const items = page.getByTestId("card-list").locator("li");
+        for (let i = 0; i < 7; i += 1) {
+          const item = (await items.nth(i).boundingBox())!;
+          // A card counts when its emblem / number / name row (top ~60px) is inside the scroll area.
+          if (item.y + 60 <= scroll.y + scroll.height) fullyVisible += 1;
+        }
+        expect(fullyVisible).toBeGreaterThanOrEqual(5);
+        const heading = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
+        expect(heading.height).toBeLessThan(34);
+        await expect(page.getByText("Drag cards to reorder")).toHaveCount(0);
       });
 
       test("dragging a card body with the mouse reorders, a plain click still starts", async ({ page }) => {

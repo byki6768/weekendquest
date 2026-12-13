@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type PointerEventHandler } from "react";
+import { useRef, useState, type PointerEventHandler } from "react";
 import {
   DndContext,
   KeyboardSensor,
@@ -26,25 +26,27 @@ import { DragHandle } from "@/components/wallet/DragHandle";
 import { WalletCard } from "@/components/wallet/WalletCard";
 import { useClickGuard } from "@/hooks/useClickGuard";
 import { useLobbyCards } from "@/hooks/useLobbyCards";
+import { useStackMetrics, type StackMetrics } from "@/hooks/useStackMetrics";
 import { useT } from "@/hooks/useT";
 import { DEFAULT_ORDER, type CategoryDef } from "@/lib/categories";
 import { cn } from "@/lib/cn";
 import { springs } from "@/lib/motion/presets";
 import { useAppStore } from "@/store/useAppStore";
 
-const CARD_HEIGHT = 184;
-const STACK_OVERLAP = -52;
-const EXPANDED_GAP = 12;
+const EXPANDED_GAP = 10;
+/** Expanded cards also show the tagline, so they never get shorter than this. */
+const EXPANDED_MIN_HEIGHT = 108;
 
 interface StackItemProps {
   category: CategoryDef;
   index: number;
   expanded: boolean;
+  metrics: StackMetrics;
   onStart: (category: CategoryDef, element: Element | null) => void;
   wasDragging: () => boolean;
 }
 
-function StackItem({ category, index, expanded, onStart, wasDragging }: StackItemProps) {
+function StackItem({ category, index, expanded, metrics, onStart, wasDragging }: StackItemProps) {
   const { t } = useT();
   const { attributes, listeners, setNodeRef, setActivatorNodeRef, transform, transition, isDragging } = useSortable({
     id: category.id,
@@ -57,7 +59,7 @@ function StackItem({ category, index, expanded, onStart, wasDragging }: StackIte
         transform: CSS.Transform.toString(transform),
         transition: [transition, "margin-top 0.3s ease"].filter(Boolean).join(", "),
         zIndex: isDragging ? 30 : undefined,
-        marginTop: index === 0 ? 0 : expanded ? EXPANDED_GAP : STACK_OVERLAP,
+        marginTop: index === 0 ? 0 : expanded ? EXPANDED_GAP : metrics.overlap,
       }}
       className="relative list-none"
       data-testid={`card-item-${category.id}`}
@@ -85,12 +87,16 @@ function StackItem({ category, index, expanded, onStart, wasDragging }: StackIte
             isDragging && "cursor-grabbing!",
           )}
         >
-          <WalletCard category={category} height={CARD_HEIGHT} showDetails={expanded} />
+          <WalletCard
+            category={category}
+            height={expanded ? Math.max(metrics.cardHeight, EXPANDED_MIN_HEIGHT) : metrics.cardHeight}
+            showDetails={expanded}
+          />
         </div>
         <DragHandle
           ref={setActivatorNodeRef}
           data-testid={`handle-${category.id}`}
-          className="absolute top-3 right-12 z-10"
+          className="absolute top-1.5 right-12 z-10 size-9!"
           {...attributes}
           {...listeners}
         />
@@ -105,6 +111,8 @@ export function LobbyScreen() {
   const { order, cards, setOrder, commit, reset, begin } = useLobbyCards();
   const guard = useClickGuard();
   const [expanded, setExpanded] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const metrics = useStackMetrics(scrollRef);
   const storedOrder = useAppStore((state) => state.cardOrder);
   const isDefault = storedOrder.join() === DEFAULT_ORDER.join();
   const sensors = useSensors(
@@ -126,11 +134,8 @@ export function LobbyScreen() {
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-end justify-between gap-3 px-5 pt-1 pb-3">
-        <div className="min-w-0">
-          <h1 className="text-[22px] leading-tight font-extrabold tracking-tight">{t("lobby.title")}</h1>
-          <p className="mt-0.5 text-sm text-muted">{t("lobby.subtitle")}</p>
-        </div>
+      <div className="flex items-center justify-between gap-3 px-5 pt-0 pb-1">
+        <h1 className="min-w-0 truncate text-[20px] leading-tight font-extrabold tracking-tight">{t("lobby.title")}</h1>
         <motion.button
           type="button"
           data-testid="expand-toggle"
@@ -144,7 +149,11 @@ export function LobbyScreen() {
         </motion.button>
       </div>
 
-      <div className="scrollbar-none min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1 pb-4" data-testid="card-scroll">
+      <div
+        ref={scrollRef}
+        className="scrollbar-none min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pt-1 pb-4"
+        data-testid="card-scroll"
+      >
         <DndContext
           sensors={sensors}
           collisionDetection={closestCenter}
@@ -154,13 +163,14 @@ export function LobbyScreen() {
           onDragEnd={handleDragEnd}
         >
           <SortableContext items={order} strategy={verticalListSortingStrategy}>
-            <ul aria-label={t("lobby.cardsLabel")} className="m-0 flex flex-col p-0" data-testid="card-list">
+            <ul aria-label={t("lobby.cardsLabel")} className="m-0 mx-auto flex w-[90%] flex-col p-0" data-testid="card-list">
               {cards.map((category, index) => (
                 <StackItem
                   key={category.id}
                   category={category}
                   index={index}
                   expanded={expanded}
+                  metrics={metrics}
                   onStart={(item, element) => begin(item.id, element)}
                   wasDragging={guard.wasDragging}
                 />
@@ -170,7 +180,7 @@ export function LobbyScreen() {
         </DndContext>
       </div>
 
-      <div className="flex gap-3 px-5 pt-2 pb-5">
+      <div className="flex gap-3 px-5 pt-1.5 pb-4">
         <div className="relative flex-1">
           <span aria-hidden className="animate-halo pointer-events-none absolute inset-0 rounded-full bg-sunset/40" />
           <RippleButton

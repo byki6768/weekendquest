@@ -59,6 +59,8 @@ export const WalletCard = forwardRef<HTMLDivElement, WalletCardProps>(function W
     event.currentTarget.style.setProperty("--sheen", "0");
   };
 
+  // Lobby stack cards are short: smaller emblem, text and padding so five of them fit on screen.
+  const compact = height < 150;
   const name = t(`categories.${category.id}.name`);
   const tagline = t(`categories.${category.id}.tagline`);
 
@@ -120,28 +122,45 @@ export const WalletCard = forwardRef<HTMLDivElement, WalletCardProps>(function W
         <div className="animate-sheen-sweep absolute inset-y-0 left-0 w-1/3 bg-linear-to-r from-transparent via-white/25 to-transparent" />
       </div>
 
-      <div className="relative flex h-full flex-col p-5">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <CardEmblem id={category.id} />
-            <span className="glass rounded-full px-2.5 py-1 text-xs font-extrabold tracking-wider text-ink/80">
-              {category.number}
-            </span>
+      {compact ? (
+        // Stack card: emblem, number and name share one compact row so the visible strip of every card stays readable.
+        <div className="relative flex h-full flex-col px-4 pt-2.5 pb-2.5">
+          <div className="flex items-center gap-2.5 pr-24">
+            <CardEmblem id={category.id} size={38} />
+            <div className="min-w-0">
+              <span className="glass inline-block rounded-full px-2 py-px text-[10px] font-extrabold tracking-wider text-ink/80">
+                {category.number}
+              </span>
+              <p className="mt-0.5 truncate text-[15px] leading-tight font-extrabold">{name}</p>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            {showGrip && <GripVertical size={18} className="text-ink/45" aria-hidden />}
-            <Wifi size={22} className="rotate-90 text-ink/50" aria-hidden />
-          </div>
+          <Wifi size={18} className="absolute top-3.5 right-3.5 rotate-90 text-ink/50" aria-hidden />
+          {showDetails && <p className="mt-auto max-w-[88%] text-[11px] leading-snug font-medium text-ink/65">{tagline}</p>}
         </div>
-
-        <p className="mt-2.5 pr-10 text-[19px] font-extrabold leading-tight">{name}</p>
-
-        {showDetails && (
-          <div className="mt-auto flex items-end justify-between gap-3">
-            <p className="max-w-[85%] text-xs font-medium leading-snug text-ink/65">{tagline}</p>
+      ) : (
+        <div className="relative flex h-full flex-col p-5">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <CardEmblem id={category.id} />
+              <span className="glass rounded-full px-2.5 py-1 text-xs font-extrabold tracking-wider text-ink/80">
+                {category.number}
+              </span>
+            </div>
+            <div className="flex items-center gap-2">
+              {showGrip && <GripVertical size={18} className="text-ink/45" aria-hidden />}
+              <Wifi size={22} className="rotate-90 text-ink/50" aria-hidden />
+            </div>
           </div>
-        )}
-      </div>
+
+          <p className="mt-2.5 pr-10 text-[19px] leading-tight font-extrabold">{name}</p>
+
+          {showDetails && (
+            <div className="mt-auto flex items-end justify-between gap-3">
+              <p className="max-w-[85%] text-xs leading-snug font-medium text-ink/65">{tagline}</p>
+            </div>
+          )}
+        </div>
+      )}
     </motion.div>
   );
 });

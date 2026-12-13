@@ -89,10 +89,7 @@ export function LobbyScreen() {
   return (
     <div className="grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 px-4 pb-3">
       <div className="flex min-h-0 flex-col gap-2.5">
-        <div>
-          <h1 className="text-lg leading-tight font-extrabold">{t("lobby.title")}</h1>
-          <p className="text-xs text-muted">{t("lobby.subtitle")}</p>
-        </div>
+        <h1 className="truncate text-lg leading-tight font-extrabold">{t("lobby.title")}</h1>
         <div ref={previewRef} className="relative" style={{ perspective: 900 }}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div

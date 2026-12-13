@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Reorder, motion, useDragControls } from "framer-motion";
 import { ChevronsDownUp, ChevronsUpDown, Dices, RotateCcw } from "lucide-react";
 import { RippleButton } from "@/components/common/RippleButton";
@@ -8,24 +8,26 @@ import { DragHandle } from "@/components/wallet/DragHandle";
 import { WalletCard } from "@/components/wallet/WalletCard";
 import { useClickGuard } from "@/hooks/useClickGuard";
 import { useLobbyCards } from "@/hooks/useLobbyCards";
+import { useStackMetrics, type StackMetrics } from "@/hooks/useStackMetrics";
 import { useT } from "@/hooks/useT";
 import { DEFAULT_ORDER, type CategoryDef } from "@/lib/categories";
 import { springs } from "@/lib/motion/presets";
 import { useAppStore } from "@/store/useAppStore";
 
-const CARD_HEIGHT = 184;
-const STACK_OVERLAP = -52;
-const EXPANDED_GAP = 12;
+const EXPANDED_GAP = 10;
+/** Expanded cards also show the tagline, so they never get shorter than this. */
+const EXPANDED_MIN_HEIGHT = 108;
 
 interface StackItemProps {
   category: CategoryDef;
   index: number;
   expanded: boolean;
+  metrics: StackMetrics;
   onStart: (category: CategoryDef, element: Element | null) => void;
   onDragEnd: () => void;
 }
 
-function StackItem({ category, index, expanded, onStart, onDragEnd }: StackItemProps) {
+function StackItem({ category, index, expanded, metrics, onStart, onDragEnd }: StackItemProps) {
   const controls = useDragControls();
   const guard = useClickGuard();
   const { t } = useT();
@@ -42,7 +44,7 @@ function StackItem({ category, index, expanded, onStart, onDragEnd }: StackItemP
       }}
       className="relative list-none"
       initial={false}
-      animate={{ marginTop: index === 0 ? 0 : expanded ? EXPANDED_GAP : STACK_OVERLAP }}
+      animate={{ marginTop: index === 0 ? 0 : expanded ? EXPANDED_GAP : metrics.overlap }}
       transition={springs.soft}
       whileDrag={{ scale: 1.03, zIndex: 30 }}
       data-testid={`card-item-${category.id}`}
@@ -67,11 +69,15 @@ function StackItem({ category, index, expanded, onStart, onDragEnd }: StackItemP
         }}
         className="pointer-fine:cursor-grab pointer-fine:active:cursor-grabbing block cursor-pointer rounded-[28px] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet"
       >
-        <WalletCard category={category} height={CARD_HEIGHT} showDetails={expanded} />
+        <WalletCard
+          category={category}
+          height={expanded ? Math.max(metrics.cardHeight, EXPANDED_MIN_HEIGHT) : metrics.cardHeight}
+          showDetails={expanded}
+        />
       </div>
       <DragHandle
         data-testid={`handle-${category.id}`}
-        className="absolute top-3 right-12 z-10"
+        className="absolute top-1.5 right-12 z-10 size-9!"
         onPointerDown={(event) => controls.start(event)}
       />
     </Reorder.Item>
@@ -83,16 +89,15 @@ export function LobbyScreen() {
   const { t } = useT();
   const { order, cards, setOrder, commit, reset, begin } = useLobbyCards();
   const [expanded, setExpanded] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const metrics = useStackMetrics(scrollRef);
   const storedOrder = useAppStore((state) => state.cardOrder);
   const isDefault = storedOrder.join() === DEFAULT_ORDER.join();
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-end justify-between gap-3 px-4 pt-1 pb-3">
-        <div className="min-w-0">
-          <h1 className="text-[22px] leading-tight font-extrabold tracking-tight">{t("lobby.title")}</h1>
-          <p className="mt-0.5 text-sm text-muted">{t("lobby.subtitle")}</p>
-        </div>
+      <div className="flex items-center justify-between gap-3 px-4 pt-0 pb-1">
+        <h1 className="min-w-0 truncate text-[20px] leading-tight font-extrabold tracking-tight">{t("lobby.title")}</h1>
         <motion.button
           type="button"
           data-testid="expand-toggle"
@@ -106,14 +111,18 @@ export function LobbyScreen() {
         </motion.button>
       </div>
 
-      <div className="scrollbar-none min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-1 pb-4" data-testid="card-scroll">
+      <div
+        ref={scrollRef}
+        className="scrollbar-none min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pt-1 pb-4"
+        data-testid="card-scroll"
+      >
         <Reorder.Group
           as="ul"
           axis="y"
           values={order}
           onReorder={setOrder}
           aria-label={t("lobby.cardsLabel")}
-          className="m-0 flex flex-col p-0"
+          className="m-0 mx-auto flex w-[90%] flex-col p-0"
           data-testid="card-list"
         >
           {cards.map((category, index) => (
@@ -122,6 +131,7 @@ export function LobbyScreen() {
               category={category}
               index={index}
               expanded={expanded}
+              metrics={metrics}
               onStart={(category, element) => begin(category.id, element)}
               onDragEnd={() => commit()}
             />

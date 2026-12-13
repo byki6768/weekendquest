@@ -150,12 +150,12 @@ export function XpMeter({ className, size = "compact" }: { className?: string; s
     return (
       <div
         {...openProps}
-        className={cn("surface flex cursor-pointer items-stretch gap-3 p-2.5 pr-4 active:scale-[0.99]", className)}
+        className={cn("surface flex cursor-pointer items-stretch gap-3 p-2 pr-4 active:scale-[0.99]", className)}
         data-testid="xp-meter"
         data-size="large"
       >
-        <div className="relative w-[116px] shrink-0 overflow-hidden rounded-[20px] ring-1 ring-white/80" data-testid="hud-art">
-          <HudArt index={artIndex} className="animate-drift h-[92px] w-full scale-110" />
+        <div className="relative w-[96px] shrink-0 overflow-hidden rounded-[18px] ring-1 ring-white/80" data-testid="hud-art">
+          <HudArt index={artIndex} className="animate-drift h-[66px] w-full scale-110" />
           <div className="card-finish" aria-hidden />
         </div>
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
@@ -278,11 +278,11 @@ export function TopHud({ large = false, auth = false }: { large?: boolean; auth?
     );
   }
   return (
-    <header className="flex flex-col gap-2.5 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2">
+    <header className="flex flex-col gap-2 px-4 pt-[max(0.5rem,env(safe-area-inset-top))] pb-1.5">
       {large ? (
         <div className="flex items-center justify-between gap-3">
           <BrandMark size="lg" />
-          <div className="flex shrink-0 flex-col items-end gap-2">
+          <div className="flex shrink-0 flex-col items-end gap-1.5">
             <div className="flex items-center gap-2">
               <MyPageButton />
               <PocketButton />

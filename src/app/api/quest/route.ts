@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { GoogleGenAI, Type } from "@google/genai";
 import { buildMockQuests, daysForTimeframe } from "@/lib/mockQuests";
 import { aiOutputSchema, questRequestSchema } from "@/lib/schemas";
-import { GEMINI_MODEL_TIMEOUT_MS, GEMINI_TOTAL_BUDGET_MS, resolveModelChain } from "@/lib/server/geminiModels";
+import { resolveModelChain, runModelFailover } from "@/lib/server/geminiModels";
 import { checkRateLimit, clientKey } from "@/lib/server/rateLimit";
 import type { Quest, QuestRequest, QuestResponse } from "@/lib/types";
 
@@ -69,23 +69,36 @@ function buildPrompt(request: QuestRequest): string {
   ].join("\n");
 }
 
-function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+function withTimeout<T>(promise: Promise<T>, ms: number, signal: AbortSignal): Promise<T> {
   return new Promise<T>((resolve, reject) => {
     const timer = setTimeout(() => reject(new Error("Gemini request timed out")), ms);
+    const onAbort = () => {
+      clearTimeout(timer);
+      reject(new Error("Gemini request cancelled"));
+    };
+    signal.addEventListener("abort", onAbort, { once: true });
     promise.then(
       (value) => {
         clearTimeout(timer);
+        signal.removeEventListener("abort", onAbort);
         resolve(value);
       },
       (error: unknown) => {
         clearTimeout(timer);
+        signal.removeEventListener("abort", onAbort);
         reject(error);
       },
     );
   });
 }
 
-async function generateWithModel(ai: GoogleGenAI, model: string, request: QuestRequest, timeoutMs: number): Promise<Quest[]> {
+async function generateWithModel(
+  ai: GoogleGenAI,
+  model: string,
+  request: QuestRequest,
+  signal: AbortSignal,
+  timeoutMs: number,
+): Promise<Quest[]> {
   const result = await withTimeout(
     ai.models.generateContent({
       model,
@@ -94,9 +107,11 @@ async function generateWithModel(ai: GoogleGenAI, model: string, request: QuestR
         responseMimeType: "application/json",
         responseSchema,
         temperature: 0.9,
+        abortSignal: signal,
       },
     }),
     timeoutMs,
+    signal,
   );
   const text = result.text;
   if (!text) throw new Error("Gemini returned an empty response");
@@ -115,30 +130,16 @@ async function generateWithModel(ai: GoogleGenAI, model: string, request: QuestR
 }
 
 /**
- * Tries each model of the failover chain in order (2.5-flash -> 3.5-flash -> neon -> argon -> hydrogen -> carbon).
- * ANY failure (overload, quota, timeout, empty or invalid JSON) moves on to the next model.
+ * Model failover (2.5-flash -> 3.5-flash -> neon -> argon -> hydrogen -> carbon, see geminiModels.ts):
+ * a failed or slow model hands over to the next one until valid data arrives.
  */
 async function generateWithGemini(request: QuestRequest, apiKey: string): Promise<{ quests: Quest[]; model: string }> {
   const ai = new GoogleGenAI({ apiKey });
-  const startedAt = Date.now();
-  const failures: string[] = [];
-  for (const model of resolveModelChain()) {
-    const remaining = GEMINI_TOTAL_BUDGET_MS - (Date.now() - startedAt);
-    if (remaining < 3_000) {
-      failures.push(`${model}: skipped (time budget used up)`);
-      break;
-    }
-    try {
-      const quests = await generateWithModel(ai, model, request, Math.min(GEMINI_MODEL_TIMEOUT_MS, remaining));
-      if (failures.length > 0) console.warn(`[api/quest] ${model} succeeded after: ${failures.join(" | ")}`);
-      return { quests, model };
-    } catch (error) {
-      failures.push(`${model}: ${(error instanceof Error ? error.message : String(error)).slice(0, 120)}`);
-    }
-  }
-  throw new Error(`All Gemini models failed -> ${failures.join(" | ")}`);
+  const { value, model } = await runModelFailover(resolveModelChain(), (name, signal, timeoutMs) =>
+    generateWithModel(ai, name, request, signal, timeoutMs),
+  );
+  return { quests: value, model };
 }
-
 export async function POST(req: NextRequest) {
   if (!checkRateLimit(`quest:${clientKey(req.headers)}`, 20, 10 * 60 * 1000)) {
     return NextResponse.json({ error: "Too many requests" }, { status: 429 });

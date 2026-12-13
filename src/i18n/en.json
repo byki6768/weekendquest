@@ -26,7 +26,6 @@
   },
   "lobby": {
     "title": "Pick your weekend card",
-    "subtitle": "Drag cards to reorder. Tap one to start your quest.",
     "spin": "Gacha Spin",
     "reset": "Reset Order",
     "stack": "Stack",

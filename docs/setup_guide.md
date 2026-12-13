@@ -82,7 +82,7 @@ FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nMIIE...\n-----END PRIVATE KEY
 ```
 GEMINI_API_KEY=AIza...
 GEMINI_MODEL=gemini-2.5-flash
-# 혼잡/한도/오류 시 자동 순차 전환: gemini-2.5-flash -> gemini-3.5-flash -> gemini-4-neon -> gemini-4-argon -> gemini-4-hydrogen -> gemini-4-carbon
+# 혼잡/한도/오류 시 자동 순차 전환: gemini-2.5-flash -> gemini-3.5-flash -> gemini-4-argon -> gemini-4-hydrogen -> gemini-3.5-flash-lite -> gemini-3.1-flash-lite -> gemini-3.8-flash -> gemini-3.7-flash -> gemma-4-31b-it
 ```
 
 키가 없으면 앱은 미리 준비된 추천(목업)을 사용합니다. 무료 한도를 넘으면 429 오류가 나며, 이때도 목업으로 자동 전환됩니다.
