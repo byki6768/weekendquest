@@ -228,7 +228,7 @@ test.describe("card emblems, level HUD and mouse drag", () => {
         expect(box?.height).toBeGreaterThanOrEqual(84);
       });
 
-      test("five cards are visible and the title is a single line", async ({ page }) => {
+      test("six cards are visible with straight bottoms and the title is a single line", async ({ page }) => {
         await openApp(page);
         const scroll = (await page.getByTestId("card-scroll").boundingBox())!;
         const list = (await page.getByTestId("card-list").boundingBox())!;
@@ -236,12 +236,20 @@ test.describe("card emblems, level HUD and mouse drag", () => {
         expect(list.width).toBeLessThan(scroll.width * 0.93);
         let fullyVisible = 0;
         const items = page.getByTestId("card-list").locator("li");
-        for (let i = 0; i < 7; i += 1) {
-          const item = (await items.nth(i).boundingBox())!;
-          // A card counts when its emblem / number / name row (top ~60px) is inside the scroll area.
-          if (item.y + 60 <= scroll.y + scroll.height) fullyVisible += 1;
+        for (let i = 0; i < 6; i += 1) {
+          // A card's strip is fully visible when the next card starts inside the scroll area.
+          const next = (await items.nth(i + 1).boundingBox())!;
+          if (next.y <= scroll.y + scroll.height + 1) fullyVisible += 1;
         }
-        expect(fullyVisible).toBeGreaterThanOrEqual(5);
+        expect(fullyVisible).toBe(6);
+        // The bottom edge of every stacked card is straight.
+        const radius = await page.getByTestId("card-aiChoice").locator("> div").first().evaluate((element) => {
+          const style = getComputedStyle(element);
+          return [style.borderBottomLeftRadius, style.borderBottomRightRadius, style.borderTopLeftRadius];
+        });
+        expect(radius[0]).toBe("0px");
+        expect(radius[1]).toBe("0px");
+        expect(radius[2]).not.toBe("0px");
         const heading = (await page.getByRole("heading", { level: 1 }).boundingBox())!;
         expect(heading.height).toBeLessThan(34);
         await expect(page.getByText("Drag cards to reorder")).toHaveCount(0);
@@ -312,5 +320,31 @@ test.describe("PWA basics", () => {
     expect(body.quests.length).toBeGreaterThan(0);
     const photo = await request.get("/api/photo?query=cafe&orientation=portrait");
     expect((await photo.json()).source).toBe("placeholder");
+  });
+});
+
+test.describe("narrow phone header", () => {
+  test.use({ viewport: { width: 360, height: 740 } });
+
+  test("the Weekend Quest! wordmark is never cut off; the icon shrinks instead", async ({ page }) => {
+    await openApp(page);
+    const wordmark = page.getByTestId("brand-mark").getByLabel("Weekend Quest!");
+    const mark = (await wordmark.boundingBox())!;
+    // Not clipped: the text box is as wide as its content and every line has its full width.
+    const overflow = await wordmark.evaluate((element) => ({
+      scroll: element.scrollWidth,
+      client: element.clientWidth,
+      lines: Array.from(element.querySelectorAll("p")).map((p) => p.scrollWidth <= p.clientWidth + 1),
+    }));
+    expect(overflow.scroll).toBeLessThanOrEqual(overflow.client + 1);
+    expect(overflow.lines.every(Boolean)).toBe(true);
+    const buttons = (await page.getByTestId("mypage-button").boundingBox())!;
+    const langs = (await page.getByTestId("lang-en").boundingBox())!;
+    expect(mark.x + mark.width).toBeLessThanOrEqual(Math.min(buttons.x, langs.x) + 1);
+    // The icon gave way (smaller than the full 80px) but is still a usable size.
+    const logo = (await page.getByTestId("logo-mark").first().boundingBox())!;
+    expect(logo.width).toBeGreaterThanOrEqual(40);
+    // Header buttons are 90% of the former 44px.
+    expect(Math.round(buttons.width)).toBe(40);
   });
 });

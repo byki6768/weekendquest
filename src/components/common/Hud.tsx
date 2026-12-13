@@ -37,11 +37,13 @@ export function BrandMark({
       <motion.div
         whileHover={{ rotate: -4, scale: 1.04 }}
         transition={springs.soft}
-        className="shrink-0"
+        // The icon gives way first (it shrinks down to 40px) so the "Weekend Quest!" wordmark is never cut off.
+        className="min-w-10 shrink"
+        style={{ width: large ? 80 : 56 }}
       >
-        <LogoMark size={large ? 80 : 56} />
+        <LogoMark size={large ? 80 : 56} fluid />
       </motion.div>
-      <div className={iconOnly ? "sr-only" : "min-w-0"}>
+      <div className={iconOnly ? "sr-only" : "shrink-0"}>
         <Wordmark name={t("app.name")} size={large ? "clamp(24px, 6.8vw, 29px)" : "21px"} />
       </div>
     </div>
@@ -69,7 +71,7 @@ export function LangToggle({ className }: { className?: string }) {
             data-testid={`lang-${code}`}
             onClick={() => setLang(code)}
             className={cn(
-              "relative z-10 min-h-9 min-w-9 rounded-full px-2 text-xs font-extrabold transition-colors",
+              "relative z-10 min-h-8 min-w-8 rounded-full px-1.5 text-xs font-extrabold transition-colors",
               active ? "text-white" : "text-muted",
             )}
           >
@@ -222,7 +224,7 @@ export function PocketButton({ className }: { className?: string }) {
       aria-label={`${t("hud.pocket")}: ${count}`}
       onClick={() => openModal("pocket")}
       whileTap={{ scale: 0.92 }}
-      className={cn("relative flex size-11 items-center justify-center rounded-full paper shadow-soft", className)}
+      className={cn("relative flex size-10 items-center justify-center rounded-full paper shadow-soft", className)}
     >
       <motion.span
         key={bump}
@@ -231,7 +233,7 @@ export function PocketButton({ className }: { className?: string }) {
         transition={{ duration: 0.6 }}
         className="flex"
       >
-        <Bookmark size={20} className="text-ink" aria-hidden />
+        <Bookmark size={18} className="text-ink" aria-hidden />
       </motion.span>
       <motion.span
         key={`count-${count}`}
@@ -260,9 +262,9 @@ export function MyPageButton({ className }: { className?: string }) {
       aria-current={active ? "page" : undefined}
       onClick={() => navigate(active ? "lobby" : "mypage")}
       whileTap={{ scale: 0.92 }}
-      className={cn("flex size-11 items-center justify-center rounded-full paper shadow-soft", active && "ring-2 ring-violet/60", className)}
+      className={cn("flex size-10 items-center justify-center rounded-full paper shadow-soft", active && "ring-2 ring-violet/60", className)}
     >
-      <UserRound size={20} className="text-ink" aria-hidden />
+      <UserRound size={18} className="text-ink" aria-hidden />
     </motion.button>
   );
 }

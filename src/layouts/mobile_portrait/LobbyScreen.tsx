@@ -67,12 +67,14 @@ function StackItem({ category, index, expanded, metrics, onStart, onDragEnd }: S
             onStart(category, event.currentTarget);
           }
         }}
-        className="pointer-fine:cursor-grab pointer-fine:active:cursor-grabbing block cursor-pointer rounded-[28px] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet"
+        className="pointer-fine:cursor-grab pointer-fine:active:cursor-grabbing block cursor-pointer rounded-t-[28px] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet"
       >
         <WalletCard
           category={category}
           height={expanded ? Math.max(metrics.cardHeight, EXPANDED_MIN_HEIGHT) : metrics.cardHeight}
           showDetails={expanded}
+          flatBottom
+          stripHeight={expanded ? undefined : metrics.strip}
         />
       </div>
       <DragHandle

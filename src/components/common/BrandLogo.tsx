@@ -6,7 +6,8 @@ import { cn } from "@/lib/cn";
  * `scripts/generate-icons.mjs`); the layered drop shadow
  * below gives it a physical, lifted look.
  */
-export function LogoMark({ size = 80, className }: { size?: number; className?: string }) {
+/** `fluid` lets the mark shrink with its parent (never above `size`), so the wordmark next to it keeps its room. */
+export function LogoMark({ size = 80, className, fluid = false }: { size?: number; className?: string; fluid?: boolean }) {
   return (
     <span
       role="img"
@@ -14,11 +15,13 @@ export function LogoMark({ size = 80, className }: { size?: number; className?: 
       data-testid="logo-mark"
       className={cn("inline-block shrink-0", className)}
       style={{
-        width: size,
-        height: size,
+        width: fluid ? "100%" : size,
+        height: fluid ? "auto" : size,
+        aspectRatio: "1 / 1",
+        maxWidth: fluid ? size : undefined,
         backgroundImage: "url(/icons/logo.svg)",
         backgroundSize: "100% 100%",
-        borderRadius: size * 0.234,
+        borderRadius: fluid ? "23.4%" : size * 0.234,
         filter:
           "drop-shadow(0 2px 0 rgba(110,92,170,0.45)) drop-shadow(0 8px 8px rgba(140,110,200,0.35)) drop-shadow(0 20px 22px rgba(90,80,140,0.24))",
       }}
@@ -33,13 +36,13 @@ export function Wordmark({ name, size = "28px", className }: { name: string; siz
   const first = last ? words.slice(0, -1).join(" ") : name;
   const style = { fontSize: size, lineHeight: 0.98 } as const;
   return (
-    <div className={cn("min-w-0 font-black tracking-[-0.035em]", className)} aria-label={name}>
-      <p className="truncate text-ink" style={{ ...style, textShadow: "0 1px 0 rgba(255,255,255,0.95), 0 2px 3px rgba(86,70,60,0.12)" }}>
+    <div className={cn("shrink-0 font-black tracking-[-0.035em]", className)} aria-label={name}>
+      <p className="whitespace-nowrap text-ink" style={{ ...style, textShadow: "0 1px 0 rgba(255,255,255,0.95), 0 2px 3px rgba(86,70,60,0.12)" }}>
         {first}
       </p>
       {last && (
         <p
-          className="truncate bg-linear-to-r from-sunset via-coral to-violet bg-clip-text text-transparent"
+          className="whitespace-nowrap bg-linear-to-r from-sunset via-coral to-violet bg-clip-text text-transparent"
           style={{ ...style, filter: "drop-shadow(0 1px 0 rgba(255,255,255,0.9))" }}
         >
           {last}

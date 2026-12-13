@@ -83,7 +83,7 @@ function StackItem({ category, index, expanded, metrics, onStart, wasDragging }:
             }
           }}
           className={cn(
-            "block cursor-grab rounded-[28px] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet",
+            "block cursor-grab rounded-t-[28px] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet",
             isDragging && "cursor-grabbing!",
           )}
         >
@@ -91,6 +91,8 @@ function StackItem({ category, index, expanded, metrics, onStart, wasDragging }:
             category={category}
             height={expanded ? Math.max(metrics.cardHeight, EXPANDED_MIN_HEIGHT) : metrics.cardHeight}
             showDetails={expanded}
+            flatBottom
+            stripHeight={expanded ? undefined : metrics.strip}
           />
         </div>
         <DragHandle

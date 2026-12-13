@@ -21,6 +21,10 @@ interface WalletCardProps {
   showDetails?: boolean;
   interactive?: boolean;
   showGrip?: boolean;
+  /** Straight (square) bottom edge instead of rounded bottom corners; used by the lobby stack. */
+  flatBottom?: boolean;
+  /** Visible strip of a stacked card; very small strips switch to the tighter one-line row. */
+  stripHeight?: number;
   className?: string;
 }
 
@@ -29,7 +33,7 @@ interface WalletCardProps {
  * 3D tilt and a light sheen that follows the pointer (or idles on touch screens).
  */
 export const WalletCard = forwardRef<HTMLDivElement, WalletCardProps>(function WalletCard(
-  { category: baseCategory, variant = "full", height = 184, showDetails = true, interactive = true, showGrip = false, className },
+  { category: baseCategory, variant = "full", height = 184, showDetails = true, interactive = true, showGrip = false, flatBottom = false, stripHeight, className },
   ref,
 ) {
   const { t } = useT();
@@ -60,8 +64,10 @@ export const WalletCard = forwardRef<HTMLDivElement, WalletCardProps>(function W
     event.currentTarget.style.setProperty("--sheen", "0");
   };
 
-  // Lobby stack cards are short: smaller emblem, text and padding so five of them fit on screen.
+  // Lobby stack cards are short: smaller emblem, text and padding so six of them fit on screen.
   const compact = height < 150;
+  // Very short windows squeeze all six stacked cards in: a slightly smaller emblem keeps the row readable.
+  const tight = stripHeight !== undefined && stripHeight < 52;
   // Soft pastel frame in the card's own colour: a clear thin rim, a white inner line and a gentle inner glow.
   const frameStyle = {
     boxShadow: `inset 0 0 0 2.5px color-mix(in srgb, ${category.to} 78%, white), inset 0 0 0 5px rgba(255,255,255,0.5), inset 0 0 18px 2px color-mix(in srgb, ${category.to} 38%, transparent)`,
@@ -102,7 +108,7 @@ export const WalletCard = forwardRef<HTMLDivElement, WalletCardProps>(function W
       ref={ref}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
-      className={cn("relative select-none overflow-hidden rounded-[28px] text-ink", className)}
+      className={cn("relative select-none overflow-hidden text-ink", flatBottom ? "rounded-t-[28px] rounded-b-none" : "rounded-[28px]", className)}
       style={{
         height,
         background: cardGradient(category),
@@ -132,14 +138,14 @@ export const WalletCard = forwardRef<HTMLDivElement, WalletCardProps>(function W
       <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit]" style={frameStyle} />
       {compact ? (
         // Stack card: emblem, number and name share one compact row so the visible strip of every card stays readable.
-        <div className="relative flex h-full flex-col px-4 pt-2.5 pb-2.5">
+        <div className={cn("relative flex h-full flex-col px-4 pb-2.5", tight ? "pt-2" : "pt-2.5")}>
           <div className="flex items-center gap-2.5 pr-24">
-            <CardEmblem id={category.id} size={38} />
-            <div className="min-w-0">
-              <span className="glass inline-block rounded-full px-2 py-px text-[10px] font-extrabold tracking-wider text-ink/80">
+            <CardEmblem id={category.id} size={tight ? 34 : 38} />
+            <div className={cn("min-w-0", tight && "flex items-center gap-2")}>
+              <span className="glass inline-block shrink-0 rounded-full px-2 py-px text-[10px] font-extrabold tracking-wider text-ink/80">
                 {category.number}
               </span>
-              <p className="mt-0.5 truncate text-[15px] leading-tight font-extrabold">{name}</p>
+              <p className={cn("truncate text-[15px] leading-tight font-extrabold", !tight && "mt-0.5")}>{name}</p>
             </div>
           </div>
           <Wifi size={18} className="absolute top-3.5 right-3.5 rotate-90 text-ink/50" aria-hidden />
