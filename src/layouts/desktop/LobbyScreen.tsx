@@ -26,6 +26,7 @@ import { DragHandle } from "@/components/wallet/DragHandle";
 import { WalletCard } from "@/components/wallet/WalletCard";
 import { useClickGuard } from "@/hooks/useClickGuard";
 import { useLobbyCards } from "@/hooks/useLobbyCards";
+import { useCompactLandscape } from "@/hooks/useCompactLandscape";
 import { useStackMetrics, type StackMetrics } from "@/hooks/useStackMetrics";
 import { useT } from "@/hooks/useT";
 import { DEFAULT_ORDER, type CategoryDef } from "@/lib/categories";
@@ -33,6 +34,8 @@ import { cn } from "@/lib/cn";
 import { springs } from "@/lib/motion/presets";
 import { useAppStore } from "@/store/useAppStore";
 
+/** Phone in landscape: the whole page scrolls, so the card stack is sized for this nominal area instead. */
+const LANDSCAPE_FLOW_AREA_HEIGHT = 440;
 const EXPANDED_GAP = 10;
 /** Expanded cards also show the tagline, so they never get shorter than this. */
 const EXPANDED_MIN_HEIGHT = 108;
@@ -98,7 +101,7 @@ function StackItem({ category, index, expanded, metrics, onStart, wasDragging }:
         <DragHandle
           ref={setActivatorNodeRef}
           data-testid={`handle-${category.id}`}
-          className="absolute top-1.5 right-12 z-10 size-9!"
+          className="absolute top-1.5 right-1.5 z-10 size-9!"
           {...attributes}
           {...listeners}
         />
@@ -114,7 +117,8 @@ export function LobbyScreen() {
   const guard = useClickGuard();
   const [expanded, setExpanded] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const metrics = useStackMetrics(scrollRef);
+  const compactLandscape = useCompactLandscape();
+  const metrics = useStackMetrics(scrollRef, compactLandscape ? LANDSCAPE_FLOW_AREA_HEIGHT : undefined);
   const storedOrder = useAppStore((state) => state.cardOrder);
   const isDefault = storedOrder.join() === DEFAULT_ORDER.join();
   const sensors = useSensors(
@@ -189,7 +193,7 @@ export function LobbyScreen() {
             data-testid="lobby-gacha"
             data-spotlight="gacha"
             variant="plain"
-            className="gloss animate-breathing relative min-h-14 w-full bg-linear-to-r from-sunset to-coral text-base font-extrabold text-white shadow-lift"
+            className="gloss animate-breathing relative min-h-14 w-full px-3 whitespace-nowrap bg-linear-to-r from-sunset to-coral text-base font-extrabold text-white shadow-lift"
             onClick={() => begin("aiChoice")}
           >
             <Dices size={20} aria-hidden /> {t("lobby.spin")}
@@ -198,7 +202,7 @@ export function LobbyScreen() {
         <RippleButton
           data-testid="reset-order"
           variant="soft"
-          className="min-h-14 px-5 font-extrabold"
+          className="min-h-14 px-4 font-extrabold whitespace-nowrap"
           disabled={isDefault}
           onClick={reset}
         >

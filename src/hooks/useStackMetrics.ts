@@ -37,22 +37,26 @@ const DEFAULT_METRICS = metricsForHeight(440);
 /**
  * Sizes the lobby card stack from the space that is really available, so six cards are visible in any
  * window (phone, short desktop window, tall desktop window) instead of a fixed pixel height.
+ * `fixedAreaHeight` skips measuring (used when the whole page scrolls and the area has no height of its own).
  */
-export function useStackMetrics(areaRef: RefObject<HTMLElement | null>): StackMetrics {
-  const [metrics, setMetrics] = useState<StackMetrics>(DEFAULT_METRICS);
+export function useStackMetrics(areaRef: RefObject<HTMLElement | null>, fixedAreaHeight?: number): StackMetrics {
+  const [measured, setMeasured] = useState<StackMetrics>(DEFAULT_METRICS);
 
   useEffect(() => {
+    if (fixedAreaHeight !== undefined) return;
     const element = areaRef.current;
     if (!element) return;
     const update = () => {
       const next = metricsForHeight(element.clientHeight);
-      setMetrics((previous) => (previous.cardHeight === next.cardHeight && previous.overlap === next.overlap && previous.strip === next.strip ? previous : next));
+      setMeasured((previous) =>
+        previous.cardHeight === next.cardHeight && previous.overlap === next.overlap && previous.strip === next.strip ? previous : next,
+      );
     };
     update();
     const observer = new ResizeObserver(update);
     observer.observe(element);
     return () => observer.disconnect();
-  }, [areaRef]);
+  }, [areaRef, fixedAreaHeight]);
 
-  return metrics;
+  return fixedAreaHeight !== undefined ? metricsForHeight(fixedAreaHeight) : measured;
 }

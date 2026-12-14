@@ -348,3 +348,54 @@ test.describe("narrow phone header", () => {
     expect(Math.round(buttons.width)).toBe(40);
   });
 });
+// "desktop" is the phone-style frame, which is what a phone shows when the layout is forced to Desktop (narrowest case).
+for (const layoutMode of ["auto", "desktop"] as const) {
+  test.describe(`phone card titles (${layoutMode} layout)`, () => {
+    test.use({ viewport: { width: 360, height: 780 }, hasTouch: true, isMobile: true });
+
+    for (const lang of ["en", "ko", "ja"] as const) {
+      test(`every stacked card title is shown in full (${lang})`, async ({ page }) => {
+        await openApp(page, { seed: { layoutMode } });
+        await page.getByTestId(`lang-${lang}`).click();
+        const titles = page.getByTestId("card-list").locator("li [data-testid^='card-'] p.truncate");
+        await expect(titles).toHaveCount(7);
+        const cut = await titles.evaluateAll((elements) =>
+          elements.filter((element) => element.scrollWidth > element.clientWidth + 1).map((element) => element.textContent),
+        );
+        expect(cut).toEqual([]);
+      });
+    }
+  });
+}
+for (const layoutMode of ["desktop", "mobile_portrait"] as const) {
+  test.describe(`phone in landscape (${layoutMode} shell)`, () => {
+    test.use({ viewport: { width: 800, height: 360 }, hasTouch: true, isMobile: true });
+
+    test("header, cards and the Gacha / Reset buttons scroll together", async ({ page }) => {
+      await openApp(page, { seed: { layoutMode } });
+      const scroller = page.getByTestId("landscape-scroll");
+      await expect(scroller).toBeVisible();
+      const metrics = await scroller.evaluate((element) => ({ scroll: element.scrollHeight, client: element.clientHeight }));
+      expect(metrics.scroll).toBeGreaterThan(metrics.client);
+      // All seven cards are reachable and the buttons sit after them in the same scroll area.
+      await page.getByTestId("reset-order").scrollIntoViewIfNeeded();
+      await expect(page.getByTestId("lobby-gacha")).toBeInViewport();
+      const lastCard = page.getByTestId("card-list").locator("li").last();
+      const last = (await lastCard.boundingBox())!;
+      const gacha = (await page.getByTestId("lobby-gacha").boundingBox())!;
+      expect(gacha.y).toBeGreaterThanOrEqual(last.y + last.height - 90);
+      // The first card can still be scrolled back into view.
+      await page.getByTestId("card-aiChoice").scrollIntoViewIfNeeded();
+      await expect(page.getByTestId("card-aiChoice")).toBeInViewport();
+    });
+  });
+}
+
+test.describe("desktop window is not affected by the landscape scroll", () => {
+  test.use({ viewport: { width: 800, height: 360 } });
+
+  test("a mouse-driven short window keeps the fixed layout", async ({ page }) => {
+    await openApp(page, { seed: { layoutMode: "desktop" } });
+    await expect(page.getByTestId("landscape-scroll")).toHaveCount(0);
+  });
+});

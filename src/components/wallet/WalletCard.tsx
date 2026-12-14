@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { themedCategory } from "@/lib/levels";
 import { useAppStore } from "@/store/useAppStore";
 import { CardEmblem } from "./CardEmblem";
+import { FitText } from "@/components/common/FitText";
 import { CardPhotoLayer } from "./CardPhotoLayer";
 
 interface WalletCardProps {
@@ -137,18 +138,25 @@ export const WalletCard = forwardRef<HTMLDivElement, WalletCardProps>(function W
 
       <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[inherit]" style={frameStyle} />
       {compact ? (
-        // Stack card: emblem, number and name share one compact row so the visible strip of every card stays readable.
-        <div className={cn("relative flex h-full flex-col px-4 pb-2.5", tight ? "pt-2" : "pt-2.5")}>
-          <div className="flex items-center gap-2.5 pr-24">
-            <CardEmblem id={category.id} size={tight ? 34 : 38} />
-            <div className={cn("min-w-0", tight && "flex items-center gap-2")}>
-              <span className="glass inline-block shrink-0 rounded-full px-2 py-px text-[10px] font-extrabold tracking-wider text-ink/80">
+        // Stack card: emblem, number (above) and the full name. The right edge is kept free for the drag handle only
+        // (no wifi mark), and the name shrinks to fit, so a title is never cut when any reasonable size can show it.
+        <div className={cn("relative flex h-full flex-col pb-2.5", tight ? "px-2.5 pt-1.5" : "px-3.5 pt-2.5")}>
+          <div className="flex items-center gap-2 pr-11">
+            <CardEmblem id={category.id} size={tight ? 30 : 38} />
+            <div className="min-w-0 flex-1">
+              <span
+                className={cn(
+                  "glass inline-block rounded-full font-extrabold tracking-wider text-ink/80",
+                  tight ? "px-1.5 text-[9px] leading-[12px]" : "px-2 py-px text-[10px]",
+                )}
+              >
                 {category.number}
               </span>
-              <p className={cn("truncate text-[15px] leading-tight font-extrabold", !tight && "mt-0.5")}>{name}</p>
+              <FitText max={tight ? 14 : 15} min={10} className={cn("leading-tight font-extrabold", tight ? "mt-px" : "mt-0.5")}>
+                {name}
+              </FitText>
             </div>
           </div>
-          <Wifi size={18} className="absolute top-3.5 right-3.5 rotate-90 text-ink/50" aria-hidden />
           {showDetails && <p className="mt-auto max-w-[88%] text-[11px] leading-snug font-medium text-ink/65">{tagline}</p>}
         </div>
       ) : (
