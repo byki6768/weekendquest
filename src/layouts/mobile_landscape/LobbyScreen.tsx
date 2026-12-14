@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { AnimatePresence, Reorder, motion, useDragControls } from "framer-motion";
 import { Dices, Play, RotateCcw } from "lucide-react";
+import { FitText } from "@/components/common/FitText";
 import { RippleButton } from "@/components/common/RippleButton";
 import { DragHandle } from "@/components/wallet/DragHandle";
 import { WalletCard } from "@/components/wallet/WalletCard";
@@ -89,7 +90,9 @@ export function LobbyScreen() {
   return (
     <div className="grid h-full grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-4 px-4 pb-3">
       <div className="flex min-h-0 flex-col gap-2.5">
-        <h1 className="truncate text-lg leading-tight font-extrabold">{t("lobby.title")}</h1>
+        <FitText as="h1" max={18} min={11} className="leading-tight font-extrabold">
+          {t("lobby.title")}
+        </FitText>
         <div ref={previewRef} className="relative" style={{ perspective: 900 }}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div

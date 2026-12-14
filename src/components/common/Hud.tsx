@@ -10,6 +10,7 @@ import { cn } from "@/lib/cn";
 import { springs } from "@/lib/motion/presets";
 import { LANGS } from "@/lib/types";
 import { titleKey } from "@/lib/levels";
+import { FitText } from "./FitText";
 import { LogoMark, Wordmark } from "./BrandLogo";
 import { HudPhotoSwitcher } from "./HudPhotoSwitcher";
 import { HudArt } from "./HudArt";
@@ -164,10 +165,12 @@ export function XpMeter({ className, size = "compact" }: { className?: string; s
         <div className="flex min-w-0 flex-1 flex-col justify-center gap-1.5">
           <div className="flex items-center justify-between gap-2">
             <div className="min-w-0">
-              <p className="truncate text-[10px] font-extrabold tracking-[0.14em] text-muted uppercase">{t("hud.questLevel")}</p>
-              <p className="truncate text-[15px] leading-tight font-extrabold" data-testid="level-title">
+              <FitText max={10} min={8} className="font-extrabold tracking-[0.14em] text-muted uppercase">
+                {t("hud.questLevel")}
+              </FitText>
+              <FitText max={15} min={11} maxLines={2} className="leading-tight font-extrabold" data-testid="level-title">
                 {title}
-              </p>
+              </FitText>
             </div>
             <LevelBadge level={level} className="h-8 min-w-14 shrink-0 px-3 text-sm" />
           </div>
@@ -195,9 +198,9 @@ export function XpMeter({ className, size = "compact" }: { className?: string; s
       </div>
       <LevelBadge level={level} className="h-8 min-w-12 px-2 text-xs" />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-[11px] leading-tight font-extrabold" data-testid="level-title">
+        <FitText max={11} min={9} className="leading-tight font-extrabold" data-testid="level-title">
           {title}
-        </p>
+        </FitText>
         {bar("h-2")}
         <p className="mt-0.5 text-[10px] leading-tight font-bold text-muted tabular-nums" data-testid="xp-value">
           {t("hud.xpProgress", { xp: inLevelShown(shown), total: XP_PER_LEVEL })}

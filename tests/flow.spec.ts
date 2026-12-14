@@ -394,6 +394,14 @@ for (const layoutMode of ["auto", "desktop"] as const) {
           elements.filter((element) => element.scrollWidth > element.clientWidth + 1).map((element) => element.textContent),
         );
         expect(cut).toEqual([]);
+        // The screen title and the level title are never cut either.
+        const headings = await page.evaluate(() =>
+          ["h1", "[data-testid=level-title]"].map((selector) => {
+            const element = document.querySelector(selector) as HTMLElement;
+            return { selector, cut: element.scrollWidth > element.clientWidth + 1, text: element.textContent };
+          }),
+        );
+        expect(headings.filter((item) => item.cut)).toEqual([]);
       });
     }
   });
@@ -430,3 +438,26 @@ test.describe("desktop window is not affected by the landscape scroll", () => {
     await expect(page.getByTestId("landscape-scroll")).toHaveCount(0);
   });
 });
+for (const [name, viewport] of [
+  ["very narrow phone", { width: 320, height: 640 }],
+  ["landscape phone layout", VIEWPORTS.landscape],
+  ["desktop frame", VIEWPORTS.desktop],
+] as const) {
+  test.describe(`screen and level titles are complete: ${name}`, () => {
+    test.use({ viewport });
+
+    for (const lang of ["en", "ko", "ja"] as const) {
+      test(`no title is cut (${lang})`, async ({ page }) => {
+        await openApp(page);
+        await page.getByTestId(`lang-${lang}`).click();
+        const cut = await page.evaluate(() =>
+          ["h1", "[data-testid=level-title]", "[data-testid=xp-meter] .uppercase", "[data-testid=lobby-gacha] span.truncate", "[data-testid=reset-order] span.truncate"]
+            .flatMap((selector) => Array.from(document.querySelectorAll<HTMLElement>(selector)))
+            .filter((element) => element.scrollWidth > element.clientWidth + 1)
+            .map((element) => element.textContent),
+        );
+        expect(cut).toEqual([]);
+      });
+    }
+  });
+}

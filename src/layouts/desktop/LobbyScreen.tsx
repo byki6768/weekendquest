@@ -21,6 +21,7 @@ import {
 import { CSS } from "@dnd-kit/utilities";
 import { motion } from "framer-motion";
 import { ChevronsDownUp, ChevronsUpDown, Dices, RotateCcw } from "lucide-react";
+import { FitText } from "@/components/common/FitText";
 import { RippleButton } from "@/components/common/RippleButton";
 import { DragHandle } from "@/components/wallet/DragHandle";
 import { WalletCard } from "@/components/wallet/WalletCard";
@@ -141,7 +142,9 @@ export function LobbyScreen() {
   return (
     <div className="flex h-full flex-col">
       <div className="flex items-center justify-between gap-3 px-5 pt-0 pb-1">
-        <h1 className="min-w-0 truncate text-[20px] leading-tight font-extrabold tracking-tight">{t("lobby.title")}</h1>
+        <FitText as="h1" max={20} min={11} className="min-w-0 flex-1 leading-tight font-extrabold tracking-tight">
+          {t("lobby.title")}
+        </FitText>
         <motion.button
           type="button"
           data-testid="expand-toggle"
@@ -187,26 +190,32 @@ export function LobbyScreen() {
       </div>
 
       <div className="flex gap-3 px-5 pt-1.5 pb-4">
-        <div className="relative flex-1">
+        <div className="relative min-w-0 flex-[1.15]">
           <span aria-hidden className="animate-halo pointer-events-none absolute inset-0 rounded-full bg-sunset/40" />
           <RippleButton
             data-testid="lobby-gacha"
             data-spotlight="gacha"
             variant="plain"
-            className="gloss animate-breathing relative min-h-14 w-full px-3 whitespace-nowrap bg-linear-to-r from-sunset to-coral text-base font-extrabold text-white shadow-lift"
+            className="gloss animate-breathing relative min-h-14 w-full px-3 bg-linear-to-r from-sunset to-coral text-base font-extrabold text-white shadow-lift"
             onClick={() => begin("aiChoice")}
           >
-            <Dices size={20} aria-hidden /> {t("lobby.spin")}
+            <Dices size={20} className="shrink-0" aria-hidden />
+            <FitText as="span" max={16} min={10} maxLines={2} className="min-w-0 text-center leading-tight font-extrabold">
+              {t("lobby.spin")}
+            </FitText>
           </RippleButton>
         </div>
         <RippleButton
           data-testid="reset-order"
           variant="soft"
-          className="min-h-14 px-4 font-extrabold whitespace-nowrap"
+          className="min-h-14 min-w-0 flex-1 px-3 font-extrabold"
           disabled={isDefault}
           onClick={reset}
         >
-          <RotateCcw size={18} aria-hidden /> {t("lobby.reset")}
+          <RotateCcw size={18} className="shrink-0" aria-hidden />
+          <FitText as="span" max={14} min={10} maxLines={2} className="min-w-0 text-center leading-tight font-extrabold">
+            {t("lobby.reset")}
+          </FitText>
         </RippleButton>
       </div>
     </div>

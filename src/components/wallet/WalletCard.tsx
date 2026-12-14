@@ -94,7 +94,9 @@ export const WalletCard = forwardRef<HTMLDivElement, WalletCardProps>(function W
             {category.number}
           </span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[15px] font-extrabold leading-tight">{name}</p>
+            <FitText max={15} min={10} className="font-extrabold leading-tight">
+              {name}
+            </FitText>
             <p className="truncate text-xs text-ink/65">{tagline}</p>
           </div>
           <CardEmblem id={category.id} size={40} />
