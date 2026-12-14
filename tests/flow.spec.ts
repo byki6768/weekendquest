@@ -176,14 +176,45 @@ test.describe("gamification and lobby tools", () => {
     await expect(page.getByTestId("reward-overlay")).toBeVisible({ timeout: 8_000 });
   });
 
-  test("first run shows the spotlight tutorial", async ({ page }) => {
+  test("first run: the gacha tip fades in mid-screen, shatters and is gone by 3.5 s, once", async ({ page }) => {
+    await openApp(page, { tutorial: true, fullMotion: true });
+    const tip = page.getByTestId("spotlight");
+    // Not there yet at the very start (it appears 0.5 s after launch).
+    const started = Date.now();
+    await expect(tip).toBeVisible({ timeout: 4_000 });
+    const box = (await page.getByTestId("spotlight-dismiss").boundingBox())!;
+    const stage = (await page.locator("#app-stage").boundingBox())!;
+    // Centred in the screen.
+    expect(Math.abs(box.x + box.width / 2 - (stage.x + stage.width / 2))).toBeLessThan(12);
+    expect(Math.abs(box.y + box.height / 2 - (stage.y + stage.height / 2))).toBeLessThan(stage.height * 0.2);
+    // It breaks into shards, then everything disappears.
+    await expect(page.getByTestId("spotlight-shard").first()).toBeVisible({ timeout: 4_000 });
+    expect(await page.getByTestId("spotlight-shard").count()).toBeGreaterThanOrEqual(20);
+    await expect(tip).toHaveCount(0, { timeout: 5_000 });
+    expect(Date.now() - started).toBeLessThan(9_000);
+    // Played once: the seen flag is stored, so a reload shows nothing.
+    await expect.poll(async () => (await readState(page))?.tutorialSeen).toBe(true);
+    await page.reload();
+    await page.waitForTimeout(1_200);
+    await expect(page.getByTestId("spotlight")).toHaveCount(0);
+  });
+
+  test("first run with reduced motion only fades the tip", async ({ page }) => {
     await openApp(page, { tutorial: true });
-    await expect(page.getByTestId("spotlight")).toBeVisible({ timeout: 8_000 });
+    await expect(page.getByTestId("spotlight")).toBeVisible({ timeout: 4_000 });
+    await expect(page.getByTestId("spotlight-shard")).toHaveCount(0);
+    await expect(page.getByTestId("spotlight")).toHaveCount(0, { timeout: 5_000 });
+  });
+
+  test("the first-run tip can be dismissed early and never blocks the lobby", async ({ page }) => {
+    await openApp(page, { tutorial: true, fullMotion: true });
+    await expect(page.getByTestId("spotlight-dismiss")).toBeVisible({ timeout: 4_000 });
+    // The cards underneath stay tappable while the tip is on screen (it only catches taps on itself).
+    await expect(page.getByTestId("card-hobby")).toBeVisible();
     await page.getByTestId("spotlight-dismiss").click();
     await expect(page.getByTestId("spotlight")).toHaveCount(0);
   });
 });
-
 test.describe("desktop is a phone-style frame", () => {
   test.use({ viewport: VIEWPORTS.desktop });
 
