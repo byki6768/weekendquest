@@ -7,6 +7,7 @@ import { AiLoadingScreen } from "@/components/quest/AiLoadingScreen";
 import { GuestSetupScreen } from "@/components/auth/GuestSetupScreen";
 import { LoginScreen } from "@/components/auth/LoginScreen";
 import { MyPageScreen } from "@/components/auth/MyPageScreen";
+import { TraitsScreen } from "@/components/auth/TraitsScreen";
 import { SignupEmailScreen, SignupPhoneScreen } from "@/components/auth/SignupFormScreen";
 import { SignupScreen } from "@/components/auth/SignupScreen";
 import { ReportScreen } from "@/components/quest/ReportScreen";
@@ -24,6 +25,7 @@ const SHARED_SCREENS: Record<Exclude<ScreenId, "lobby">, ComponentType> = {
   signupEmail: SignupEmailScreen,
   signupPhone: SignupPhoneScreen,
   mypage: MyPageScreen,
+  traits: TraitsScreen,
   timeframe: TimeframeScreen,
   aiLoading: AiLoadingScreen,
   suggestions: SuggestionsScreen,

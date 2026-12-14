@@ -6,7 +6,7 @@ import { DEFAULT_ORDER } from "@/lib/categories";
 import { EMPTY_SNAPSHOT, sanitizeSnapshot } from "@/lib/cloudState";
 import type { SessionInfo } from "@/lib/identity";
 import { DEFAULT_THEME, isArtUnlocked, isThemeId, isThemeUnlocked, type CardThemeId } from "@/lib/levels";
-import { BADGE_BONUS_XP, SAVE_XP, levelFromXp, xpClaimKey } from "@/lib/xp";
+import { BADGE_BONUS_XP, FIT_XP, SAVE_XP, levelFromXp, xpClaimKey } from "@/lib/xp";
 import type {
   AmbientMode,
   BadgeId,
@@ -51,6 +51,7 @@ const SCREEN_ORDER: Record<ScreenId, number> = {
   lobby: 0,
   lab: 1,
   mypage: 1,
+  traits: 1,
   timeframe: 2,
   aiLoading: 3,
   suggestions: 4,
@@ -140,6 +141,8 @@ interface AppState {
   setCardTheme: (id: CardThemeId) => void;
   setHudArt: (index: number | null) => void;
   addStamp: (stamp: Stamp) => void;
+  /** Records "it suited me" / "not for me" for a stamped quest (tap the same answer again to clear it). */
+  rateStamp: (stampId: string, fit: "match" | "miss") => void;
   unlockBadge: (id: BadgeId) => void;
   claimReward: () => void;
   previewReward: (id: BadgeId) => void;
@@ -323,6 +326,14 @@ export const useAppStore = create<AppState>()(
         if (index === null || isArtUnlocked(index, levelFromXp(get().xp))) set({ hudArt: index });
       },
       addStamp: (stamp) => set({ stamps: [stamp, ...get().stamps] }),
+      rateStamp: (stampId, fit) => {
+        const stamps = get().stamps;
+        const target = stamps.find((stamp) => stamp.id === stampId);
+        if (!target) return;
+        const next = target.fit === fit ? undefined : fit;
+        set({ stamps: stamps.map((stamp) => (stamp.id === stampId ? { ...stamp, fit: next } : stamp)) });
+        if (next && get().claimXp(`fit:${stampId}`, FIT_XP, true)) get().pushToast("toast.fitXp", { xp: FIT_XP }, "success");
+      },
       unlockBadge: (id) => {
         const state = get();
         if (state.badges.includes(id)) return;

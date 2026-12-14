@@ -354,6 +354,159 @@ test.describe("PWA basics", () => {
   });
 });
 
+test.describe("My Traits page", () => {
+  test.use({ viewport: VIEWPORTS.portrait });
+
+  test("the button opens the page; the MBTI can be changed, saved and is remembered", async ({ page }) => {
+    const errors = await openApp(page);
+    await page.getByTestId("traits-button").click();
+    await expect(page.getByTestId("screen-traits")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "My Traits" })).toBeVisible();
+    await expect(page.getByTestId("traits-result")).toHaveText("ENFP");
+    // The first save is always possible (it pays the one-off bonus).
+    await expect(page.getByTestId("traits-save")).toBeEnabled();
+
+    await page.getByTestId("mbti-ei").click();
+    await page.getByTestId("mbti-pj").click();
+    await expect(page.getByTestId("traits-result")).toHaveText("INFJ");
+    await expect(page.getByTestId("traits-summary")).toContainText("Introvert");
+    await page.getByTestId("traits-save").click();
+    await expect.poll(async () => ((await readState(page))?.profile as { mbti: string }).mbti).toBe("INFJ");
+    await expect(page.getByTestId("traits-save")).toBeDisabled();
+    // Claim the Self Discoverer badge reward so the overlay is out of the way.
+    await expect(page.getByTestId("reward-overlay")).toBeVisible({ timeout: 8_000 });
+    await page.getByTestId("reward-box").click();
+    await page.getByTestId("reward-claim").click();
+
+    // Back to the lobby and in again: the saved type is shown.
+    await page.getByTestId("back-button").click();
+    await expect(page.getByTestId("screen-lobby")).toBeVisible();
+    await page.getByTestId("traits-button").click();
+    await expect(page.getByTestId("traits-result")).toHaveText("INFJ");
+    expect(unexpectedErrors(errors)).toEqual([]);
+  });
+
+  test("taste chips: one option per group, saved with the profile; the first save pays XP and a badge once", async ({ page }) => {
+    await openApp(page);
+    await page.getByTestId("traits-button").click();
+    const tastes = page.getByTestId("traits-tastes");
+    await expect(tastes.getByRole("button")).toHaveCount(10);
+
+    await page.getByTestId("taste-outdoor").click();
+    await page.getByTestId("taste-indoor").click(); // replaces outdoor in the same group
+    await expect(page.getByTestId("taste-indoor")).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByTestId("taste-outdoor")).toHaveAttribute("aria-pressed", "false");
+    await page.getByTestId("taste-treat").click();
+    await page.getByTestId("taste-solo").click();
+    await page.getByTestId("taste-solo").click(); // tapping again clears it
+    await expect(page.getByTestId("taste-solo")).toHaveAttribute("aria-pressed", "false");
+    await page.getByTestId("taste-daytrip").click();
+
+    await page.getByTestId("traits-save").click();
+    await expect.poll(async () => (await readState(page))?.profile).toMatchObject({
+      tastes: { setting: "indoor", budget: "treat", distance: "daytrip" },
+    });
+    await expect.poll(async () => (await readState(page))?.xp).toBe(30);
+    expect((await readState(page))?.badges).toContain("selfDiscoverer");
+    await page.getByTestId("reward-box").click();
+    await page.getByTestId("reward-claim").click();
+    await expect.poll(async () => (await readState(page))?.xp).toBe(80);
+
+    // A second save with a changed chip pays nothing again.
+    await page.getByTestId("taste-family").click();
+    await page.getByTestId("traits-save").click();
+    await expect.poll(async () => ((await readState(page))?.profile as { tastes: Record<string, string> }).tastes.company).toBe("family");
+    expect((await readState(page))?.xp).toBe(80);
+  });
+
+  test("best-fit ranking shows a hint until quests are rated", async ({ page }) => {
+    await openApp(page);
+    await page.getByTestId("traits-button").click();
+    await expect(page.getByTestId("traits-fit-empty")).toBeVisible();
+    await expect(page.getByTestId("traits-fit-row")).toHaveCount(0);
+  });
+
+  test("best-fit ranking lists the top 3 categories from rated quests", async ({ page }) => {
+    const stamp = (id: string, category: string, fit?: "match" | "miss") => ({
+      id, questId: id, title: id, category, day: "sat", stampedAt: "2026-12-01T10:00:00.000Z", xp: 150, ...(fit ? { fit } : {}),
+    });
+    const stamps = [
+      stamp("a", "cafe", "match"), stamp("b", "cafe", "match"), stamp("c", "movie", "match"),
+      stamp("d", "hobby", "match"), stamp("e", "hobby", "miss"), stamp("f", "friends", "miss"), stamp("g", "overseas"),
+    ];
+    await openApp(page, { seed: { stamps } });
+    await page.getByTestId("traits-button").click();
+    const rows = page.getByTestId("traits-fit-row");
+    // Solo Cafe Hopping (2), then Home Movie Night (1, no misses) before My Own Hobby (1, one miss).
+    await expect(rows).toHaveCount(3);
+    await expect(rows.nth(0)).toContainText("Solo Cafe Hopping");
+    await expect(rows.nth(1)).toContainText("Home Movie Night");
+    await expect(rows.nth(2)).toContainText("My Own Hobby");
+  });
+
+  test("a stamped quest can be rated; the first answer pays XP once and feeds the ranking", async ({ page }) => {
+    await openApp(page, {
+      seed: {
+        profile: { nickname: "Tester", mbti: "ENFP" },
+        stamps: [{ id: "old", questId: "old-quest", title: "Old", category: "movie", day: "sun", stampedAt: "2026-12-01T10:00:00.000Z", xp: 150 }],
+      },
+    });
+    await page.getByTestId("card-cafe").click();
+    await page.getByTestId("find-quest").click();
+    await expect(page.getByTestId("swipe-card-top")).toBeVisible({ timeout: 20_000 });
+    await page.getByTestId("swipe-card-top").getByTestId("inspect-guide").click();
+    await expect(page.getByTestId("screen-report")).toBeVisible();
+
+    await expect(page.getByTestId("fit-feedback")).toHaveCount(0);
+    const handle = page.getByTestId("tear-handle");
+    await handle.scrollIntoViewIfNeeded();
+    await handle.focus();
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("fit-feedback")).toBeVisible();
+
+    await page.getByTestId("fit-match").click();
+    await expect(page.getByTestId("fit-match")).toHaveAttribute("aria-pressed", "true");
+    await page.getByTestId("fit-miss").click();
+    await expect(page.getByTestId("fit-miss")).toHaveAttribute("aria-pressed", "true");
+    await page.getByTestId("fit-match").click();
+    // The ticket (+150) arrives after the stamp animation; the rating paid +10 exactly once.
+    await expect.poll(async () => (await readState(page))?.xp, { timeout: 8_000 }).toBe(160);
+    await page.getByTestId("fit-open-traits").click();
+    await expect(page.getByTestId("screen-traits")).toBeVisible();
+    await expect(page.getByTestId("traits-fit-row")).toHaveCount(1);
+    await expect(page.getByTestId("traits-fit-row").first()).toContainText("Solo Cafe Hopping");
+  });
+
+  test("a visitor is sent to the login screen", async ({ page }) => {
+    await openApp(page, { loggedOut: true });
+    await page.getByTestId("traits-button").click();
+    await expect(page.getByTestId("screen-login")).toBeVisible();
+  });
+
+  test("the page is also reachable on the phone-landscape layout", async ({ page }) => {
+    await page.setViewportSize(VIEWPORTS.landscape);
+    await openApp(page);
+    await page.getByTestId("traits-button").click();
+    await expect(page.getByTestId("screen-traits")).toBeVisible();
+    await expect(page.getByTestId("traits-save")).toBeVisible();
+  });
+});
+
+test.describe("very narrow phone header (320px)", () => {
+  test.use({ viewport: { width: 320, height: 700 } });
+
+  test("the wordmark stays complete next to the three header buttons", async ({ page }) => {
+    await openApp(page);
+    const word = page.getByTestId("brand-mark").getByLabel("Weekend Quest!");
+    const box = (await word.boundingBox())!;
+    const lines = await word.evaluate((element) => Array.from(element.querySelectorAll("p")).map((p) => p.scrollWidth <= p.clientWidth + 1));
+    expect(lines.every(Boolean)).toBe(true);
+    const traits = (await page.getByTestId("traits-button").boundingBox())!;
+    const langs = (await page.getByTestId("lang-en").boundingBox())!;
+    expect(box.x + box.width).toBeLessThanOrEqual(Math.min(traits.x, langs.x) + 1);
+  });
+});
+
 test.describe("narrow phone header", () => {
   test.use({ viewport: { width: 360, height: 740 } });
 
@@ -370,8 +523,13 @@ test.describe("narrow phone header", () => {
     expect(overflow.scroll).toBeLessThanOrEqual(overflow.client + 1);
     expect(overflow.lines.every(Boolean)).toBe(true);
     const buttons = (await page.getByTestId("mypage-button").boundingBox())!;
+    const traits = (await page.getByTestId("traits-button").boundingBox())!;
     const langs = (await page.getByTestId("lang-en").boundingBox())!;
-    expect(mark.x + mark.width).toBeLessThanOrEqual(Math.min(buttons.x, langs.x) + 1);
+    expect(mark.x + mark.width).toBeLessThanOrEqual(Math.min(buttons.x, traits.x, langs.x) + 1);
+    // The small Traits button sits directly left of My Page, with the same size.
+    expect(traits.x + traits.width).toBeLessThanOrEqual(buttons.x);
+    expect(buttons.x - (traits.x + traits.width)).toBeLessThan(12);
+    expect(Math.round(traits.width)).toBe(40);
     // The icon gave way (smaller than the full 80px) but is still a usable size.
     const logo = (await page.getByTestId("logo-mark").first().boundingBox())!;
     expect(logo.width).toBeGreaterThanOrEqual(40);

@@ -1,6 +1,6 @@
 "use client";
 
-import { Compass, Dices, ListOrdered, Lock, Ticket, type LucideIcon } from "lucide-react";
+import { Compass, Dices, Fingerprint, ListOrdered, Lock, Ticket, type LucideIcon } from "lucide-react";
 import { BADGE_BY_ID } from "@/lib/badges";
 import { cn } from "@/lib/cn";
 import type { BadgeId } from "@/lib/types";
@@ -10,6 +10,7 @@ const ICONS: Record<BadgeId, LucideIcon> = {
   curiousExplorer: Compass,
   fateSeeker: Dices,
   weekendPioneer: Ticket,
+  selfDiscoverer: Fingerprint,
 };
 
 interface BadgeMedalProps {

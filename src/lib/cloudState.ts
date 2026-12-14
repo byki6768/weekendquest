@@ -1,4 +1,5 @@
 import { DEFAULT_ORDER } from "./categories";
+import { sanitizeTastes } from "./tastes";
 import { isThemeId, type CardThemeId } from "./levels";
 import type { BadgeId, CategoryId, Profile, Quest, Stamp, Timeframe } from "./types";
 
@@ -45,7 +46,10 @@ export function sanitizeSnapshot(raw: unknown): GameSnapshot {
   const list = <T,>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : []);
   const profile = data.profile as Profile | null | undefined;
   return {
-    profile: profile && typeof profile.nickname === "string" && typeof profile.mbti === "string" ? profile : null,
+    profile:
+      profile && typeof profile.nickname === "string" && typeof profile.mbti === "string"
+        ? { ...profile, tastes: sanitizeTastes(profile.tastes) }
+        : null,
     xp: typeof data.xp === "number" && data.xp >= 0 ? data.xp : 0,
     stamps: list<Stamp>(data.stamps),
     badges: list<BadgeId>(data.badges),
@@ -63,7 +67,11 @@ export function sanitizeSnapshot(raw: unknown): GameSnapshot {
 /** Never lose progress on either side: counters take the max, collections are unions, preferences prefer local. */
 export function mergeSnapshots(local: GameSnapshot, remote: GameSnapshot): GameSnapshot {
   const stamps = [...local.stamps];
-  for (const stamp of remote.stamps) if (!stamps.some((item) => item.id === stamp.id)) stamps.push(stamp);
+  for (const stamp of remote.stamps) {
+    const index = stamps.findIndex((item) => item.id === stamp.id);
+    if (index === -1) stamps.push(stamp);
+    else if (!stamps[index].fit && stamp.fit) stamps[index] = { ...stamps[index], fit: stamp.fit };
+  }
   const saved = [...local.savedQuests];
   for (const quest of remote.savedQuests) if (!saved.some((item) => item.id === quest.id)) saved.push(quest);
   return {

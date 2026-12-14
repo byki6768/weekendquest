@@ -6,6 +6,7 @@ import {
   Award,
   Crown,
   Download,
+  Fingerprint,
   FlaskConical,
   House,
   Languages,
@@ -131,6 +132,7 @@ export function FloatingMenu() {
       label: t("menu.home"),
       onSelect: () => navigate("lobby"),
     },
+    { id: "traits", icon: <Fingerprint size={18} />, label: t("menu.traits"), onSelect: () => navigate("traits") },
     { id: "mypage", icon: <UserRound size={18} />, label: t("menu.myPage"), onSelect: () => navigate("mypage") },
     {
       id: "language",

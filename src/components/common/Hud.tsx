@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, AnimatePresence } from "framer-motion";
-import { Bookmark, UserRound } from "lucide-react";
+import { Bookmark, Fingerprint, UserRound } from "lucide-react";
 import { useCountUp } from "@/hooks/useCountUp";
 import { useHudArt } from "@/hooks/useHudArt";
 import { useT } from "@/hooks/useT";
@@ -34,18 +34,18 @@ export function BrandMark({
   const { t } = useT();
   const large = size === "lg";
   return (
-    <div className={cn("flex min-w-0 items-center", large ? "gap-3" : "gap-2.5", className)} data-testid="brand-mark" data-size={size}>
+    <div className={cn("flex min-w-0 items-center", large ? "gap-2 min-[360px]:gap-3" : "gap-2.5", className)} data-testid="brand-mark" data-size={size}>
       <motion.div
         whileHover={{ rotate: -4, scale: 1.04 }}
         transition={springs.soft}
         // The icon gives way first (it shrinks down to 40px) so the "Weekend Quest!" wordmark is never cut off.
-        className="min-w-10 shrink"
+        className="min-w-8 shrink"
         style={{ width: large ? 80 : 56 }}
       >
         <LogoMark size={large ? 80 : 56} fluid />
       </motion.div>
       <div className={iconOnly ? "sr-only" : "shrink-0"}>
-        <Wordmark name={t("app.name")} size={large ? "clamp(24px, 6.8vw, 29px)" : "21px"} />
+        <Wordmark name={t("app.name")} size={large ? "clamp(21px, 6.8vw, 29px)" : "21px"} />
       </div>
     </div>
   );
@@ -272,6 +272,26 @@ export function MyPageButton({ className }: { className?: string }) {
   );
 }
 
+/** Opens My Traits (MBTI and other taste settings). Sits directly left of the My Page button. */
+export function TraitsButton({ className }: { className?: string }) {
+  const navigate = useAppStore((state) => state.navigate);
+  const active = useAppStore((state) => state.screen === "traits");
+  const { t } = useT();
+  return (
+    <motion.button
+      type="button"
+      data-testid="traits-button"
+      aria-label={t("hud.traits")}
+      aria-current={active ? "page" : undefined}
+      onClick={() => navigate(active ? "lobby" : "traits")}
+      whileTap={{ scale: 0.92 }}
+      className={cn("flex size-10 items-center justify-center rounded-full paper shadow-soft", active && "ring-2 ring-violet/60", className)}
+    >
+      <Fingerprint size={18} className="text-ink" aria-hidden />
+    </motion.button>
+  );
+}
+
 /** Portrait / desktop top bar. `large` shows the roomy Quest Level card (lobby only). */
 export function TopHud({ large = false, auth = false }: { large?: boolean; auth?: boolean }) {
   if (auth) {
@@ -289,7 +309,8 @@ export function TopHud({ large = false, auth = false }: { large?: boolean; auth?
         <div className="flex items-center justify-between gap-3">
           <BrandMark size="lg" />
           <div className="flex shrink-0 flex-col items-end gap-1.5">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
+              <TraitsButton />
               <MyPageButton />
               <PocketButton />
             </div>
@@ -299,8 +320,9 @@ export function TopHud({ large = false, auth = false }: { large?: boolean; auth?
       ) : (
         <div className="flex items-center justify-between gap-2">
           <BrandMark size="md" iconOnly />
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5">
             <LangToggle />
+            <TraitsButton />
             <MyPageButton />
             <PocketButton />
           </div>

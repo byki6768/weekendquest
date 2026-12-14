@@ -23,7 +23,8 @@
     "language": "Language",
     "levelsOpen": "Open level rewards",
     "photoPrevious": "Show the previous photo",
-    "myPage": "My Page"
+    "myPage": "My Page",
+    "traits": "My Traits"
   },
   "lobby": {
     "title": "Pick your weekend card",
@@ -89,7 +90,8 @@
     "home": "Lobby",
     "install": "Install app",
     "levels": "Level Rewards",
-    "myPage": "My Page"
+    "myPage": "My Page",
+    "traits": "My Traits"
   },
   "layout": {
     "auto": "Auto",
@@ -205,7 +207,12 @@
     "openPassport": "Open Stamp Passport",
     "xpGain": "+{xp} XP",
     "stampLabel": "STARTED",
-    "handle": "Scissors handle. Drag right, or press Enter, to tear the ticket."
+    "handle": "Scissors handle. Drag right, or press Enter, to tear the ticket.",
+    "fitTitle": "Did this quest suit you?",
+    "fitHint": "Your answer builds your best-fit list. First answer per quest: +{xp} XP.",
+    "fitMatch": "Good match",
+    "fitMiss": "Not for me",
+    "fitSeeTraits": "See my best-fit categories"
   },
   "passport": {
     "title": "Weekend Stamp Passport",
@@ -241,6 +248,10 @@
       "weekendPioneer": {
         "name": "Weekend Pioneer",
         "desc": "Tear your very first ticket."
+      },
+      "selfDiscoverer": {
+        "name": "Self Discoverer",
+        "desc": "Save your My Traits page for the first time."
       }
     }
   },
@@ -270,6 +281,7 @@
     "layoutChanged": "Layout: {layout}",
     "stamped": "Stamp collected!",
     "profileSaved": "Welcome aboard, {name}!",
+    "traitsSaved": "Your traits are saved!",
     "error": "Something went wrong. Please try again.",
     "xpGain": "+{xp} XP",
     "questSavedXp": "Saved to your pocket! +{xp} XP",
@@ -280,7 +292,9 @@
     "sessionExpired": "Your session ended. Please log in again.",
     "welcomeBack": "Welcome back!",
     "accountCreated": "Account created. Welcome aboard!",
-    "accountDeleted": "Your account was deleted"
+    "accountDeleted": "Your account was deleted",
+    "traitsSavedXp": "Traits saved! +{xp} XP",
+    "fitXp": "Thanks! +{xp} XP"
   },
   "spotlight": {
     "title": "Try the gacha!",
@@ -474,6 +488,40 @@
     "emailRequired": "Enter your email.",
     "phoneRequired": "Enter your mobile number.",
     "countryRequired": "Enter a country code."
+  },
+  "traits": {
+    "title": "My Traits",
+    "subtitle": "Tell us your type so every quest fits you.",
+    "mbtiTitle": "Your MBTI",
+    "saved": "Saved type",
+    "notSet": "Not set yet",
+    "summary": "What your type means",
+    "usedFor": "Your type tunes the quests we suggest. Saving your traits for the first time earns {xp} XP and a hidden badge.",
+    "save": "Save my traits",
+    "tastesTitle": "Your tastes",
+    "tastesHint": "Tap the chips that sound like you. Tap again to clear one.",
+    "groups": {
+      "setting": "Where",
+      "budget": "Budget",
+      "distance": "Distance",
+      "company": "Who with"
+    },
+    "options": {
+      "indoor": "Indoors",
+      "outdoor": "Outdoors",
+      "thrifty": "Thrifty",
+      "balanced": "Balanced",
+      "treat": "Treat myself",
+      "nearby": "Close to home",
+      "daytrip": "Day trip",
+      "solo": "Solo",
+      "friends": "With friends",
+      "family": "With family"
+    },
+    "fitTitle": "Best-fit categories",
+    "fitEmpty": "Rate a few finished quests (\"Good match\" or \"Not for me\") and your top 3 will appear here.",
+    "fitHint": "Based on {count} rated quests.",
+    "fitCount": "{count} good matches"
   },
   "mypage": {
     "title": "My Page",

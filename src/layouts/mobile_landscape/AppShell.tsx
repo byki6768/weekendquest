@@ -1,7 +1,7 @@
 "use client";
 
 import { AmbientParticles } from "@/components/common/AmbientParticles";
-import { BrandMark, LangToggle, MyPageButton, PocketButton, XpMeter } from "@/components/common/Hud";
+import { BrandMark, LangToggle, MyPageButton, PocketButton, TraitsButton, XpMeter } from "@/components/common/Hud";
 import { Overlays } from "@/components/common/Overlays";
 import { ScreenHost } from "@/components/ScreenHost";
 import { AUTH_SCREENS } from "@/lib/types";
@@ -31,6 +31,7 @@ export function AppShell() {
               <>
                 <XpMeter className="ml-2 min-w-0 flex-1 basis-0" />
                 <LangToggle />
+                <TraitsButton />
                 <MyPageButton />
                 <PocketButton />
               </>

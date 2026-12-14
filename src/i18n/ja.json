@@ -23,7 +23,8 @@
     "language": "言語",
     "levelsOpen": "レベル報酬を開く",
     "photoPrevious": "前の写真を見る",
-    "myPage": "マイページ"
+    "myPage": "マイページ",
+    "traits": "私の傾向"
   },
   "lobby": {
     "title": "今週末のカードを選ぼう",
@@ -89,7 +90,8 @@
     "home": "ロビー",
     "install": "アプリをインストール",
     "levels": "レベル報酬",
-    "myPage": "マイページ"
+    "myPage": "マイページ",
+    "traits": "私の傾向"
   },
   "layout": {
     "auto": "自動",
@@ -205,7 +207,12 @@
     "openPassport": "スタンプパスポートを開く",
     "xpGain": "+{xp} XP",
     "stampLabel": "開始",
-    "handle": "ハサミのハンドルです。右にドラッグするかEnterでチケットを破ります。"
+    "handle": "ハサミのハンドルです。右にドラッグするかEnterでチケットを破ります。",
+    "fitTitle": "このクエスト、あなたに合いましたか？",
+    "fitHint": "回答は「相性ぴったりのカテゴリ」に使われます。クエストごとの初回回答は+{xp} XP！",
+    "fitMatch": "ぴったり",
+    "fitMiss": "合わなかった",
+    "fitSeeTraits": "相性ぴったりのカテゴリを見る"
   },
   "passport": {
     "title": "週末スタンプパスポート",
@@ -241,6 +248,10 @@
       "weekendPioneer": {
         "name": "週末パイオニア",
         "desc": "最初のチケットを破る。"
+      },
+      "selfDiscoverer": {
+        "name": "自分発見中",
+        "desc": "「私の傾向」ページを初めて保存する。"
       }
     }
   },
@@ -270,6 +281,7 @@
     "layoutChanged": "レイアウト：{layout}",
     "stamped": "スタンプを獲得！",
     "profileSaved": "{name}さん、ようこそ！",
+    "traitsSaved": "傾向を保存しました！",
     "error": "問題が発生しました。もう一度お試しください。",
     "xpGain": "+{xp} XP",
     "questSavedXp": "ポケットに保存しました！ +{xp} XP",
@@ -280,7 +292,9 @@
     "sessionExpired": "ログインの有効期限が切れました。もう一度ログインしてください。",
     "welcomeBack": "おかえりなさい！",
     "accountCreated": "登録完了！ ようこそ！",
-    "accountDeleted": "アカウントを削除しました"
+    "accountDeleted": "アカウントを削除しました",
+    "traitsSavedXp": "傾向を保存しました！ +{xp} XP",
+    "fitXp": "ありがとう！ +{xp} XP"
   },
   "spotlight": {
     "title": "ガチャを回してみよう！",
@@ -474,6 +488,40 @@
     "emailRequired": "メールアドレスを入力してください。",
     "phoneRequired": "携帯電話番号を入力してください。",
     "countryRequired": "国番号を入力してください。"
+  },
+  "traits": {
+    "title": "私の傾向",
+    "subtitle": "タイプを教えると、クエストがもっとぴったりになります。",
+    "mbtiTitle": "あなたのMBTI",
+    "saved": "保存済みのタイプ",
+    "notSet": "未設定",
+    "summary": "タイプの意味",
+    "usedFor": "タイプはおすすめクエストの調整に使われます。傾向を初めて保存すると、{xp} XPと隠しバッジがもらえます。",
+    "save": "傾向を保存",
+    "tastesTitle": "私の好み",
+    "tastesHint": "自分に近いチップをタップしてください。もう一度タップすると解除できます。",
+    "groups": {
+      "setting": "場所",
+      "budget": "予算",
+      "distance": "距離",
+      "company": "誰と"
+    },
+    "options": {
+      "indoor": "屋内",
+      "outdoor": "屋外",
+      "thrifty": "節約",
+      "balanced": "ほどほど",
+      "treat": "自分へのご褒美",
+      "nearby": "近場",
+      "daytrip": "日帰り",
+      "solo": "ひとりで",
+      "friends": "友達と",
+      "family": "家族と"
+    },
+    "fitTitle": "相性ぴったりのカテゴリ",
+    "fitEmpty": "終えたクエストに「ぴったり」か「合わなかった」を付けると、ここにTOP3が表示されます。",
+    "fitHint": "評価した{count}件のクエストをもとにしています。",
+    "fitCount": "ぴったり{count}回"
   },
   "mypage": {
     "title": "マイページ",

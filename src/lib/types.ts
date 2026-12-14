@@ -13,6 +13,7 @@ export type ScreenId =
   | "signupPhone"
   | "guestSetup"
   | "mypage"
+  | "traits"
   | "timeframe"
   | "aiLoading"
   | "suggestions"
@@ -36,7 +37,7 @@ export const AUTH_SCREENS: ScreenId[] = ["login", "signup", "signupEmail", "sign
 export type Timeframe = "ai" | "fri" | "sat" | "sun" | "weekend" | "fri_sun";
 export type DayId = "fri" | "sat" | "sun";
 
-export type BadgeId = "neatFreak" | "curiousExplorer" | "fateSeeker" | "weekendPioneer";
+export type BadgeId = "neatFreak" | "curiousExplorer" | "fateSeeker" | "weekendPioneer" | "selfDiscoverer";
 
 export type MotionPref = "system" | "full" | "reduced";
 export const MOTION_PREFS: MotionPref[] = ["system", "full", "reduced"];
@@ -48,7 +49,11 @@ export interface Profile {
   nickname: string;
   /** Four letters, e.g. "ENFP". */
   mbti: string;
+  /** Taste chips picked on the My Traits page (at most one option per group). */
+  tastes?: Partial<Record<TasteGroupId, string>>;
 }
+
+export type TasteGroupId = "setting" | "budget" | "distance" | "company";
 
 export interface Quest {
   /** Unique within a suggestion batch, e.g. "hobby-1:sat". */
@@ -76,6 +81,8 @@ export interface Stamp {
   /** ISO date string. */
   stampedAt: string;
   xp: number;
+  /** The player's own verdict after the quest: "match" = it suited me, "miss" = not for me. */
+  fit?: "match" | "miss";
 }
 
 export interface QuestRequest {

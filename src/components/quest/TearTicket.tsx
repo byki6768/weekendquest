@@ -6,6 +6,7 @@ import { Plane, Scissors } from "lucide-react";
 import { RippleButton } from "@/components/common/RippleButton";
 import { StampArt } from "@/components/gamification/StampArt";
 import { formatStampDate } from "@/components/gamification/PassportModal";
+import { FitFeedback } from "./FitFeedback";
 import { useCountUp } from "@/hooks/useCountUp";
 import { useT } from "@/hooks/useT";
 import { CATEGORY_BY_ID, cardGradient } from "@/lib/categories";
@@ -231,6 +232,12 @@ export function TearTicket({ quest }: { quest: Quest }) {
           <RippleButton data-testid="open-passport" variant="soft" className="w-full" onClick={() => openModal("passport")}>
             {t("report.openPassport")}
           </RippleButton>
+        </motion.div>
+      )}
+
+      {torn && existingStamp && (
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: done ? 1.4 : 0.1 }}>
+          <FitFeedback stampId={existingStamp.id} />
         </motion.div>
       )}
     </section>
